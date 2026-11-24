@@ -27,6 +27,9 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
   and members who answer Deltar can add guests (stepper appears only after Deltar).
 - Chapter calendars are visible only to that chapter (enforced in the backend). Camaradas never sees Eastside (Bandidos Fredrikstad).
 - Installed from the browser (home screen/Dock); no App Store.
+- Speed: the data set (`tk_data`) and the calendar (`tk_kal`) are kept in localStorage and shown at once; fresh copies are fetched
+  in parallel. Answering an event updates it on the phone and refreshes the calendar in the background (one round trip, not two).
+  Coming back to the app after 5+ minutes refreshes quietly.
 - The app opens on Kalender (first tab) – it is what most members use.
 - RC/officer and secretaries (position in the phone list) can answer events for members of their own chapter; admin for anyone.
   Admin registers attendance (Kalender → Oppmøte, or the button in an event). Vaktlister: button on the calendar when the backend sends lists.

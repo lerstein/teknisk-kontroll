@@ -426,14 +426,14 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzQ6G2EWbndE-2-MohZIaGe
 // There is no club picker: at login the app tries the clubs in order (last used first) and keeps the one that accepts.
 const KLUBBER = {
   bmc: { api: API_URL, navn: 'Bandidos MC Norway', prefiks: 'BMC', logo: 'bandidos-norway.png?v=1', farge: '' },
-  cmc: { api: 'https://script.google.com/macros/s/AKfycbxRp62JGS9OklbeEOrgGBFdgMe1lHwjP5F3D2AzcAszYdCVVzpptcZb0P-LJ1wdiTMxZA/exec', navn: 'Camaradas MC', prefiks: 'CMC', logo: 'camaradas-logo.png?v=1', farge: '#e5722f', ordmerke: 'rcportal-cmc',   // wordmark drawn in the club font (Swiss 921 BT)
+  cmc: { api: 'https://script.google.com/macros/s/AKfycbxRp62JGS9OklbeEOrgGBFdgMe1lHwjP5F3D2AzcAszYdCVVzpptcZb0P-LJ1wdiTMxZA/exec', navn: 'Camaradas MC', prefiks: 'CMC', logo: 'camaradas-logo.png?v=2', farge: '#e5722f', ordmerke: 'rcportal-cmc',   // wordmark drawn in the club font (Swiss 921 BT)
          // Same rules and pages as BMC, other names
          tekst: [[/ – men til Wolfpack Europe må du ha bilde av km-stand levert innen 30\. september\./, '. For å få Camino-merket må du levere bilde av km-standen til Road King innen 30. september.'],
         [/ – but for Wolfpack Europe you need an odometer photo delivered by 30 September\./, '. To get the Camino patch, give the Road King a photo of your odometer by 30 September.'],
         [/Wolfpack Europe/g, 'Road King'], [/Wolfpack/g, 'Camino'],   // no Europe office: proof goes to the Road King
          [/RC-boka/g, 'Bloggen'], [/RC-bok/g, 'Blogg'], [/RC book/g, 'Blog'], [/Road Captain/g, 'Road King'], [/BMC Norway/g, 'Camaradas MC']] },
   // Inmortales MC: Bandidos gold and red (no own --klubb colour); wordmark in gold with a red outline, like their lettering
-  imc: { api: 'https://script.google.com/macros/s/AKfycbxE4AfdvY3bfN_nW3CtxVeBemQgMxjAh16_AILn2vIZDZZB_zH7I1bOHjfcPlIhVZb06A/exec', navn: 'Inmortales MC', prefiks: 'IMC', logo: 'inmortales-logo.png?v=3', farge: '', ordmerke: 'rcportal-imc',
+  imc: { api: 'https://script.google.com/macros/s/AKfycbxE4AfdvY3bfN_nW3CtxVeBemQgMxjAh16_AILn2vIZDZZB_zH7I1bOHjfcPlIhVZb06A/exec', navn: 'Inmortales MC', prefiks: 'IMC', logo: 'inmortales-logo.png?v=4', farge: '', ordmerke: 'rcportal-imc',
          // Same rules and pages as BMC; Camino is a placeholder until their own patches and km goals are in. RC is called Road Captain.
          tekst: [[/ – men til Wolfpack Europe må du ha bilde av km-stand levert innen 30\. september\./, '. For å få Camino-merket må du levere bilde av km-standen til Road Captain innen 30. september.'],
         [/ – but for Wolfpack Europe you need an odometer photo delivered by 30 September\./, '. To get the Camino patch, give the Road Captain a photo of your odometer by 30 September.'],
@@ -881,7 +881,7 @@ async function api(action, data, url) {
   let j;
   try { j = await res.json(); } catch (e) { throw new Error(t('uventet', res.status)); }
   if (!j.ok) {
-    if (j.kode === 'AUTH' && action !== 'login' && action !== 'aktiver') loggUt(j.feil);
+    if (j.kode === 'AUTH' && action !== 'login' && action !== 'aktiver' && S.token) loggUt(j.feil);   // two calls in flight → log out once
     if (j.kode === 'BYTT') visTvungen();
     const e = new Error(j.feil || t('ukjentFeil')); e.kode = j.kode; throw e;
   }
@@ -934,7 +934,9 @@ async function lastData() {
 }
 
 async function oppdaterAlt() {
+  const kal = S.token ? oppfriskKal() : null;
   await lastData();
+  if (kal) await kal;
   if (LAG.length) LAG[LAG.length - 1]();
   render();
 }
@@ -942,7 +944,7 @@ async function oppdaterAlt() {
 function loggUt(melding) {
   S.token = ''; S.d = null; S.fane = ''; S.filter = 'alle'; S.midlPw = ''; S.avd = hent('tk_avd') || 'Alle';
   S.kvitt = null; BOKSTATUS = null; FILER = null; S.hbDel = '';
-  F = G = B = null; TLF = null; TLF_SOK = ""; TLF_FA = []; TLF_FS = []; KAL = null; KAL_HENTER = null; BOK = null; BOKV = null; BOK_P = null; BOK_IMPORT = null; lagre('tk_token', null); lagre('tk_utkast', null); lagre(DATA_NOKKEL, null); NESTE_DATA = null;
+  F = G = B = null; TLF = null; TLF_SOK = ""; TLF_FA = []; TLF_FS = []; KAL = null; KAL_HENTER = null; BOK = null; BOKV = null; BOK_P = null; BOK_IMPORT = null; lagre('tk_token', null); lagre('tk_utkast', null); lagre(DATA_NOKKEL, null); lagre(KAL_NOKKEL, null); NESTE_DATA = null;
   lukkAlle(); visLogin('login');
   if (melding) toast(typeof melding === 'string' ? melding : t('loggInnPaNytt'), true);
 }
@@ -1236,6 +1238,7 @@ function visLogin() {
         return location.reload();
       }
       if (r.maaBytte) { S.midlPw = f.passord; return visTvungen(); }
+      KAL_HENTER = api('kalender'); KAL_HENTER.catch(() => {});   // in parallel with the data set
       await lastData(); render();
     });
   };
@@ -2172,6 +2175,16 @@ async function skannSkilt(fil, modus) {
 
 // ─── Calendar (Google Calendar, read via the backend) ───
 let KAL = null, KAL_HENTER = null;
+// The calendar is kept on the phone too, so the app (which opens on Kalender) shows it at once and refreshes quietly.
+const KAL_NOKKEL = 'tk_kal';
+function lagreKalLokalt() {
+  try { if (KAL) localStorage.setItem(KAL_NOKKEL, JSON.stringify({ token: S.token, k: KAL })); } catch (e) { /* full or private mode – just skip */ }
+}
+function hentKalLokalt() {
+  try { const x = JSON.parse(localStorage.getItem(KAL_NOKKEL) || 'null'); return x && x.token === S.token && x.k && x.k.hendelser ? x.k : null; }
+  catch (e) { return null; }
+}
+function settKal(n) { KAL = n; KAL_HENTER = Promise.resolve(n); lagreKalLokalt(); }
 // Display preferences are scoped to the signed-in member. Calendar access remains server-side.
 const kalFilterNokkel = () => 'tk_kal_skjult_' + String(meg().telefon || '');
 function kalSkjulte() {
@@ -2230,6 +2243,7 @@ async function lastKalender() {
   try {
     if (!KAL) {
       KAL = await (KAL_HENTER = KAL_HENTER || api('kalender'));
+      lagreKalLokalt();
     }
   } catch (e) {
     KAL_HENTER = null;
@@ -2295,7 +2309,7 @@ function lastVaktBilder() {
 async function oppdaterVaktlister() {
   try {
     const r = await api('vaktlister'); if (!KAL || !r) return;
-    KAL.vaktlister = r.vaktlister || [];
+    KAL.vaktlister = r.vaktlister || []; lagreKalLokalt();
     if (LAG[LAG.length - 1] === visVaktlister) visVaktlister();
     const fane = $('#kalFane'); if (fane) fane.innerHTML = kalFullHtml();
   } catch (e) { /* keep what we have */ }
@@ -2361,7 +2375,28 @@ function tegnHS() {
     + (sok ? del(t('oppAndre'), andre.filter(treff)) : `<p class="dempet" style="margin:14px 0 0">${t('oppSokHint')}</p>`);
 }
 /** After a change: fetch the calendar again in the background, so counts and «your answer» are current. */
-function oppfriskKal() { api('kalender').then(n => { KAL = n; KAL_HENTER = Promise.resolve(n); lastKalender(); }).catch(() => {}); }
+/** My answer, changed on the phone straight after the backend saved it; the full calendar is fetched again in the background. */
+function settMittSvar(h, svar, gjester) {
+  const navn = String(meg().navn || ''), er = x => x === navn || x.indexOf(navn + ' (') === 0;
+  h.svar = h.svar || { ja: [], kanskje: [], nei: [] };
+  let mitt = navn;
+  ['ja', 'kanskje', 'nei'].forEach(k => { const j = (h.svar[k] || []).findIndex(er); if (j >= 0) { mitt = h.svar[k][j]; h.svar[k].splice(j, 1); } });
+  if (svar && h.svar[svar]) h.svar[svar].push(mitt);
+  h.mittSvar = svar;
+  if (h.gjesterTillatt) {
+    h.gjester = h.gjester || {};
+    Object.keys(h.gjester).forEach(k => { if (er(k)) delete h.gjester[k]; });
+    h.mineGjester = svar === 'ja' ? Math.max(0, gjester || 0) : 0;
+    if (svar === 'ja') h.gjester[mitt] = h.mineGjester;
+  }
+}
+function visSvarEndring(h) {
+  lagreKalLokalt();
+  const i = KAL.hendelser.indexOf(h);
+  if (LAG.length && i >= 0) { LAG[LAG.length - 1] = () => visHendelse(i); LAG[LAG.length - 1](); }
+  lastKalender(); oppfriskKal();
+}
+function oppfriskKal() { return api('kalender').then(n => { settKal(n); lastKalender(); }).catch(() => {}); }
 function visOppListe() {
   if (!OPP) return tegnLag(t('oppTittel'), `<p class="dempet">${t('laster')}</p>`);
   const liste = OPP.filter(h => !kalMarkering(h));
@@ -3375,11 +3410,8 @@ const A = {
     const svar = h.mittSvar === btn.dataset.svar ? '' : btn.dataset.svar;   // tap the chosen one again to remove the answer
     await medKnapp(btn, async () => {
       await api('svarHendelse', Object.assign({ id: h.id, svar }, h.gjesterTillatt && svar === 'ja' ? { gjester: Number(h.mineGjester) || 0 } : {}));
-      const ny = await api('kalender');
-      KAL = ny; KAL_HENTER = Promise.resolve(ny);
-      const i = KAL.hendelser.findIndex(x => x.id === h.id);
-      if (LAG.length) { LAG[LAG.length - 1] = () => visHendelse(i); LAG[LAG.length - 1](); }
-      lastKalender(); toast(svar ? t('svarLagret') : t('svarFjernet'));
+      settMittSvar(h, svar, Number(h.mineGjester) || 0);
+      visSvarEndring(h); toast(svar ? t('svarLagret') : t('svarFjernet'));
     });
   },
   async gjestKal(btn) {
@@ -3387,11 +3419,8 @@ const A = {
     const gjester = Math.max(0, Math.min(20, (Number(h.mineGjester) || 0) + Number(btn.dataset.d)));
     await medKnapp(btn, async () => {
       await api('svarHendelse', { id: h.id, svar: 'ja', gjester });
-      const ny = await api('kalender');
-      KAL = ny; KAL_HENTER = Promise.resolve(ny);
-      const i = KAL.hendelser.findIndex(x => x.id === h.id);
-      if (LAG.length) { LAG[LAG.length - 1] = () => visHendelse(i); LAG[LAG.length - 1](); }
-      lastKalender(); toast(t('gjestLagret'));
+      settMittSvar(h, 'ja', gjester);
+      visSvarEndring(h); toast(t('gjestLagret'));
     });
   },
   kalIcs(btn) {
@@ -4077,12 +4106,24 @@ Object.assign(A, {
 });
 
 // ─── Start ──────────────────────────────────────────────────
+// Back in the app after a while (a home-screen app is often resumed, not reloaded): refresh quietly.
+let SKJULT_FRA = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { SKJULT_FRA = Date.now(); return; }
+  if (!S.token || !S.d || !SKJULT_FRA || Date.now() - SKJULT_FRA < 5 * 60e3) return;
+  SKJULT_FRA = 0;
+  oppfriskKal();
+  lastData().then(() => { if (trygtAaTegne()) { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {});
+});
 (async function start() {
   document.documentElement.lang = LANG === 'en' ? 'en' : 'no';
   document.title = t('app');
   if (API_URL.indexOf('http') !== 0) { $('#app').innerHTML = `<main><div class="banner v1">${t('apiMangler')}</div></main>`; return; }
   if (!S.token) return visLogin('login');
   const lokalt = hentDataLokalt();
+  const kal = lokalt && hentKalLokalt();
+  if (kal) { KAL = kal; oppfriskKal(); }   // shown at once, fresh copy fetched alongside
+  else if (lokalt) { KAL_HENTER = api('kalender'); KAL_HENTER.catch(() => {}); }   // don't wait for the data set first
   if (lokalt) {
     // Show what we had last time straight away, then fetch fresh data quietly.
     brukData(lokalt); render();
