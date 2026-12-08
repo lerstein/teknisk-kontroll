@@ -2086,7 +2086,7 @@ function render() {
   $('#app').innerHTML = `
     <header class="topp"><h1>${ordmerke(true)}</h1>
       <button type="button" class="hvem${S.fane === 'konto' ? ' aktiv' : ''}" data-fane="konto" aria-label="${esc(t('f_konto'))}"><span>${esc(b.navn)}<br>${esc(t('r_' + b.rolle))} · ${esc(b.avdeling)}</span>${avatar(b.telefon, 'avatar-liten') || svg(IKON.person)}</button>
-      ${postKnapp()}${begrenset() ? '' : `<button type="button" class="tlfknapp" data-a="telefonliste" aria-label="${esc(t('telefonliste'))}">${svg(IKON.telefon)}</button>`}</header>
+      ${postKnapp()}<button type="button" class="tlfknapp" data-a="telefonliste" aria-label="${esc(t('telefonliste'))}">${svg(IKON.telefon)}</button></header>
     <main><div id="installPlass">${installBanner()}</div>${koBanner()}${innhold()}${tilbakeLenke()}</main>
     <nav class="bunn${faner().length > 5 ? ' mange' : ''}">${faner().map(([id, ik]) => `<button data-fane="${id}" class="${S.fane === id ? 'aktiv' : ''}">${svg(ik)}${t('f_' + id)}</button>`).join('')}</nav>`;
   if (S.fane === 'kontroll') oppdaterStatus();
@@ -4233,6 +4233,7 @@ const A = {
   },
   telefonliste() { apne(visTelefonliste); },
   utland() { UTL = null; apne(visUtland); },
+  mailMedlemmer() { if (begrenset()) return A.utland(); apne(() => tegnLag(t('medlemmer'), visMedlemmer())); },
   utRediger(el) { UT_RED = Object.assign({}, UTL.personer.find(p => p.telefon === el.dataset.tlf) || { telefon: '' }); apne(visUtRediger); },
   async utFjern(el) {
     if (!confirm(t('ut_fjernSpor', UT_RED.navn))) return;
@@ -4446,7 +4447,7 @@ function feltEndret(ev) {
   if (el.matches('input[data-bilde]')) { if (ev.type === 'change') velgBilder(el); return; }
   if (el.matches('[data-sykkelsok]')) { if (ev.type === 'input') filtrerSykler(el.value); return; }
   if (el.matches('input[data-skann]')) { if (ev.type === 'change' && el.files[0]) { const f = el.files[0]; el.value = ''; skannSkilt(f, el.dataset.skann); } return; }
-  if (el.matches('[data-avd]')) { S.avd = el.value; lagre('tk_avd', S.avd); if (S.fane === 'kontroll' && F) F.sykkel_id = ''; return render(); }
+  if (el.matches('[data-avd]')) { S.avd = el.value; lagre('tk_avd', S.avd); if (S.fane === 'kontroll' && F) F.sykkel_id = ''; return MAILMODUS && LAG.length ? LAG[LAG.length - 1]() : render(); }
   if (!el.matches('[data-f]')) return;
   const sk = skjemaFor(el); if (!sk || !sk.obj) return;
   sk.obj[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
@@ -5127,7 +5128,9 @@ async function visMeldinger() {
     try { await lastMeldinger(); } catch (e) { return tegnLag(t('m_tittel'), `<div class="banner v1">${esc(e.message)}</div>`); }
   }
   const sendt = MLD_DEL === 'sendt', liste = sendt ? MLD.sendt : MLD.innboks;
-  tegnLag(t('m_tittel'), `<button type="button" class="primar bred nymelding" data-a="nyMelding">${svg(IKON.post)} ${t('m_ny')}</button>
+  // Mail-only mode (mail.bmcatlantic.eu): the phone list, and the members page for leaders, are reached from the inbox (Magnus, Dec 2026).
+  const mailKnapper = MAILMODUS && S.d ? `<div class="${erLeder() ? 'valg2' : ''}" style="margin:-4px 0 12px"><button type="button" class="bred" style="margin:0" data-a="telefonliste">${svg(IKON.telefon)} ${t('telefonliste')}</button>${erLeder() ? `<button type="button" class="bred" style="margin:0" data-a="mailMedlemmer">${svg(IKON.folk)} ${t('medlemmer')}</button>` : ''}</div>` : '';
+  tegnLag(t('m_tittel'), `<button type="button" class="primar bred nymelding" data-a="nyMelding">${svg(IKON.post)} ${t('m_ny')}</button>${mailKnapper}
     <div class="valg2" style="margin-bottom:12px"><button type="button" data-a="mldDel" data-v="inn" class="${sendt ? '' : 'valgt'}">${t('m_innboks')}${MLD.ulest ? ` (${MLD.ulest})` : ''}</button><button type="button" data-a="mldDel" data-v="sendt" class="${sendt ? 'valgt' : ''}">${t('m_sendt')}</button></div>
     ${pushKort()}
     ${liste.length ? liste.map(m => `<button type="button" class="kort mldrad${m.lest ? '' : ' ulest'}" data-a="apneMelding" data-id="${esc(m.id)}">
