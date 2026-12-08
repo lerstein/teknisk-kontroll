@@ -53,7 +53,7 @@ button.lenkeknapp{background:none;border:0;min-height:0;padding:0 4px;color:var(
 .mldforslag button.aktiv,.mldforslag button:hover{background:var(--kort)}
 .mldforslag small{display:block;color:var(--dempet);font-size:12.5px}
 .mldforslag p{margin:0;padding:10px 12px;color:var(--dempet)}
-button.nymelding{display:flex;align-items:center;justify-content:center;gap:8px}button.nymelding svg{width:20px;height:20px;flex:none}
+button.nymelding,button.mailknapp{display:flex;align-items:center;justify-content:center;gap:8px}button.nymelding svg,button.mailknapp svg{width:20px;height:20px;flex:none}
 button.postknapp{position:relative}
 .ulesttall{position:absolute;top:-6px;right:-6px;background:var(--s2);color:#fff;font:800 11px system-ui;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
 .mldrad .mldtopp{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mldrad small{color:var(--dempet);white-space:nowrap;font-size:12.5px}
@@ -5129,7 +5129,7 @@ async function visMeldinger() {
   }
   const sendt = MLD_DEL === 'sendt', liste = sendt ? MLD.sendt : MLD.innboks;
   // Mail-only mode (mail.bmcatlantic.eu): the phone list, and the members page for leaders, are reached from the inbox (Magnus, Dec 2026).
-  const mailKnapper = MAILMODUS && S.d ? `<div class="${erLeder() ? 'valg2' : ''}" style="margin:-4px 0 12px"><button type="button" class="bred" style="margin:0" data-a="telefonliste">${svg(IKON.telefon)} ${t('telefonliste')}</button>${erLeder() ? `<button type="button" class="bred" style="margin:0" data-a="mailMedlemmer">${svg(IKON.folk)} ${t('medlemmer')}</button>` : ''}</div>` : '';
+  const mailKnapper = MAILMODUS && S.d ? `<div class="${erLeder() ? 'valg2' : ''}" style="margin:-4px 0 12px"><button type="button" class="bred mailknapp" style="margin:0" data-a="telefonliste">${svg(IKON.telefon)} ${t('telefonliste')}</button>${erLeder() ? `<button type="button" class="bred mailknapp" style="margin:0" data-a="mailMedlemmer">${svg(IKON.folk)} ${t('medlemmer')}</button>` : ''}</div>` : '';
   tegnLag(t('m_tittel'), `<button type="button" class="primar bred nymelding" data-a="nyMelding">${svg(IKON.post)} ${t('m_ny')}</button>${mailKnapper}
     <div class="valg2" style="margin-bottom:12px"><button type="button" data-a="mldDel" data-v="inn" class="${sendt ? '' : 'valgt'}">${t('m_innboks')}${MLD.ulest ? ` (${MLD.ulest})` : ''}</button><button type="button" data-a="mldDel" data-v="sendt" class="${sendt ? 'valgt' : ''}">${t('m_sendt')}</button></div>
     ${pushKort()}
