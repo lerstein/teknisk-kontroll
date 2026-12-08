@@ -44,7 +44,14 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
    Then run `sh tools/deploy-portal.sh`: it publishes the same files to **portal.bmcatlantic.eu** (repo `lerstein/bmcportal`)
    and **mail.bmcatlantic.eu** (repo `lerstein/bmcmail`) – never edit those repos by hand. bmcatlantic.eu itself is the
    repo `lerstein/bmcatlantic` (a black page with the BMC ATLANTIC wordmark, no links to portal or mail – on purpose).
-   DNS for bmcatlantic.eu is at Domene.no (DNS Manager). No web hotel yet (Dec 2026).
+   DNS for bmcatlantic.eu is at Domene.no (DNS Manager).
+   **Hosting moved to the Hetzner web hotel on 2026-12-08** (Webhosting L, konsoleH, server www58.your-server.de, IP 213.133.104.58):
+   DNS @ and www = A 213.133.104.58, portal and mail = CNAME bmcatlantic.eu. Folders: `public_html` = bmcatlantic.eu,
+   `public_html/portal` and `public_html/mail` = the subdomains (blocked as bmcatlantic.eu/portal and /mail by .htaccess).
+   `deploy-portal.sh` rsyncs the app there over ssh (host `bmcatlantic` in Magnus's ~/.ssh/config, key ~/.ssh/bmcatlantic, user gbknry, port 222)
+   with an .htaccess (http → https, no-cache for html/js). Let's Encrypt certificates in konsoleH → SSL/HTTPS (all three; renewed by Hetzner –
+   check they renew, the DNS is external). The GitHub Pages copies (bmcportal, bmcmail, bmcatlantic) are kept as a fallback:
+   to go back, point the DNS at GitHub again (A 185.199.108.153, CNAME lerstein.github.io).
    HTTPS is on (GitHub certificates, «Enforce HTTPS»). If a certificate is ever stuck at «none»: remove and re-add the custom domain with
    `gh api -X PUT repos/lerstein/<repo>/pages --input -` and a JSON body `{"cname": null | "<domain>", "source": {"branch": "main", "path": "/"}}`
    (the `-f cname=…` form answers 404).

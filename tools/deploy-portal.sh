@@ -32,6 +32,11 @@ if ssh -q -o BatchMode=yes -o ConnectTimeout=10 bmcatlantic true 2>/dev/null; th
   printf 'User-agent: *\nDisallow: /\n' > "$TMP/robots.txt"
   cat > "$TMP/.htaccess" <<'HT'
 Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|js|webmanifest)$">
     Header set Cache-Control "no-cache"
