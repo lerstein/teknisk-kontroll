@@ -68,6 +68,9 @@ only when the backend sends `kallenavn` on users); they show in the phone list a
 Several recipients (Dec 2026, bmc v57): New message has recipient chips (`NY.mot` = [{ type: person|avdeling|alle, til, navn }]) filled from the
 search or the «Legg til fra listen…» dropdown (groups = chapters/all the user may send to). Messages have Svar, Svar alle (`svarAlleMot`:
 sender + other recipients, groups only where allowed) and Videresend (quoted text, `videresendFra` brings the attachments).
+Conversations (Dec 2026, Magnus): a reply stores `svarPa` = the first message (`traadRot`); Inbox and Sent show one row per conversation
+(`traader()`: names, count, latest text), opening it shows every message oldest first (all marked read), the reply form lists the earlier
+messages under it, and delete hides the whole conversation. Frontend only – the mail server already had `svar_pa`.
 The Christmas decorations (julepynt) were removed in Dec 2026 at Magnus's request.
 
 ## Meldinger (internal mail)

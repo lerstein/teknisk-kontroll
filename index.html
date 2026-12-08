@@ -64,6 +64,9 @@ button.postknapp{position:relative}
 .mldfil span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mldfil small{color:var(--dempet);white-space:nowrap}
 .mldfil button{min-height:34px;padding:4px 10px;font-size:13px}.mldvedlegg{justify-content:flex-start;text-align:left;width:100%;margin-bottom:8px}
 .mldtekst{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.mldtraad .mldtopp{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mldtraad small{white-space:nowrap;font-size:12.5px}
+.mldtraad.egen{border-left:4px solid var(--dempet)}
+.mldantall{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--kant,#333);color:var(--dempet);font-size:12px;font-weight:700;text-align:center;margin-left:4px}
 .tlfsok{margin-bottom:12px}
 .sertrad{display:flex;gap:18px;flex-wrap:wrap}
 .tlffilter{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}.tlffilter select{flex:1;min-width:0}
@@ -621,6 +624,7 @@ const TXT = {
     bildeKommentar: 'Kommentar til bildet', bildeKommentarLagret: 'Kommentar lagret', lagreBildeKommentar: 'Lagre kommentar', sykkelBilder: 'Bilder av sykkelen', slettBilde: 'Slett bilde', slettBildeSp: 'Slette bildet?', bildeSlettet: 'Bilde slettet',
     utkastBilder: 'Bildene er med, men tåler ikke omstart av appen før du lagrer',
     slettKontrollSp: 'Slette denne kontrollen for godt?', kontrollSlettet: 'Kontroll slettet',
+    m_meg: "meg", m_tidligere: "Tidligere i samtalen", m_slettTraadSp: "Slette hele samtalen ({0} meldinger) fra listen din?",
     m_tittel: "Meldinger", m_innboks: "Innboks", m_sendt: "Sendt", m_ny: "Ny melding", m_ingen: "Ingen meldinger.", m_til: "Til", m_fra: "Fra", m_type_person: "Én person", m_type_avd: "Avdeling", m_type_alle: "Alle avdelinger", m_velgPerson: "Velg person…", m_emne: "Emne", m_tekst: "Melding", m_send: "Send", m_sendtOk: "Meldingen er sendt", m_svar: "Svar", m_sv: "Sv:", m_slett: "Slett melding", m_slettSp: "Slette meldingen? Den slettes bare hos deg – de andre har den fortsatt.", m_fjernet: "Meldingen er slettet", m_utenEmne: "(uten emne)", m_tilAvd: "Til avdeling {0}", m_tilAlle: "Til alle avdelinger", m_intern: "Meldingene går bare mellom medlemmer i RC Portal. Ingenting sendes ut som e-post, og ingenting kommer inn utenfra.", m_velgMottaker: "Velg mottaker", m_tomTekst: "Skriv en melding", m_leggVed: "Legg ved fil", m_vedlegg: "Vedlegg", m_forStor: "{0} er for stor (maks {1} MB per fil)", m_forMange: "Maks {0} vedlegg per melding", m_forMyeTotalt: "Vedleggene kan til sammen være maks {0} MB", m_fjernVedlegg: "Fjern", m_nyPost: "Du har fått en ny melding", m_nyPostN: "Du har {0} nye meldinger", m_alleSp: "Sende meldingen til alle avdelingene i klubben?", m_sok: "Søk på navn, kallenavn, stilling eller avdeling", m_ingenTreff: "Ingen treff", m_svarAlle: "Svar alle", m_videresend: "Videresend", m_vs: "Vs:", m_vsHode: "---------- Videresendt melding ----------", m_dato: "Dato", m_leggTil: "Legg til fra listen…", m_grupper: "Grupper", m_hele: "Hele {0}", m_alleKort: "Alle avdelinger", m_fjernMottaker: "Fjern {0}", m_mottakere: "Mottakere", m_pushPa: "🔔 Varsle meg om nye meldinger", m_pushErPa: "🔔 Varsler er på for denne enheten.", m_pushAv: "Slå av", m_pushBlokkert: "Varsler er blokkert for appen. Slå dem på i innstillingene på telefonen.", m_pushIos: "Vil du ha varsel om nye meldinger på iPhone? Legg appen på Hjem-skjermen (Del → Legg til på Hjem-skjerm) og åpne den derfra.", m_pushOk: "Varsler er slått på", m_pushFeil: "Fikk ikke slått på varsler", kallenavn: "Kallenavn", kallenavnHint: "Vises i telefonlisten og når noen søker etter deg i Meldinger.", kallenavnLagret: "Kallenavnet er lagret"
   },
   en: {
@@ -782,6 +786,7 @@ const TXT = {
     bildeKommentar: 'Photo comment', bildeKommentarLagret: 'Comment saved', lagreBildeKommentar: 'Save comment', sykkelBilder: 'Bike photos', slettBilde: 'Delete photo', slettBildeSp: 'Delete the photo?', bildeSlettet: 'Photo deleted',
     utkastBilder: "Photos are kept, but won't survive an app restart until you save",
     slettKontrollSp: 'Delete this inspection permanently?', kontrollSlettet: 'Inspection deleted',
+    m_meg: "me", m_tidligere: "Earlier in the conversation", m_slettTraadSp: "Delete the whole conversation ({0} messages) from your list?",
     m_tittel: "Messages", m_innboks: "Inbox", m_sendt: "Sent", m_ny: "New message", m_ingen: "No messages.", m_til: "To", m_fra: "From", m_type_person: "One person", m_type_avd: "Chapter", m_type_alle: "All chapters", m_velgPerson: "Choose a person…", m_emne: "Subject", m_tekst: "Message", m_send: "Send", m_sendtOk: "Message sent", m_svar: "Reply", m_sv: "Re:", m_slett: "Delete message", m_slettSp: "Delete the message? It is only deleted for you – everyone else still has it.", m_fjernet: "Message deleted", m_utenEmne: "(no subject)", m_tilAvd: "To chapter {0}", m_tilAlle: "To all chapters", m_intern: "Messages only go between members in RC Portal. Nothing is sent out as e-mail, and nothing comes in from outside.", m_velgMottaker: "Choose a recipient", m_tomTekst: "Write a message", m_leggVed: "Attach file", m_vedlegg: "Attachments", m_forStor: "{0} is too large (max {1} MB per file)", m_forMange: "At most {0} attachments per message", m_forMyeTotalt: "The attachments can be at most {0} MB in total", m_fjernVedlegg: "Remove", m_nyPost: "You have a new message", m_nyPostN: "You have {0} new messages", m_alleSp: "Send the message to every chapter in the club?", m_sok: "Search by name, nickname, position or chapter", m_ingenTreff: "No matches", m_svarAlle: "Reply all", m_videresend: "Forward", m_vs: "Fwd:", m_vsHode: "---------- Forwarded message ----------", m_dato: "Date", m_leggTil: "Add from the list…", m_grupper: "Groups", m_hele: "All of {0}", m_alleKort: "All chapters", m_fjernMottaker: "Remove {0}", m_mottakere: "Recipients", m_pushPa: "🔔 Notify me about new messages", m_pushErPa: "🔔 Notifications are on for this device.", m_pushAv: "Turn off", m_pushBlokkert: "Notifications are blocked for the app. Turn them on in the phone settings.", m_pushIos: "Want notifications about new messages on iPhone? Add the app to the Home Screen (Share → Add to Home Screen) and open it from there.", m_pushOk: "Notifications are on", m_pushFeil: "Could not turn on notifications", kallenavn: "Nickname", kallenavnHint: "Shown in the phone list and when someone searches for you in Messages.", kallenavnLagret: "Nickname saved"
   },
   fi: {
@@ -1512,6 +1517,7 @@ const TXT = {
     utkastBilder: "Kuvat säilyvät, mutta eivät selviä sovelluksen uudelleenkäynnistyksestä ennen kuin tallennat",
     slettKontrollSp: "Poistetaanko tämä tarkastus pysyvästi?",
     kontrollSlettet: "Tarkastus poistettu",
+    m_meg: "minä", m_tidligere: "Aiemmin keskustelussa", m_slettTraadSp: "Poistetaanko koko keskustelu ({0} viestiä) listaltasi?",
     m_tittel: "Viestit", m_innboks: "Saapuneet", m_sendt: "Lähetetyt", m_ny: "Uusi viesti", m_ingen: "Ei viestejä.", m_til: "Vastaanottaja", m_fra: "Lähettäjä", m_type_person: "Yksi henkilö", m_type_avd: "Osasto", m_type_alle: "Kaikki osastot", m_velgPerson: "Valitse henkilö…", m_emne: "Aihe", m_tekst: "Viesti", m_send: "Lähetä", m_sendtOk: "Viesti lähetetty", m_svar: "Vastaa", m_sv: "Vs:", m_slett: "Poista viesti", m_slettSp: "Poistetaanko viesti? Se poistetaan vain sinulta – muilla se säilyy.", m_fjernet: "Viesti poistettu", m_utenEmne: "(ei aihetta)", m_tilAvd: "Osastolle {0}", m_tilAlle: "Kaikille osastoille", m_intern: "Viestit kulkevat vain RC Portalin jäsenten välillä. Mitään ei lähetetä sähköpostina, eikä mitään tule ulkopuolelta.", m_velgMottaker: "Valitse vastaanottaja", m_tomTekst: "Kirjoita viesti", m_leggVed: "Liitä tiedosto", m_vedlegg: "Liitteet", m_forStor: "{0} on liian suuri (enintään {1} Mt tiedostoa kohden)", m_forMange: "Enintään {0} liitettä viestiä kohden", m_forMyeTotalt: "Liitteiden yhteiskoko voi olla enintään {0} Mt", m_fjernVedlegg: "Poista", m_nyPost: "Sinulle on tullut uusi viesti", m_nyPostN: "Sinulle on tullut {0} uutta viestiä", m_alleSp: "Lähetetäänkö viesti kaikille kerhon osastoille?", m_sok: "Hae nimellä, lempinimellä, asemalla tai osastolla", m_ingenTreff: "Ei osumia", m_svarAlle: "Vastaa kaikille", m_videresend: "Välitä", m_vs: "VL:", m_vsHode: "---------- Välitetty viesti ----------", m_dato: "Päivä", m_leggTil: "Lisää listalta…", m_grupper: "Ryhmät", m_hele: "Koko {0}", m_alleKort: "Kaikki osastot", m_fjernMottaker: "Poista {0}", m_mottakere: "Vastaanottajat", m_pushPa: "🔔 Ilmoita uusista viesteistä", m_pushErPa: "🔔 Ilmoitukset ovat päällä tässä laitteessa.", m_pushAv: "Poista käytöstä", m_pushBlokkert: "Ilmoitukset on estetty sovellukselta. Salli ne puhelimen asetuksista.", m_pushIos: "Haluatko ilmoitukset uusista viesteistä iPhonessa? Lisää sovellus Koti-valikkoon (Jaa → Lisää Koti-valikkoon) ja avaa se sieltä.", m_pushOk: "Ilmoitukset ovat päällä", m_pushFeil: "Ilmoituksia ei saatu päälle", kallenavn: "Lempinimi", kallenavnHint: "Näkyy puhelinluettelossa ja kun joku hakee sinua Viesteissä.", kallenavnLagret: "Lempinimi tallennettu"
   }
 };
@@ -4332,7 +4338,7 @@ const A = {
   svarMelding(el) {
     const m = finnMelding(el.dataset.id); if (!m) return;
     const emne = /^(sv|re|vs|aw|fwd|vl):/i.test(m.emne) ? m.emne : (t('m_sv') + ' ' + (m.emne || '')).trim();
-    NY = nyUtkast({ mot: el.dataset.alle ? svarAlleMot(m) : [{ type: 'person', til: m.fraTlf, navn: m.fra }], emne, svarPa: m.svarPa || m.id });
+    NY = nyUtkast({ mot: el.dataset.alle ? svarAlleMot(m) : [{ type: 'person', til: m.fraTlf, navn: m.fra }], emne, svarPa: traadRot(m) });
     apne(visNyMelding);
   },
   videresendMelding(el) {
@@ -4343,9 +4349,9 @@ const A = {
     apne(visNyMelding);
   },
   async skjulMelding(el) {
-    if (!confirm(t('m_slettSp'))) return;
-    const id = el.dataset.id;
-    await medKnapp(el, async () => { await mailApi('skjulMelding', { id }); await lastMeldinger(); toast(t('m_fjernet')); tilbake(); });
+    const l = traadFor(el.dataset.id) || [{ id: el.dataset.id }];
+    if (!confirm(l.length > 1 ? t('m_slettTraadSp', l.length) : t('m_slettSp'))) return;
+    await medKnapp(el, async () => { for (const m of l) await mailApi('skjulMelding', { id: m.id }); await lastMeldinger(); toast(t('m_fjernet')); tilbake(); });
   },
   tlfPdf(el) { medKnapp(el, tlfPdf); },
   vcfPerson(el) { const a = TLF.avdelinger[+el.dataset.avd], p = a && a.personer[+el.dataset.p]; if (p) lastNedVcf(p.navn, vKort(p, a.navn)); },
@@ -5165,44 +5171,65 @@ function svarAlleMot(m) {
   return ut;
 }
 const finnMelding = id => MLD && (MLD.innboks.find(x => x.id === id) || MLD.sendt.find(x => x.id === id));
+// Conversations (Magnus, Dec 2026): a reply carries svarPa = the first message, so a thread = the first message and every reply to it.
+const traadRot = m => { let x = m; for (let i = 0; i < 30 && x.svarPa; i++) { const p = finnMelding(x.svarPa); if (!p) return x.svarPa; x = p; } return x.id; };
+function traader() {
+  const alle = {}, grp = {};
+  MLD.sendt.forEach(m => { alle[m.id] = m; }); MLD.innboks.forEach(m => { alle[m.id] = m; });   // in both lists (sent to an own group): the inbox copy
+  Object.values(alle).forEach(m => { const k = traadRot(m); (grp[k] = grp[k] || []).push(m); });
+  return Object.values(grp).map(l => l.sort((a, b) => String(a.tid).localeCompare(String(b.tid)))).sort((a, b) => String(b[b.length - 1].tid).localeCompare(String(a[a.length - 1].tid)));
+}
+const traadFor = id => { const m = finnMelding(id); if (!m) return null; const k = traadRot(m); return traader().find(l => traadRot(l[0]) === k) || [m]; };
+const erEgenMld = m => MLD.sendt.some(x => x.id === m.id) && !MLD.innboks.some(x => x.id === m.id);
 async function visMeldinger() {
   if (!MLD) {
     tegnLag(t('m_tittel'), `<p class="dempet">${t('laster')}</p>`);
     try { await lastMeldinger(); } catch (e) { return tegnLag(t('m_tittel'), `<div class="banner v1">${esc(e.message)}</div>`); }
   }
-  const sendt = MLD_DEL === 'sendt', liste = sendt ? MLD.sendt : MLD.innboks;
+  const sendt = MLD_DEL === 'sendt', ider = {};
+  (sendt ? MLD.sendt : MLD.innboks).forEach(m => { ider[m.id] = 1; });
+  const liste = traader().filter(l => l.some(m => ider[m.id]));
   // Mail-only mode (mail.bmcatlantic.eu): the phone list, and the members page for leaders, are reached from the inbox (Magnus, Dec 2026).
   const mailKnapper = MAILMODUS && S.d ? `<div class="${erLeder() ? 'valg2' : ''}" style="margin:-4px 0 12px"><button type="button" class="bred mailknapp" style="margin:0" data-a="telefonliste">${svg(IKON.telefon)} ${t('telefonliste')}</button>${erLeder() ? `<button type="button" class="bred mailknapp" style="margin:0" data-a="mailMedlemmer">${svg(IKON.folk)} ${t('medlemmer')}</button>` : ''}</div>` : '';
   tegnLag(t('m_tittel'), `<button type="button" class="primar bred nymelding" data-a="nyMelding">${svg(IKON.post)} ${t('m_ny')}</button>${mailKnapper}
     <div class="valg2" style="margin-bottom:12px"><button type="button" data-a="mldDel" data-v="inn" class="${sendt ? '' : 'valgt'}">${t('m_innboks')}${MLD.ulest ? ` (${MLD.ulest})` : ''}</button><button type="button" data-a="mldDel" data-v="sendt" class="${sendt ? 'valgt' : ''}">${t('m_sendt')}</button></div>
     ${pushKort()}
-    ${liste.length ? liste.map(m => `<button type="button" class="kort mldrad${m.lest ? '' : ' ulest'}" data-a="apneMelding" data-id="${esc(m.id)}">
-      <div class="mldtopp"><b>${esc(sendt ? mldTil(m) : mldFra(m))}</b><small>${esc(fmtAktiv(m.tid))}</small></div>
-      <div class="mldemne">${m.vedlegg && m.vedlegg.length ? '📎 ' : ''}${esc(m.emne || t('m_utenEmne'))}</div><div class="mldutdrag">${esc(m.tekst.slice(0, 160))}</div>
-      ${!sendt && m.tilType !== 'person' ? `<span class="merke mldmerke">${esc(mldTil(m, true))}</span>` : ''}</button>`).join('') : `<p class="tom">${t('m_ingen')}</p>`}
+    ${liste.length ? liste.map(l => {
+      const forste = l[0], siste = l[l.length - 1], ulest = l.some(m => !m.lest && MLD.innboks.some(x => x.id === m.id));
+      const navn = [...new Set(l.map(m => erEgenMld(m) ? t('m_meg') : m.fra))];
+      const hvem = l.length === 1 ? (sendt ? mldTil(forste) : mldFra(forste)) : navn.join(', ');
+      return `<button type="button" class="kort mldrad${ulest ? ' ulest' : ''}" data-a="apneMelding" data-id="${esc(forste.id)}">
+      <div class="mldtopp"><b>${esc(hvem)}${l.length > 1 ? ` <span class="mldantall">${l.length}</span>` : ''}</b><small>${esc(fmtAktiv(siste.tid))}</small></div>
+      <div class="mldemne">${l.some(m => m.vedlegg && m.vedlegg.length) ? '📎 ' : ''}${esc(forste.emne || t('m_utenEmne'))}</div><div class="mldutdrag">${l.length > 1 ? esc((erEgenMld(siste) ? t('m_meg') : siste.fra) + ': ') : ''}${esc(siste.tekst.slice(0, 160))}</div>
+      ${!sendt && forste.tilType !== 'person' ? `<span class="merke mldmerke">${esc(mldTil(forste, true))}</span>` : ''}</button>`;
+    }).join('') : `<p class="tom">${t('m_ingen')}</p>`}
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>${MAILMODUS ? sprakKnapper() : ''}`);
   if (PUSH === null && pushMulig() && !visMeldinger._sjekket) { visMeldinger._sjekket = true; pushStatus().then(p => { if (p && MLD) visMeldinger(); }); }
 }
 const VLENKER = {};   // message id → direct attachment links from the mail server (valid an hour)
 function visMelding(id) {
-  const m = finnMelding(id);
-  if (!m) return tilbake();
-  if ((m.vedlegg || []).length && !VLENKER[id] && S.d && S.d.mailServer) mailApi('vedleggLenker', { id }).then(r => { VLENKER[id] = r.lenker; setTimeout(() => { delete VLENKER[id]; }, 50 * 60000); }).catch(() => {});
-  const egen = MLD.sendt.includes(m);
-  if (!m.lest) {
-    m.lest = true; MLD.ulest = Math.max(0, MLD.ulest - 1); S.d.meldingerUlest = MLD.ulest; oppdaterPostKnapp();
-    mailApi('lesMelding', { id }).catch(() => {});
-  }
-  tegnLag(m.emne || t('m_utenEmne'), `<div class="kort">
-    <p class="dempet" style="margin:0 0 4px">${t('m_fra')}: <b style="color:var(--tekst)">${esc(mldFra(m))}</b></p>
-    <p class="dempet" style="margin:0 0 4px">${m.tilType === 'person' ? `${t('m_til')}: ${esc(egen ? m.tilNavn : meg().navn)}` : m.tilType === 'flere' ? `${t('m_til')}: ${esc(mldTil(m, true))}` : esc(mldTil(m))}</p>
-    <p class="dempet" style="margin:0 0 12px">${esc(fmtAktiv(m.tid))}</p>
-    <div class="mldtekst">${esc(m.tekst)}</div></div>
-    ${(m.vedlegg || []).length ? `<p class="felt-tittel">${t('m_vedlegg')}</p>${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}"${v.gs ? ' data-gs="1"' : ''}>📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}` : ''}
-    ${!egen && m.fraTlf ? `<button type="button" class="primar bred" data-a="svarMelding" data-id="${esc(m.id)}">${t('m_svar')}</button>` : ''}
-    ${svarAlleMot(m).length > 1 ? `<button type="button" class="bred" data-a="svarMelding" data-alle="1" data-id="${esc(m.id)}">${t('m_svarAlle')}</button>` : ''}
-    <button type="button" class="bred" data-a="videresendMelding" data-id="${esc(m.id)}">${t('m_videresend')}</button>
-    <button type="button" class="bred" data-a="skjulMelding" data-id="${esc(m.id)}">${t('m_slett')}</button>`);
+  const l = traadFor(id);
+  if (!l) return tilbake();
+  const siste = l[l.length - 1], fraAndre = l.filter(m => !erEgenMld(m) && m.fraTlf), svarTil = fraAndre[fraAndre.length - 1];
+  l.forEach(m => {
+    if ((m.vedlegg || []).length && !VLENKER[m.id] && S.d && S.d.mailServer) mailApi('vedleggLenker', { id: m.id }).then(r => { VLENKER[m.id] = r.lenker; setTimeout(() => { delete VLENKER[m.id]; }, 50 * 60000); }).catch(() => {});
+    if (!m.lest) {
+      m.lest = true; MLD.ulest = Math.max(0, MLD.ulest - 1); S.d.meldingerUlest = MLD.ulest; oppdaterPostKnapp();
+      mailApi('lesMelding', { id: m.id }).catch(() => {});
+    }
+  });
+  const kort = m => { const egen = erEgenMld(m); return `<div class="kort mldtraad${egen ? ' egen' : ''}">
+    <div class="mldtopp"><b>${esc(egen ? t('m_meg') : mldFra(m))}</b><small class="dempet">${esc(fmtAktiv(m.tid))}</small></div>
+    <p class="dempet" style="margin:2px 0 10px;font-size:13px">${t('m_til')}: ${esc(m.tilType === 'person' ? (egen ? m.tilNavn : meg().navn) : mldTil(m, true))}</p>
+    <div class="mldtekst">${esc(m.tekst)}</div>
+    ${(m.vedlegg || []).length ? `<div style="margin-top:10px">${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}"${v.gs ? ' data-gs="1"' : ''}>📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}</div>` : ''}</div>`; };
+  tegnLag(l[0].emne || t('m_utenEmne'), `${l.map(kort).join('')}
+    ${svarTil ? `<button type="button" class="primar bred" data-a="svarMelding" data-id="${esc(svarTil.id)}">${t('m_svar')}</button>` : ''}
+    ${svarAlleMot(siste).length > (svarTil ? 1 : 0) ? `<button type="button" class="${svarTil ? '' : 'primar '}bred" data-a="svarMelding" data-alle="1" data-id="${esc(siste.id)}">${t('m_svarAlle')}</button>` : ''}
+    <button type="button" class="bred" data-a="videresendMelding" data-id="${esc(siste.id)}">${t('m_videresend')}</button>
+    <button type="button" class="bred" data-a="skjulMelding" data-id="${esc(l[0].id)}">${t('m_slett')}</button>`);
+  const sisteKort = [...document.querySelectorAll('.mldtraad')].pop();
+  if (l.length > 1 && sisteKort) sisteKort.scrollIntoView({ block: 'start' });
 }
 /** Recipient search: suggestions while typing – name, nickname, position (phone list Status), app role and chapter; every word must match. */
 const sokNorm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae');
@@ -5264,6 +5291,8 @@ function visNyMelding() {
     ${vsFiler.length || NY.filer.length ? `<div class="mldfiler">${vsFiler.map(v => `<div class="mldfil">📎 <span>${esc(v.navn)}</span><small>${filStr(v.str)}</small></div>`).join('')}${NY.filer.map((f, i) => `<div class="mldfil">📎 <span>${esc(f.name)}</span><small>${filStr(f.size)}</small><button type="button" data-a="mldFjernFil" data-nr="${i}">${t('m_fjernVedlegg')}</button></div>`).join('')}</div>` : ''}
     ${NY.filer.length < VEDLEGG.antall ? `<label class="knapp bred" style="margin-bottom:12px">📎 ${t('m_leggVed')}<input type="file" multiple data-mld-filer hidden></label>` : ''}
     <button class="primar bred">${t('m_send')}</button></form>
+    ${(() => { const l = NY.svarPa ? traadFor(NY.svarPa) : null; return l ? `<p class="felt-tittel" style="margin-top:18px">${t('m_tidligere')}</p>${l.slice().reverse().map(m => `<div class="kort mldtraad${erEgenMld(m) ? ' egen' : ''}" style="opacity:.85">
+      <div class="mldtopp"><b>${esc(erEgenMld(m) ? t('m_meg') : mldFra(m))}</b><small class="dempet">${esc(fmtAktiv(m.tid))}</small></div><div class="mldtekst" style="margin-top:6px">${esc(m.tekst)}</div></div>`).join('')}` : ''; })()}
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>`);
   const f = $('#mldSkjema');
   const les = () => { const d = Object.fromEntries(new FormData(f)); NY.emne = d.emne || ''; NY.tekst = d.tekst || ''; return d; };
@@ -5295,7 +5324,7 @@ function visNyMelding() {
     await medKnapp($('button.primar', f), async () => {
       const vedlegg = await Promise.all(NY.filer.map(async fil => ({ data: await lesSomDataUrl(fil), filnavn: fil.name, mime: fil.type || '' })));
       await mailApi('sendMelding', { mottakere: NY.mot.map(x => ({ type: x.type, til: x.til })), emne: d.emne || '', tekst: d.tekst, svarPa: NY.svarPa || '', videresendFra: NY.vs ? NY.vs.id : '', vedlegg });
-      NY = null; MLD_DEL = 'sendt'; await lastMeldinger(); toast(t('m_sendtOk')); tilbake();
+      const svar = !!NY.svarPa; NY = null; if (!svar) MLD_DEL = 'sendt'; await lastMeldinger(); toast(t('m_sendtOk')); tilbake();
     });
   };
 }
