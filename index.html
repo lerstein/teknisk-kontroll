@@ -2032,7 +2032,7 @@ function renderMail() {
   document.title = t('m_tittel') + ' · ' + t('app');
   if (!harMeldinger()) {
     lukkAlle();
-    $('#app').innerHTML = `<main class="login"><h1>${ordmerke(false)}</h1><div class="banner v1">${esc(velgSprak('Mail is not available for your club yet.', 'Meldinger er ikke tilgjengelig for klubben din ennå.', 'Viestit eivät ole vielä käytössä kerhossasi.'))}</div>
+    $('#app').innerHTML = `<main class="login"><h1>${ordmerke(false)}</h1><div class="banner v1">${esc(K().ordmerke === 'bmcportal' ? velgSprak('You do not have access to mail.', 'Du har ikke tilgang til meldinger.', 'Sinulla ei ole pääsyä viesteihin.') : velgSprak('Mail is not available for your club yet.', 'Meldinger er ikke tilgjengelig for klubben din ennå.', 'Viestit eivät ole vielä käytössä kerhossasi.'))}</div>
       <button type="button" class="bred" data-a="loggUt">${t('loggUt')}</button>${sprakKnapper()}</main>`;
     return;
   }
