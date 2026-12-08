@@ -76,5 +76,7 @@ Envelope button in the header (next to the phone list), shown only when the back
 Closed system: messages only between logged-in users of the same club backend – nothing is e-mailed or comes in from outside.
 Anyone can write to anyone; RC/officer/president/secretary can send as their chapter; admin and officer to any chapter and to all chapters.
 Backend actions `meldinger`, `sendMelding`, `lesMelding`, `skjulMelding`, `hentVedlegg`, `ulesteMeldinger` (see `rcportal-backend/CLAUDE.md`).
+Since 2026-12-08 BMC's messages live on the Hetzner mail server: when `hentData` sends `mailServer`, `mailApi()` posts those actions there
+(same origin `/api/` on *.bmcatlantic.eu). Old attachments (`gs`) are still fetched from the Apps Script backend.
 Attachments: max 5, 10 MB each, 15 MB total (`VEDLEGG`). The open app checks for new mail every minute and when it comes back on screen
 (toast, count on the envelope, `setAppBadge` on the app icon where supported). No push notifications when the app is closed – that needs a push server.
