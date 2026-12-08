@@ -2,6 +2,8 @@
 # Publishes main to portal.bmcatlantic.eu (repo lerstein/bmcportal) and mail.bmcatlantic.eu (repo lerstein/bmcmail).
 # Same files as main, with their own CNAME, a robots.txt that keeps search engines out, and no tools/.
 # mail.* runs the app in mail-only mode (MAILMODUS in index.html, by hostname).
+# Also copies the same files to the Hetzner web hotel (public_html/portal and public_html/mail) when the ssh host
+# «bmcatlantic» is set up (~/.ssh/config, key ~/.ssh/bmcatlantic) – see CLAUDE.md.
 # Run after every push to main:  sh tools/deploy-portal.sh
 set -e
 cd "$(git rev-parse --show-toplevel)"
@@ -21,3 +23,26 @@ for MAL in portal:bmcportal mail:bmcmail; do
   echo "$NAVN.bmcatlantic.eu <- $(git rev-parse --short origin/main)"
 done
 rm -f "$IDX"
+
+# Hetzner web hotel (www58.your-server.de) – same files, plus .htaccess so the app updates at once.
+if ssh -q -o BatchMode=yes -o ConnectTimeout=10 bmcatlantic true 2>/dev/null; then
+  TMP=$(mktemp -d); chmod 755 "$TMP"
+  git archive origin/main | tar -x -C "$TMP"
+  rm -rf "$TMP/tools" "$TMP/CLAUDE.md" "$TMP/README.md" "$TMP/CNAME"
+  printf 'User-agent: *\nDisallow: /\n' > "$TMP/robots.txt"
+  cat > "$TMP/.htaccess" <<'HT'
+Options -Indexes
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+HT
+  for NAVN in portal mail; do
+    rsync -rlptz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete "$TMP/" "bmcatlantic:public_html/$NAVN/"
+    echo "Hetzner $NAVN.bmcatlantic.eu <- $(git rev-parse --short origin/main)"
+  done
+  rm -rf "$TMP"
+else
+  echo "Hetzner: ssh host bmcatlantic not reachable – skipped"
+fi
