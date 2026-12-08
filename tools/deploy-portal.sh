@@ -44,7 +44,16 @@ Options -Indexes
 </IfModule>
 HT
   for NAVN in portal mail; do
-    rsync -rlptz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --exclude /api "$TMP/" "bmcatlantic:public_html/$NAVN/"
+    # Only Bandidos uses these hosts: put the BMC name and icons in the static <head>, so iPhone's «Add to Home Screen»
+    # suggests the right name (it does not always see what the inline script sets). mail.* is called BMC Mail.
+    APP="BMC Portal"; [ "$NAVN" = mail ] && APP="BMC Mail"
+    UT=$(mktemp -d); chmod 755 "$UT"; cp -Rp "$TMP/." "$UT/"
+    APP="$APP" perl -0pi -e 's#content="RC Portal"#content="$ENV{APP}"#; s#<title>RC Portal</title>#<title>$ENV{APP}</title>#;
+      s#href="manifest.webmanifest"#href="manifest-bmc.webmanifest"#; s#rel="apple-touch-icon" href="icon-180.png"#rel="apple-touch-icon" href="icon-bmc-180.png"#;
+      s#href="icon-192.png"#href="icon-bmc-192.png"#; s#= .BMC Portal.;#= "$ENV{APP}";#g' "$UT/index.html"
+    APP="$APP" perl -pi -e 's#"(short_)?name": "BMC Portal"#"$1name": "$ENV{APP}"#' "$UT/manifest-bmc.webmanifest"
+    rsync -rlptz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --exclude /api "$UT/" "bmcatlantic:public_html/$NAVN/"
+    rm -rf "$UT"
     echo "Hetzner $NAVN.bmcatlantic.eu <- $(git rev-parse --short origin/main)"
   done
   rm -rf "$TMP"
