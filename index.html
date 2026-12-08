@@ -3231,7 +3231,7 @@ async function visUtland(hent) {
     return `<h3>${esc(velgSprak(...(UT_LAND[land] || [land, land, land])))} – ${esc(avd)} · ${liste.length - mangler}/${liste.length}</h3>
       ${mangler && UTL.signal ? `<button type="button" class="bred" data-a="utSend" data-avd="${esc(avd)}" data-n="${mangler}">📨 ${t('ut_sendAvd', mangler)}</button>` : ''}
       ${liste.map(x => `<div class="kort"><div class="linje1"><b>${esc(x.navn)}${x.kallenavn ? ` «${esc(x.kallenavn)}»` : ''}</b>${status(x)}</div>
-        <div class="dempet">${x.stilling ? `<b>${esc(x.stilling)}</b>` : `<span class="oransje">${t('ut_ingenTittel')}</span>`} · ${esc(x.telefon)}${x.sistAktiv ? ' · ' + esc(t('sistAktiv', fmtAktiv(x.sistAktiv))) : ''}</div>
+        <div class="dempet">${x.stilling ? `<b>${esc(x.stilling)}</b>` : `<span class="oransje">${t('ut_ingenTittel')}</span>`} · ${esc(x.telefon)}${x.epost ? ' · ' + esc(x.epost) : ''}${x.sistAktiv ? ' · ' + esc(t('sistAktiv', fmtAktiv(x.sistAktiv))) : ''}</div>
         <div style="display:flex;gap:8px;margin-top:8px"><button type="button" style="margin:0;padding:6px 12px;font-size:14px" data-a="utRediger" data-tlf="${esc(x.telefon)}">✏️ ${t('ut_rediger')}</button>
         ${!x.aktivert && UTL.signal ? `<button type="button" style="margin:0;padding:6px 12px;font-size:14px" data-a="utSend" data-tlf="${esc(x.telefon)}" data-navn="${esc(x.navn)}">${x.signal ? t('ut_sendIgjen') : t('ut_send')}</button>` : ''}</div></div>`).join('')}`;
   }).join('');
@@ -3251,6 +3251,15 @@ function visUtRediger() {
       ${felt('stilling', t('ut_stilling'), x.stilling, 'maxlength="40" list="utTitler" autocomplete="off"')}
       ${felt('avdeling', t('ut_avdeling'), x.avdeling, 'required maxlength="40" list="utAvd" autocomplete="off"')}
       ${felt('nyTelefon', t('ut_telefon'), x.telefon, 'required type="tel" inputmode="tel" autocomplete="off"')}
+      ${felt('epost', t('epost'), x.epost, 'type="email" inputmode="email" autocapitalize="off" maxlength="80" autocomplete="off"')}
+      ${felt('fodt', t('bursdagKort'), x.fodt, 'type="date"')}
+      ${felt('medlem_siden', t('medlemSiden'), x.medlem_siden, 'type="date"')}
+      ${erHangProsp(x.stilling, x.medlem_siden) ? felt('hang_siden', t('hangSiden'), x.hang_siden, 'type="date"') + felt('prospect_siden', t('prospSiden'), x.prospect_siden, 'type="date"') : ''}
+      <label class="sjekk"><input type="checkbox" name="livstid" ${x.livstid ? 'checked' : ''}> Vida Miembro</label>
+      <p class="dempet" style="margin:10px 0 4px">${t('sertifikater')}</p>
+      <div class="sertrad"><label class="sjekk"><input type="checkbox" name="bil" ${x.bil ? 'checked' : ''}> ${t('sertBil')}</label>
+        <label class="sjekk"><input type="checkbox" name="mc" ${x.mc ? 'checked' : ''}> MC</label>
+        <label class="sjekk"><input type="checkbox" name="buss" ${x.buss ? 'checked' : ''}> ${t('sertBuss')}</label></div>
       <datalist id="utTitler">${UT_TITLER.map(v => `<option value="${esc(v)}">`).join('')}</datalist>
       <datalist id="utAvd">${avd.map(v => `<option value="${esc(v)}">`).join('')}</datalist>
       <button class="primar bred" style="margin:4px 0 0">${t('ut_lagre')}</button></form>
@@ -3258,6 +3267,8 @@ function visUtRediger() {
   $('#utSkjema').onsubmit = async ev => {
     ev.preventDefault();
     const f = Object.fromEntries(new FormData(ev.target));
+    ['livstid', 'bil', 'mc', 'buss'].forEach(k => { f[k] = !!ev.target.elements[k].checked; });   // unticked boxes are not in FormData
+    ['hang_siden', 'prospect_siden'].forEach(k => { if (!(k in f)) f[k] = x[k] || ''; });           // hidden for full members: keep what is there
     await medKnapp($('button.primar', ev.target), async () => {
       await api('lagreUtland', Object.assign({ telefon: x.telefon || '', land: x.land || (UTL.personer[0] || {}).land || 'ie' }, f));
       toast(t('ut_lagret')); tilbake(); await visUtland(true);
