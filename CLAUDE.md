@@ -56,8 +56,11 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 the inbox is the start page with no back button, «Logg ut» in its header and language buttons at the bottom.
 On the portal, `?post` opens Meldinger once after login.
 Recipient search in New message (`mldSokOppsett`): suggestions while typing, every word must match name, nickname, position (phone-list
-Status), app role or chapter. Members set their nickname on Konto (`lagreKallenavn`, BMC only – the field shows only when `bruker.kallenavn` is sent);
-it shows in the phone list as «nickname».
+Status), app role or chapter. Nicknames are set on the member profile (visBruker – own profile, or admin/RC for others; `lagreKallenavn`, BMC only – the field shows
+only when the backend sends `kallenavn` on users); they show in the phone list as «nickname».
+Several recipients (Dec 2026, bmc v57): New message has recipient chips (`NY.mot` = [{ type: person|avdeling|alle, til, navn }]) filled from the
+search or the «Legg til fra listen…» dropdown (groups = chapters/all the user may send to). Messages have Svar, Svar alle (`svarAlleMot`:
+sender + other recipients, groups only where allowed) and Videresend (quoted text, `videresendFra` brings the attachments).
 The Christmas decorations (julepynt) were removed in Dec 2026 at Magnus's request.
 
 ## Meldinger (internal mail)

@@ -41,6 +41,10 @@ button.tlfknapp{background:none;border:1.5px solid var(--kant,#2b3038);border-ra
 button.tlfknapp svg{width:19px;height:19px}
 .kallenavn{color:var(--aksent);font-weight:500}
 .mldsok{position:relative;margin-bottom:8px}
+.mldmot{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.mldmot span{display:inline-flex;align-items:center;gap:4px;background:var(--kort2);border:1px solid var(--linje);border-radius:999px;padding:3px 4px 3px 11px;font-size:14px}
+.mldmot span.gruppe{border-color:var(--gull,#ffa326)}
+.mldmot button{background:none;border:0;min-height:0;padding:2px 7px;color:var(--dempet);font-size:16px;line-height:1}
 .mldforslag{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--kort2);border:1px solid var(--linje);border-radius:var(--r);margin-top:4px;max-height:320px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .mldforslag button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--linje);border-radius:0;padding:9px 12px;min-height:0;color:var(--tekst)}
 .mldforslag button:first-child{border-top:0}
@@ -604,7 +608,7 @@ const TXT = {
     bildeKommentar: 'Kommentar til bildet', bildeKommentarLagret: 'Kommentar lagret', lagreBildeKommentar: 'Lagre kommentar', sykkelBilder: 'Bilder av sykkelen', slettBilde: 'Slett bilde', slettBildeSp: 'Slette bildet?', bildeSlettet: 'Bilde slettet',
     utkastBilder: 'Bildene er med, men tåler ikke omstart av appen før du lagrer',
     slettKontrollSp: 'Slette denne kontrollen for godt?', kontrollSlettet: 'Kontroll slettet',
-    m_tittel: "Meldinger", m_innboks: "Innboks", m_sendt: "Sendt", m_ny: "Ny melding", m_ingen: "Ingen meldinger.", m_til: "Til", m_fra: "Fra", m_type_person: "Én person", m_type_avd: "Avdeling", m_type_alle: "Alle avdelinger", m_velgPerson: "Velg person…", m_emne: "Emne", m_tekst: "Melding", m_send: "Send", m_sendtOk: "Meldingen er sendt", m_svar: "Svar", m_sv: "Sv:", m_slett: "Fjern fra listen min", m_slettSp: "Fjerne meldingen fra listen din? De andre har den fortsatt.", m_fjernet: "Meldingen er fjernet", m_utenEmne: "(uten emne)", m_tilAvd: "Til avdeling {0}", m_tilAlle: "Til alle avdelinger", m_intern: "Meldingene går bare mellom medlemmer i RC Portal. Ingenting sendes ut som e-post, og ingenting kommer inn utenfra.", m_velgMottaker: "Velg mottaker", m_tomTekst: "Skriv en melding", m_leggVed: "Legg ved fil", m_vedlegg: "Vedlegg", m_forStor: "{0} er for stor (maks {1} MB per fil)", m_forMange: "Maks {0} vedlegg per melding", m_forMyeTotalt: "Vedleggene kan til sammen være maks {0} MB", m_fjernVedlegg: "Fjern", m_nyPost: "Du har fått en ny melding", m_nyPostN: "Du har {0} nye meldinger", m_alleSp: "Sende meldingen til alle avdelingene i klubben?", m_sok: "Søk på navn, kallenavn, stilling eller avdeling", m_ingenTreff: "Ingen treff", kallenavn: "Kallenavn", kallenavnHint: "Vises i telefonlisten og når noen søker etter deg i Meldinger.", kallenavnLagret: "Kallenavnet er lagret"
+    m_tittel: "Meldinger", m_innboks: "Innboks", m_sendt: "Sendt", m_ny: "Ny melding", m_ingen: "Ingen meldinger.", m_til: "Til", m_fra: "Fra", m_type_person: "Én person", m_type_avd: "Avdeling", m_type_alle: "Alle avdelinger", m_velgPerson: "Velg person…", m_emne: "Emne", m_tekst: "Melding", m_send: "Send", m_sendtOk: "Meldingen er sendt", m_svar: "Svar", m_sv: "Sv:", m_slett: "Fjern fra listen min", m_slettSp: "Fjerne meldingen fra listen din? De andre har den fortsatt.", m_fjernet: "Meldingen er fjernet", m_utenEmne: "(uten emne)", m_tilAvd: "Til avdeling {0}", m_tilAlle: "Til alle avdelinger", m_intern: "Meldingene går bare mellom medlemmer i RC Portal. Ingenting sendes ut som e-post, og ingenting kommer inn utenfra.", m_velgMottaker: "Velg mottaker", m_tomTekst: "Skriv en melding", m_leggVed: "Legg ved fil", m_vedlegg: "Vedlegg", m_forStor: "{0} er for stor (maks {1} MB per fil)", m_forMange: "Maks {0} vedlegg per melding", m_forMyeTotalt: "Vedleggene kan til sammen være maks {0} MB", m_fjernVedlegg: "Fjern", m_nyPost: "Du har fått en ny melding", m_nyPostN: "Du har {0} nye meldinger", m_alleSp: "Sende meldingen til alle avdelingene i klubben?", m_sok: "Søk på navn, kallenavn, stilling eller avdeling", m_ingenTreff: "Ingen treff", m_svarAlle: "Svar alle", m_videresend: "Videresend", m_vs: "Vs:", m_vsHode: "---------- Videresendt melding ----------", m_dato: "Dato", m_leggTil: "Legg til fra listen…", m_grupper: "Grupper", m_hele: "Hele {0}", m_alleKort: "Alle avdelinger", m_fjernMottaker: "Fjern {0}", m_mottakere: "Mottakere", kallenavn: "Kallenavn", kallenavnHint: "Vises i telefonlisten og når noen søker etter deg i Meldinger.", kallenavnLagret: "Kallenavnet er lagret"
   },
   en: {
     app: 'RC Portal', undertittel: 'Technical inspection · Wolfpack · Handbook', laster: 'Loading…', vent: 'Please wait…', tilbake: '‹ Back',
@@ -757,7 +761,7 @@ const TXT = {
     bildeKommentar: 'Photo comment', bildeKommentarLagret: 'Comment saved', lagreBildeKommentar: 'Save comment', sykkelBilder: 'Bike photos', slettBilde: 'Delete photo', slettBildeSp: 'Delete the photo?', bildeSlettet: 'Photo deleted',
     utkastBilder: "Photos are kept, but won't survive an app restart until you save",
     slettKontrollSp: 'Delete this inspection permanently?', kontrollSlettet: 'Inspection deleted',
-    m_tittel: "Messages", m_innboks: "Inbox", m_sendt: "Sent", m_ny: "New message", m_ingen: "No messages.", m_til: "To", m_fra: "From", m_type_person: "One person", m_type_avd: "Chapter", m_type_alle: "All chapters", m_velgPerson: "Choose a person…", m_emne: "Subject", m_tekst: "Message", m_send: "Send", m_sendtOk: "Message sent", m_svar: "Reply", m_sv: "Re:", m_slett: "Remove from my list", m_slettSp: "Remove the message from your list? Everyone else still has it.", m_fjernet: "Message removed", m_utenEmne: "(no subject)", m_tilAvd: "To chapter {0}", m_tilAlle: "To all chapters", m_intern: "Messages only go between members in RC Portal. Nothing is sent out as e-mail, and nothing comes in from outside.", m_velgMottaker: "Choose a recipient", m_tomTekst: "Write a message", m_leggVed: "Attach file", m_vedlegg: "Attachments", m_forStor: "{0} is too large (max {1} MB per file)", m_forMange: "At most {0} attachments per message", m_forMyeTotalt: "The attachments can be at most {0} MB in total", m_fjernVedlegg: "Remove", m_nyPost: "You have a new message", m_nyPostN: "You have {0} new messages", m_alleSp: "Send the message to every chapter in the club?", m_sok: "Search by name, nickname, position or chapter", m_ingenTreff: "No matches", kallenavn: "Nickname", kallenavnHint: "Shown in the phone list and when someone searches for you in Messages.", kallenavnLagret: "Nickname saved"
+    m_tittel: "Messages", m_innboks: "Inbox", m_sendt: "Sent", m_ny: "New message", m_ingen: "No messages.", m_til: "To", m_fra: "From", m_type_person: "One person", m_type_avd: "Chapter", m_type_alle: "All chapters", m_velgPerson: "Choose a person…", m_emne: "Subject", m_tekst: "Message", m_send: "Send", m_sendtOk: "Message sent", m_svar: "Reply", m_sv: "Re:", m_slett: "Remove from my list", m_slettSp: "Remove the message from your list? Everyone else still has it.", m_fjernet: "Message removed", m_utenEmne: "(no subject)", m_tilAvd: "To chapter {0}", m_tilAlle: "To all chapters", m_intern: "Messages only go between members in RC Portal. Nothing is sent out as e-mail, and nothing comes in from outside.", m_velgMottaker: "Choose a recipient", m_tomTekst: "Write a message", m_leggVed: "Attach file", m_vedlegg: "Attachments", m_forStor: "{0} is too large (max {1} MB per file)", m_forMange: "At most {0} attachments per message", m_forMyeTotalt: "The attachments can be at most {0} MB in total", m_fjernVedlegg: "Remove", m_nyPost: "You have a new message", m_nyPostN: "You have {0} new messages", m_alleSp: "Send the message to every chapter in the club?", m_sok: "Search by name, nickname, position or chapter", m_ingenTreff: "No matches", m_svarAlle: "Reply all", m_videresend: "Forward", m_vs: "Fwd:", m_vsHode: "---------- Forwarded message ----------", m_dato: "Date", m_leggTil: "Add from the list…", m_grupper: "Groups", m_hele: "All of {0}", m_alleKort: "All chapters", m_fjernMottaker: "Remove {0}", m_mottakere: "Recipients", kallenavn: "Nickname", kallenavnHint: "Shown in the phone list and when someone searches for you in Messages.", kallenavnLagret: "Nickname saved"
   },
   fi: {
     app: "RC Portal",
@@ -1453,7 +1457,7 @@ const TXT = {
     utkastBilder: "Kuvat säilyvät, mutta eivät selviä sovelluksen uudelleenkäynnistyksestä ennen kuin tallennat",
     slettKontrollSp: "Poistetaanko tämä tarkastus pysyvästi?",
     kontrollSlettet: "Tarkastus poistettu",
-    m_tittel: "Viestit", m_innboks: "Saapuneet", m_sendt: "Lähetetyt", m_ny: "Uusi viesti", m_ingen: "Ei viestejä.", m_til: "Vastaanottaja", m_fra: "Lähettäjä", m_type_person: "Yksi henkilö", m_type_avd: "Osasto", m_type_alle: "Kaikki osastot", m_velgPerson: "Valitse henkilö…", m_emne: "Aihe", m_tekst: "Viesti", m_send: "Lähetä", m_sendtOk: "Viesti lähetetty", m_svar: "Vastaa", m_sv: "Vs:", m_slett: "Poista listaltani", m_slettSp: "Poistetaanko viesti listaltasi? Muilla se säilyy.", m_fjernet: "Viesti poistettu", m_utenEmne: "(ei aihetta)", m_tilAvd: "Osastolle {0}", m_tilAlle: "Kaikille osastoille", m_intern: "Viestit kulkevat vain RC Portalin jäsenten välillä. Mitään ei lähetetä sähköpostina, eikä mitään tule ulkopuolelta.", m_velgMottaker: "Valitse vastaanottaja", m_tomTekst: "Kirjoita viesti", m_leggVed: "Liitä tiedosto", m_vedlegg: "Liitteet", m_forStor: "{0} on liian suuri (enintään {1} Mt tiedostoa kohden)", m_forMange: "Enintään {0} liitettä viestiä kohden", m_forMyeTotalt: "Liitteiden yhteiskoko voi olla enintään {0} Mt", m_fjernVedlegg: "Poista", m_nyPost: "Sinulle on tullut uusi viesti", m_nyPostN: "Sinulle on tullut {0} uutta viestiä", m_alleSp: "Lähetetäänkö viesti kaikille kerhon osastoille?", m_sok: "Hae nimellä, lempinimellä, asemalla tai osastolla", m_ingenTreff: "Ei osumia", kallenavn: "Lempinimi", kallenavnHint: "Näkyy puhelinluettelossa ja kun joku hakee sinua Viesteissä.", kallenavnLagret: "Lempinimi tallennettu"
+    m_tittel: "Viestit", m_innboks: "Saapuneet", m_sendt: "Lähetetyt", m_ny: "Uusi viesti", m_ingen: "Ei viestejä.", m_til: "Vastaanottaja", m_fra: "Lähettäjä", m_type_person: "Yksi henkilö", m_type_avd: "Osasto", m_type_alle: "Kaikki osastot", m_velgPerson: "Valitse henkilö…", m_emne: "Aihe", m_tekst: "Viesti", m_send: "Lähetä", m_sendtOk: "Viesti lähetetty", m_svar: "Vastaa", m_sv: "Vs:", m_slett: "Poista listaltani", m_slettSp: "Poistetaanko viesti listaltasi? Muilla se säilyy.", m_fjernet: "Viesti poistettu", m_utenEmne: "(ei aihetta)", m_tilAvd: "Osastolle {0}", m_tilAlle: "Kaikille osastoille", m_intern: "Viestit kulkevat vain RC Portalin jäsenten välillä. Mitään ei lähetetä sähköpostina, eikä mitään tule ulkopuolelta.", m_velgMottaker: "Valitse vastaanottaja", m_tomTekst: "Kirjoita viesti", m_leggVed: "Liitä tiedosto", m_vedlegg: "Liitteet", m_forStor: "{0} on liian suuri (enintään {1} Mt tiedostoa kohden)", m_forMange: "Enintään {0} liitettä viestiä kohden", m_forMyeTotalt: "Liitteiden yhteiskoko voi olla enintään {0} Mt", m_fjernVedlegg: "Poista", m_nyPost: "Sinulle on tullut uusi viesti", m_nyPostN: "Sinulle on tullut {0} uutta viestiä", m_alleSp: "Lähetetäänkö viesti kaikille kerhon osastoille?", m_sok: "Hae nimellä, lempinimellä, asemalla tai osastolla", m_ingenTreff: "Ei osumia", m_svarAlle: "Vastaa kaikille", m_videresend: "Välitä", m_vs: "VL:", m_vsHode: "---------- Välitetty viesti ----------", m_dato: "Päivä", m_leggTil: "Lisää listalta…", m_grupper: "Ryhmät", m_hele: "Koko {0}", m_alleKort: "Kaikki osastot", m_fjernMottaker: "Poista {0}", m_mottakere: "Vastaanottajat", kallenavn: "Lempinimi", kallenavnHint: "Näkyy puhelinluettelossa ja kun joku hakee sinua Viesteissä.", kallenavnLagret: "Lempinimi tallennettu"
   }
 };
 const MND_NAVN = {
@@ -3132,6 +3136,7 @@ function lastNedVcf(filnavn, tekst) {
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 const avdNokkel = a => String(a || '').toLowerCase().replace(/[^a-zæøå]/g, '').slice(0, 6);
+const normTlfApp = v => { const d = String(v || '').replace(/[^\d+]/g, ''); return d.replace(/^(\+47|0047)(?=\d{8}$)/, ''); };
 async function visTelefonliste() {
   if (!TLF) {
     tegnLag(t('telefonliste'), `<p class="dempet">${t('laster')}</p>`);
@@ -3793,6 +3798,7 @@ function visBruker(tlf) {
   if (tlf && !u) return tilbake();
   const nokkel = tlf || 'ny';
   if (!B || B._for !== nokkel) B = { _for: nokkel, telefon: u ? u.telefon : '', navn: u ? u.navn : '', avdeling: u ? u.avdeling : (rolle() === 'admin' && S.avd !== 'Alle' ? S.avd : meg().avdeling), rolle: u ? u.rolle : 'medlem', aktiv: u ? u.aktiv : true, medlem_siden: u ? (u.medlem_siden || '') : '' };
+  if (B.kallenavn === undefined) { B.kallenavn = u ? u.kallenavn || '' : ''; B._kallOrig = B.kallenavn; }
   const admin = rolle() === 'admin';
   const erMeg = u && u.telefon === meg().telefon;
   const kanEndre = admin || (erRcLik() && (u ? u.rolle === 'medlem' && u.avdeling === meg().avdeling : true));
@@ -3826,6 +3832,9 @@ function visBruker(tlf) {
       <dt>${t('sistInnlogget')}</dt><dd>${u.sistInnlogget ? esc(fmtAktiv(u.sistInnlogget)) : '–'}</dd></dl></div>` : ''}
     <div class="kort">
       <label class="felt"><span>${t('navn')}</span><input data-f="navn" value="${esc(B.navn)}" ${kanEndre ? '' : 'readonly'} autocomplete="off"></label>
+      ${u && 'kallenavn' in u ? `<label class="felt"><span>${t('kallenavn')}</span><input data-f="kallenavn" value="${esc(B.kallenavn)}" maxlength="40" autocomplete="off" ${kanEndre || erMeg ? '' : 'readonly'}></label>
+      ${kanEndre || erMeg ? `<p class="dempet" style="margin-top:-4px;font-size:13px">${t('kallenavnHint')}</p>` : ''}
+      ${erMeg && !kanEndre ? `<button type="button" class="bred" data-a="lagreKallenavnB">${t('lagre')}</button>` : ''}` : ''}
       <label class="felt"><span>${t('telefon')}${u ? t('brukernavn') : ''}</span><input data-f="telefon" type="tel" inputmode="tel" value="${esc(B.telefon)}" ${u && (!kanEndre || erMeg || !(S.d.innstillinger || {}).telefonliste) ? 'readonly' : ''} autocomplete="off"></label>
       ${admin ? `<label class="felt"><span>${t('avdeling')}</span><select data-f="avdeling">${S.d.avdelinger.map(a => `<option value="${esc(a)}"${a === B.avdeling ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
         <label class="felt"><span>${t('rolle')}</span><select data-f="rolle" ${erMeg ? 'disabled' : ''}>${['medlem', 'president', 'rc', 'officer', 'admin'].map(r => `<option value="${r}"${r === B.rolle ? ' selected' : ''}>${t('r_' + r)}${r === 'admin' ? t('rolleAdminHint') : r === 'officer' ? t('rolleOfficerHint') : r === 'president' ? t('rolePresidentHint') : r === 'rc' ? t('rolleRcHint') : ''}</option>`).join('')}</select></label>`
@@ -3851,9 +3860,6 @@ function visKonto() {
     <h2 style="margin-top:28px">${t('konto')}</h2>
     <div class="kort"><dl class="info"><dt>${t('navn')}</dt><dd>${esc(b.navn)}</dd><dt>${t('telefonKort')}</dt><dd>${esc(b.telefon)}</dd>
       <dt>${t('avdeling')}</dt><dd>${esc(b.avdeling)}</dd><dt>${t('rolle')}</dt><dd>${t('r_' + b.rolle)}</dd></dl></div>
-    ${'kallenavn' in b ? `<h3>${t('kallenavn')}</h3>
-    <form id="kallenavnSkjema" class="kort"><label class="felt"><span>${t('kallenavn')}</span><input name="kallenavn" maxlength="40" autocomplete="nickname" value="${esc(b.kallenavn || '')}"></label>
-      <p class="dempet" style="margin-top:0">${t('kallenavnHint')}</p><button class="bred" style="margin:0">${t('lagre')}</button></form>` : ''}
     <h3>${t('sprak')}</h3>
     <div class="kort" style="padding:10px">${sprakKnapper().replace('margin-top:18px', '')}</div>
     <h3>${t('byttPassord')}</h3>
@@ -4023,6 +4029,14 @@ const A = {
       B = null; await lastData(); tilbake(); render(); toast(t('sykkelFjernet'));
     });
   },
+  async lagreKallenavnB(btn) {   // own profile without edit rights: only the nickname
+    await medKnapp(btn, async () => {
+      const r = await api('lagreKallenavn', { kallenavn: B.kallenavn || '' });
+      B.kallenavn = B._kallOrig = r.kallenavn; meg().kallenavn = r.kallenavn;
+      const u = S.d.brukere.find(x => x.telefon === meg().telefon); if (u) u.kallenavn = r.kallenavn;
+      TLF = null; MLD = null; lagreDataLokalt(S.d); toast(t('kallenavnLagret'));
+    });
+  },
   async lagreBruker(btn) {
     const ny = B._for === 'ny';
     const u = ny ? null : S.d.brukere.find(x => x.telefon === B._for);
@@ -4034,6 +4048,10 @@ const A = {
       const felt = tlfFeltEndret();
       const r = await api('lagreBruker', { bruker: Object.assign({ telefon: B.telefon, forrigeTelefon: u ? u.telefon : '', navn: B.navn, avdeling: B.avdeling, rolle: B.rolle, aktiv: B.aktiv, medlem_siden: B.medlem_siden || '', nytt: ny }, felt ? { tlfFelt: felt } : {}) });
       TLF = null;   // the phone list may have changed – fetch it again next time
+      if (u && 'kallenavn' in u && String(B.kallenavn || '').trim() !== String(B._kallOrig || '').trim()) {
+        await api('lagreKallenavn', { telefon: (r && r.telefon) || u.telefon, kallenavn: B.kallenavn || '' });
+        MLD = null;
+      }
       await lastData();
       if (nyttNr && r && r.telefon) {
         // the member now lives under the new number – reopen him there
@@ -4090,12 +4108,19 @@ const A = {
     });
   },
   apneMelding(el) { const id = el.dataset.id; apne(() => visMelding(id)); },
-  nyMelding() { NY = { tilType: 'person', til: '', tilNavn: '', emne: '', tekst: '', svarPa: '', filer: [] }; apne(visNyMelding); },
-  mldType(el) { if (NY.tilType !== el.dataset.v) { NY.tilType = el.dataset.v; NY.til = ''; } visNyMelding(); },
+  nyMelding() { NY = nyUtkast(); apne(visNyMelding); },
+  mldFjernMot(el) { NY.mot.splice(Number(el.dataset.nr), 1); visNyMelding(); },
   svarMelding(el) {
     const m = finnMelding(el.dataset.id); if (!m) return;
-    const emne = /^(sv|re|vs):/i.test(m.emne) ? m.emne : (t('m_sv') + ' ' + (m.emne || '')).trim();
-    NY = { tilType: 'person', til: m.fraTlf, tilNavn: m.fra, emne, tekst: '', svarPa: m.svarPa || m.id, filer: [] };
+    const emne = /^(sv|re|vs|aw|fwd|vl):/i.test(m.emne) ? m.emne : (t('m_sv') + ' ' + (m.emne || '')).trim();
+    NY = nyUtkast({ mot: el.dataset.alle ? svarAlleMot(m) : [{ type: 'person', til: m.fraTlf, navn: m.fra }], emne, svarPa: m.svarPa || m.id });
+    apne(visNyMelding);
+  },
+  videresendMelding(el) {
+    const m = finnMelding(el.dataset.id); if (!m) return;
+    const emne = /^(vs|fwd|vl):/i.test(m.emne) ? m.emne : (t('m_vs') + ' ' + (m.emne || '')).trim();
+    const tekst = `\n\n${t('m_vsHode')}\n${t('m_fra')}: ${mldFra(m)}\n${t('m_dato')}: ${String(m.tid).replace(/^(\d{4})-(\d\d)-(\d\d)/, '$3.$2.$1')}\n${t('m_til')}: ${mldTil(m, true)}\n${t('m_emne')}: ${m.emne || t('m_utenEmne')}\n\n${m.tekst}`;
+    NY = nyUtkast({ emne, tekst, vs: { id: m.id, vedlegg: m.vedlegg || [] } });
     apne(visNyMelding);
   },
   async skjulMelding(el) {
@@ -4277,16 +4302,6 @@ document.addEventListener('change', ev => {
 });
 document.addEventListener('change', feltEndret);
 
-document.addEventListener('submit', async ev => {
-  if (ev.target.id !== 'kallenavnSkjema') return;
-  ev.preventDefault();
-  const v = String(new FormData(ev.target).get('kallenavn') || '');
-  await medKnapp($('button', ev.target), async () => {
-    const r = await api('lagreKallenavn', { kallenavn: v });
-    meg().kallenavn = r.kallenavn; TLF = null; if (MLD) MLD = null;
-    lagreDataLokalt(S.d); toast(t('kallenavnLagret'));
-  });
-});
 document.addEventListener('submit', async ev => {
   if (ev.target.id !== 'pwSkjema') return;
   ev.preventDefault();
@@ -4884,7 +4899,24 @@ async function lastMeldinger() {
   oppdaterPostKnapp();
 }
 const mldFra = m => m.fra + (m.fraAvd ? ' · ' + m.fraAvd : '');
-const mldTil = m => m.tilType === 'alle' ? t('m_tilAlle') : m.tilType === 'avdeling' ? t('m_tilAvd', m.tilNavn) : m.tilNavn;
+/** Recipients of a message as [{ type, til, navn }] (older backends send only tilType/tilNavn). */
+const mldMot = m => m.mottakere && m.mottakere.length ? m.mottakere : [{ type: m.tilType, til: m.tilType === 'person' ? '' : m.tilNavn, navn: m.tilNavn }];
+const motNavn = (x, kort) => x.type === 'alle' ? t(kort ? 'm_alleKort' : 'm_tilAlle') : x.type === 'avdeling' ? (kort ? t('m_hele', x.navn || x.til) : t('m_tilAvd', x.navn || x.til)) : x.navn;
+const mldTil = (m, kort) => { const l = mldMot(m); return l.length === 1 && !kort ? motNavn(l[0]) : l.map(x => motNavn(x, true)).join(', '); };
+const motNokkel = x => x.type + ':' + (x.type === 'avdeling' ? avdNokkel(x.til) : x.type === 'person' ? x.til : '');
+const nyUtkast = (o = {}) => Object.assign({ mot: [], emne: '', tekst: '', svarPa: '', filer: [], sok: '', vs: null }, o);
+/** Reply all: the sender plus the other recipients, without me; groups only where I may send to them. */
+function svarAlleMot(m) {
+  const r = MLD.rett, megTlf = normTlfApp(meg().telefon), ut = [], sett = {};
+  const legg = x => { const k = motNokkel(x); if (!sett[k]) { sett[k] = 1; ut.push(x); } };
+  if (m.fraTlf && normTlfApp(m.fraTlf) !== megTlf) legg({ type: 'person', til: m.fraTlf, navn: m.fra });
+  mldMot(m).forEach(x => {
+    if (x.type === 'person' && x.til && normTlfApp(x.til) !== megTlf) legg(x);
+    else if (x.type === 'avdeling' && r.avdelinger.some(a => avdNokkel(a) === avdNokkel(x.til))) legg({ type: 'avdeling', til: r.avdelinger.find(a => avdNokkel(a) === avdNokkel(x.til)), navn: x.navn || x.til });
+    else if (x.type === 'alle' && r.alle) legg(x);
+  });
+  return ut;
+}
 const finnMelding = id => MLD && (MLD.innboks.find(x => x.id === id) || MLD.sendt.find(x => x.id === id));
 async function visMeldinger() {
   if (!MLD) {
@@ -4897,7 +4929,7 @@ async function visMeldinger() {
     ${liste.length ? liste.map(m => `<button type="button" class="kort mldrad${m.lest ? '' : ' ulest'}" data-a="apneMelding" data-id="${esc(m.id)}">
       <div class="mldtopp"><b>${esc(sendt ? mldTil(m) : mldFra(m))}</b><small>${esc(fmtAktiv(m.tid))}</small></div>
       <div class="mldemne">${m.vedlegg && m.vedlegg.length ? '📎 ' : ''}${esc(m.emne || t('m_utenEmne'))}</div><div class="mldutdrag">${esc(m.tekst.slice(0, 160))}</div>
-      ${!sendt && m.tilType !== 'person' ? `<span class="merke mldmerke">${esc(mldTil(m))}</span>` : ''}</button>`).join('') : `<p class="tom">${t('m_ingen')}</p>`}
+      ${!sendt && m.tilType !== 'person' ? `<span class="merke mldmerke">${esc(mldTil(m, true))}</span>` : ''}</button>`).join('') : `<p class="tom">${t('m_ingen')}</p>`}
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>${MAILMODUS ? sprakKnapper() : ''}`);
 }
 function visMelding(id) {
@@ -4910,35 +4942,34 @@ function visMelding(id) {
   }
   tegnLag(m.emne || t('m_utenEmne'), `<div class="kort">
     <p class="dempet" style="margin:0 0 4px">${t('m_fra')}: <b style="color:var(--tekst)">${esc(mldFra(m))}</b></p>
-    <p class="dempet" style="margin:0 0 4px">${m.tilType === 'person' ? `${t('m_til')}: ${esc(egen ? m.tilNavn : meg().navn)}` : esc(mldTil(m))}</p>
+    <p class="dempet" style="margin:0 0 4px">${m.tilType === 'person' ? `${t('m_til')}: ${esc(egen ? m.tilNavn : meg().navn)}` : m.tilType === 'flere' ? `${t('m_til')}: ${esc(mldTil(m, true))}` : esc(mldTil(m))}</p>
     <p class="dempet" style="margin:0 0 12px">${esc(fmtAktiv(m.tid))}</p>
     <div class="mldtekst">${esc(m.tekst)}</div></div>
     ${(m.vedlegg || []).length ? `<p class="felt-tittel">${t('m_vedlegg')}</p>${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}">📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}` : ''}
     ${!egen && m.fraTlf ? `<button type="button" class="primar bred" data-a="svarMelding" data-id="${esc(m.id)}">${t('m_svar')}</button>` : ''}
+    ${svarAlleMot(m).length > 1 ? `<button type="button" class="bred" data-a="svarMelding" data-alle="1" data-id="${esc(m.id)}">${t('m_svarAlle')}</button>` : ''}
+    <button type="button" class="bred" data-a="videresendMelding" data-id="${esc(m.id)}">${t('m_videresend')}</button>
     <button type="button" class="bred" data-a="skjulMelding" data-id="${esc(m.id)}">${t('m_slett')}</button>`);
 }
 /** Recipient search: suggestions while typing – name, nickname, position (phone list Status), app role and chapter; every word must match. */
 const sokNorm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae');
 function mldSokOppsett(f, personer) {
-  const inp = $('[data-mldsok]', f), liste = inp && inp.nextElementSibling, sel = $('select[name=til]', f);
+  const inp = $('[data-mldsok]', f), liste = inp && inp.nextElementSibling;
   if (!inp) return;
-  const tekst = x => sokNorm([x.navn, x.kallenavn, x.status, x.rolle && x.rolle !== 'medlem' ? t('r_' + x.rolle) : '', x.avdeling].join(' '));
+  const tekst = x => sokNorm(x.type && x.type !== 'person' ? motNavn(x, true) + ' ' + (x.til || '') : [x.navn, x.kallenavn, x.status, x.rolle && x.rolle !== 'medlem' ? t('r_' + x.rolle) : '', x.avdeling].join(' '));
   let treff = [], valgt = 0;
   const vis = () => {
     const ord = sokNorm(inp.value).split(/\s+/).filter(Boolean);
     if (!ord.length) { liste.hidden = true; return; }
-    treff = personer.filter(x => { const h = tekst(x); return ord.every(o => h.includes(o)); }).slice(0, 12);
+    const har = {}; NY.mot.forEach(x => { har[motNokkel(x)] = 1; });
+    treff = personer.filter(x => { const h = tekst(x); return !har[motNokkel(x.type ? x : { type: 'person', til: x.telefon })] && ord.every(o => h.includes(o)); }).slice(0, 12);
     valgt = 0;
-    liste.innerHTML = treff.length ? treff.map((x, i) => `<button type="button" data-nr="${i}" class="${i ? '' : 'aktiv'}"><b>${esc(x.navn)}</b>${x.kallenavn ? ` <span class="kallenavn">«${esc(x.kallenavn)}»</span>` : ''}
+    liste.innerHTML = treff.length ? treff.map((x, i) => x.type ? `<button type="button" data-nr="${i}" class="${i ? '' : 'aktiv'}"><b>👥 ${esc(motNavn(x, true))}</b></button>`
+      : `<button type="button" data-nr="${i}" class="${i ? '' : 'aktiv'}"><b>${esc(x.navn)}</b>${x.kallenavn ? ` <span class="kallenavn">«${esc(x.kallenavn)}»</span>` : ''}
       <small>${esc([x.status, x.avdeling].filter(Boolean).join(' · '))}</small></button>`).join('') : `<p>${t('m_ingenTreff')}</p>`;
     liste.hidden = false;
   };
-  const velg = x => {
-    NY.til = x.telefon; NY.sok = ''; inp.value = '';
-    if (sel) sel.value = x.telefon;
-    liste.hidden = true;
-    const emne = $('[name=emne]', f); if (emne && !emne.value) emne.focus();
-  };
+  const velg = x => { NY.sok = ''; leggTilMot(x.type ? x : { type: 'person', til: x.telefon, navn: x.navn }, true); };
   inp.oninput = e => { e.stopPropagation(); NY.sok = inp.value; vis(); };
   inp.onkeydown = e => {
     if (liste.hidden || !treff.length) { if (e.key === 'Enter') e.preventDefault(); return; }
@@ -4953,35 +4984,45 @@ function mldSokOppsett(f, personer) {
   inp.onblur = () => setTimeout(() => { liste.hidden = true; }, 150);
   inp.onfocus = () => { if (inp.value) vis(); };
 }
+function leggTilMot(x, sok) {
+  if (!NY.mot.some(y => motNokkel(y) === motNokkel(x))) NY.mot.push(x);
+  visNyMelding();
+  if (sok) { const i = $('[data-mldsok]'); if (i) i.focus(); }
+}
 function visNyMelding() {
   if (!MLD || !NY) return tilbake();
   const r = MLD.rett, personer = MLD.personer.slice();
-  if (NY.til && NY.tilType === 'person' && !personer.some(x => x.telefon === NY.til)) personer.unshift({ telefon: NY.til, navn: NY.tilNavn || NY.til, avdeling: '' });
-  const typer = [['person', t('m_type_person')]].concat(r.avdelinger.length ? [['avdeling', t('m_type_avd')]] : [], r.alle ? [['alle', t('m_type_alle')]] : []);
-  const grupper = {}; personer.forEach(x => { (grupper[x.avdeling] = grupper[x.avdeling] || []).push(x); });
-  const opt = x => `<option value="${esc(x.telefon)}"${x.telefon === NY.til ? ' selected' : ''}>${esc(x.navn)}${x.kallenavn ? ' «' + esc(x.kallenavn) + '»' : ''}</option>`;
-  let mottaker = '';
-  if (NY.tilType === 'person') mottaker = `<div class="mldsok"><input type="search" data-mldsok placeholder="${esc(t('m_sok'))}" value="${esc(NY.sok || '')}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="mldforslag" hidden></div></div>
-    <label class="felt"><span>${t('m_til')}</span><select name="til"><option value="">${t('m_velgPerson')}</option>
-    ${Object.keys(grupper).map(a => a ? `<optgroup label="${esc(a)}">${grupper[a].map(opt).join('')}</optgroup>` : grupper[a].map(opt).join('')).join('')}</select></label>`;
-  else if (NY.tilType === 'avdeling') mottaker = r.avdelinger.length > 1
-    ? `<label class="felt"><span>${t('m_type_avd')}</span><select name="til">${r.avdelinger.map(a => `<option${avdNokkel(a) === avdNokkel(NY.til || meg().avdeling) ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>`
-    : `<p><b>${esc(t('m_tilAvd', r.avdelinger[0]))}</b></p><input type="hidden" name="til" value="${esc(r.avdelinger[0])}">`;
-  else mottaker = `<p><b>${t('m_tilAlle')}</b></p>`;
+  const grupper = r.avdelinger.map(a => ({ type: 'avdeling', til: a, navn: a })).concat(r.alle ? [{ type: 'alle', til: '', navn: '' }] : []);
+  const perAvd = {}; personer.forEach(x => { (perAvd[x.avdeling] = perAvd[x.avdeling] || []).push(x); });
+  const har = {}; NY.mot.forEach(x => { har[motNokkel(x)] = 1; });
+  const opt = x => har['person:' + x.telefon] ? '' : `<option value="p:${esc(x.telefon)}">${esc(x.navn)}${x.kallenavn ? ' «' + esc(x.kallenavn) + '»' : ''}</option>`;
+  const gOpt = grupper.filter(g => !har[motNokkel(g)]).map((g, i) => `<option value="g:${grupper.indexOf(g)}">👥 ${esc(motNavn(g, true))}</option>`).join('');
+  const brikker = NY.mot.map((x, i) => `<span class="${x.type === 'person' ? '' : 'gruppe'}">${x.type === 'person' ? '' : '👥 '}${esc(motNavn(x, true))}<button type="button" data-a="mldFjernMot" data-nr="${i}" aria-label="${esc(t('m_fjernMottaker', motNavn(x, true)))}">×</button></span>`).join('');
+  const vsFiler = NY.vs ? NY.vs.vedlegg : [];
   tegnLag(t('m_ny'), `<form id="mldSkjema">
-    ${typer.length > 1 ? `<div class="valg2" style="grid-template-columns:repeat(${typer.length},1fr);margin-bottom:12px">${typer.map(([k, n]) =>
-      `<button type="button" data-a="mldType" data-v="${k}" class="${NY.tilType === k ? 'valgt' : ''}">${esc(n)}</button>`).join('')}</div>` : ''}
-    ${mottaker}
+    <p class="felt-tittel" style="margin:0 0 6px">${t('m_til')}</p>
+    ${brikker ? `<div class="mldmot">${brikker}</div>` : ''}
+    <div class="mldsok"><input type="search" data-mldsok placeholder="${esc(t('m_sok'))}" value="${esc(NY.sok || '')}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="mldforslag" hidden></div></div>
+    <label class="felt"><select data-mld-leggtil><option value="">${t('m_leggTil')}</option>
+    ${gOpt ? `<optgroup label="${esc(t('m_grupper'))}">${gOpt}</optgroup>` : ''}
+    ${Object.keys(perAvd).map(a => { const o = perAvd[a].map(opt).join(''); return o ? (a ? `<optgroup label="${esc(a)}">${o}</optgroup>` : o) : ''; }).join('')}</select></label>
     <label class="felt"><span>${t('m_emne')}</span><input name="emne" maxlength="120" value="${esc(NY.emne)}"></label>
     <label class="felt"><span>${t('m_tekst')}</span><textarea name="tekst" rows="8" maxlength="5000">${esc(NY.tekst)}</textarea></label>
-    ${NY.filer.length ? `<div class="mldfiler">${NY.filer.map((f, i) => `<div class="mldfil">📎 <span>${esc(f.name)}</span><small>${filStr(f.size)}</small><button type="button" data-a="mldFjernFil" data-nr="${i}">${t('m_fjernVedlegg')}</button></div>`).join('')}</div>` : ''}
+    ${vsFiler.length || NY.filer.length ? `<div class="mldfiler">${vsFiler.map(v => `<div class="mldfil">📎 <span>${esc(v.navn)}</span><small>${filStr(v.str)}</small></div>`).join('')}${NY.filer.map((f, i) => `<div class="mldfil">📎 <span>${esc(f.name)}</span><small>${filStr(f.size)}</small><button type="button" data-a="mldFjernFil" data-nr="${i}">${t('m_fjernVedlegg')}</button></div>`).join('')}</div>` : ''}
     ${NY.filer.length < VEDLEGG.antall ? `<label class="knapp bred" style="margin-bottom:12px">📎 ${t('m_leggVed')}<input type="file" multiple data-mld-filer hidden></label>` : ''}
     <button class="primar bred">${t('m_send')}</button></form>
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>`);
   const f = $('#mldSkjema');
-  const les = () => { const d = Object.fromEntries(new FormData(f)); NY.emne = d.emne || ''; NY.tekst = d.tekst || ''; if ('til' in d) NY.til = d.til; return d; };
+  const les = () => { const d = Object.fromEntries(new FormData(f)); NY.emne = d.emne || ''; NY.tekst = d.tekst || ''; return d; };
   f.oninput = les; f.onchange = les;
-  mldSokOppsett(f, personer);
+  const leggTil = $('[data-mld-leggtil]', f);
+  leggTil.onchange = e => {
+    e.stopPropagation(); les();
+    const v = leggTil.value; if (!v) return;
+    if (v[0] === 'g') leggTilMot(grupper[Number(v.slice(2))]);
+    else { const x = personer.find(p => p.telefon === v.slice(2)); if (x) leggTilMot({ type: 'person', til: x.telefon, navn: x.navn }); }
+  };
+  mldSokOppsett(f, grupper.concat(personer));
   const filInp = $('[data-mld-filer]', f);
   if (filInp) filInp.onchange = () => {
     for (const fil of filInp.files) {
@@ -4995,12 +5036,12 @@ function visNyMelding() {
   f.onsubmit = async ev => {
     ev.preventDefault();
     const d = les();
-    if (NY.tilType !== 'alle' && !d.til) return toast(t('m_velgMottaker'), true);
+    if (!NY.mot.length) return toast(t('m_velgMottaker'), true);
     if (!String(d.tekst || '').trim()) return toast(t('m_tomTekst'), true);
-    if (NY.tilType === 'alle' && !confirm(t('m_alleSp'))) return;
+    if (NY.mot.some(x => x.type === 'alle') && !confirm(t('m_alleSp'))) return;
     await medKnapp($('button.primar', f), async () => {
       const vedlegg = await Promise.all(NY.filer.map(async fil => ({ data: await lesSomDataUrl(fil), filnavn: fil.name, mime: fil.type || '' })));
-      await api('sendMelding', { tilType: NY.tilType, til: d.til || '', emne: d.emne || '', tekst: d.tekst, svarPa: NY.svarPa || '', vedlegg });
+      await api('sendMelding', { mottakere: NY.mot.map(x => ({ type: x.type, til: x.til })), emne: d.emne || '', tekst: d.tekst, svarPa: NY.svarPa || '', videresendFra: NY.vs ? NY.vs.id : '', vedlegg });
       NY = null; MLD_DEL = 'sendt'; await lastMeldinger(); toast(t('m_sendtOk')); tilbake();
     });
   };
