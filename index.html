@@ -5141,7 +5141,7 @@ function aapnePostLenke() {
 (async function start() {
   document.documentElement.lang = LANG;
   document.title = t('app');
-  if (HETZNER_TEST) document.body.insertAdjacentHTML('beforeend', '<a href="?hetzner=0" style="position:fixed;left:8px;bottom:8px;z-index:9999;background:#b8860b;color:#000;font:600 12px system-ui;padding:4px 8px;border-radius:6px;text-decoration:none">TEST · Hetzner ✕</a>');
+  if (HETZNER_TEST) document.body.insertAdjacentHTML('beforeend', '<a href="?hetzner=0" style="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 2px);z-index:9999;background:#b8860b;color:#000;font:600 12px system-ui;padding:4px 8px;border-radius:6px;text-decoration:none">TEST · Hetzner ✕</a>');
   if (API_URL.indexOf('http') !== 0) { $('#app').innerHTML = `<main><div class="banner v1">${t('apiMangler')}</div></main>`; return; }
   if (!S.token) return visLogin('login');
   const lokalt = hentDataLokalt();
