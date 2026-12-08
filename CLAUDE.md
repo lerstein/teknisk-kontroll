@@ -79,4 +79,6 @@ Backend actions `meldinger`, `sendMelding`, `lesMelding`, `skjulMelding`, `hentV
 Since 2026-12-08 BMC's messages live on the Hetzner mail server: when `hentData` sends `mailServer`, `mailApi()` posts those actions there
 (same origin `/api/` on *.bmcatlantic.eu). Old attachments (`gs`) are still fetched from the Apps Script backend.
 Attachments: max 5, 10 MB each, 15 MB total (`VEDLEGG`). The open app checks for new mail every minute and when it comes back on screen
-(toast, count on the envelope, `setAppBadge` on the app icon where supported). No push notifications when the app is closed – that needs a push server.
+(toast, count on the envelope, `setAppBadge` on the app icon where supported). Push notifications (Dec 2026): a «🔔 Varsle meg om nye meldinger» card on top of Meldinger (`pushKort`, actions `pushPa`/`pushAv`) subscribes via the
+Hetzner mail server (`pushNokkel`, `pushAbonner`, `pushAvslutt`); `sw.js` shows the notification and opens `?post` on click. iPhone: only when the app
+is added to the Home Screen (iOS 16.4+).
