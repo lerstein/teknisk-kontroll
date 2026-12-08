@@ -71,7 +71,7 @@ button.postknapp{position:relative}
 .mldfil button{min-height:34px;padding:4px 10px;font-size:13px}.mldvedlegg{justify-content:flex-start;text-align:left;width:100%;margin-bottom:8px}
 .mldtekst{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
 .mldtraad .mldtopp{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mldtraad small{white-space:nowrap;font-size:12.5px}
-.mldtraad.egen{border-left:4px solid var(--dempet)}.vannmerke{position:relative}.vannmerke::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--vm);background-repeat:repeat;z-index:2}.oversettrad{display:flex;gap:10px;align-items:center;margin:-4px 0 12px}.oversettrad select{flex:1;margin:0}.mldtraad.ny{border-left:5px solid var(--aksent);background:var(--kort2)}
+.mldtraad.egen{border-left:4px solid var(--dempet)}.vannmerke{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media print{.vannmerke{display:none}}.vannmerke::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--vm);background-repeat:repeat;z-index:2}.oversettrad{display:flex;gap:10px;align-items:center;margin:-4px 0 12px}.oversettrad select{flex:1;margin:0}.mldtraad.ny{border-left:5px solid var(--aksent);background:var(--kort2)}
 .mldantall{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--kant,#333);color:var(--dempet);font-size:12px;font-weight:700;text-align:center;margin-left:4px}
 .tlfsok{margin-bottom:12px}
 .sertrad{display:flex;gap:18px;flex-wrap:wrap}
@@ -5274,6 +5274,12 @@ function vannmerke() {
   return `url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}')`;
 }
 
+// No copying out of opened messages (Magnus, Dec 2026): no select/copy/long-press menu/drag inside .vannmerke, and not printed.
+['copy', 'cut', 'contextmenu', 'dragstart', 'selectstart'].forEach(ev => document.addEventListener(ev, e => {
+  const el = e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target;
+  if (el && el.closest && el.closest('.vannmerke')) e.preventDefault();
+}, true));
+
 function visMelding(id) {
   const l = traadFor(id);
   if (!l) return tilbake();
@@ -5366,8 +5372,8 @@ function visNyMelding() {
     ${vsFiler.length || NY.filer.length ? `<div class="mldfiler">${vsFiler.map(v => `<div class="mldfil">📎 <span>${esc(v.navn)}</span><small>${filStr(v.str)}</small></div>`).join('')}${NY.filer.map((f, i) => `<div class="mldfil">📎 <span>${esc(f.name)}</span><small>${filStr(f.size)}</small><button type="button" data-a="mldFjernFil" data-nr="${i}">${t('m_fjernVedlegg')}</button></div>`).join('')}</div>` : ''}
     ${NY.filer.length < VEDLEGG.antall ? `<label class="knapp bred" style="margin-bottom:12px">📎 ${t('m_leggVed')}<input type="file" multiple data-mld-filer hidden></label>` : ''}
     <button class="primar bred">${t('m_send')}</button></form>
-    ${(() => { const l = NY.svarPa ? traadFor(NY.svarPa) : null; return l ? `<p class="felt-tittel" style="margin-top:18px">${t('m_tidligere')}</p>${l.slice().reverse().map(m => `<div class="kort mldtraad${erEgenMld(m) ? ' egen' : ''}" style="opacity:.85">
-      <div class="mldtopp"><b>${esc(erEgenMld(m) ? t('m_meg') : mldFra(m))}</b><small class="dempet">${esc(fmtAktiv(m.tid))}</small></div><div class="mldtekst" style="margin-top:6px">${esc(m.tekst)}</div></div>`).join('')}` : ''; })()}
+    ${(() => { const l = NY.svarPa ? traadFor(NY.svarPa) : null; return l ? `<p class="felt-tittel" style="margin-top:18px">${t('m_tidligere')}</p><div class="vannmerke" style="--vm:${vannmerke()}">${l.slice().reverse().map(m => `<div class="kort mldtraad${erEgenMld(m) ? ' egen' : ''}" style="opacity:.85">
+      <div class="mldtopp"><b>${esc(erEgenMld(m) ? t('m_meg') : mldFra(m))}</b><small class="dempet">${esc(fmtAktiv(m.tid))}</small></div><div class="mldtekst" style="margin-top:6px">${esc(m.tekst)}</div></div>`).join('')}</div>` : ''; })()}
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>`);
   const f = $('#mldSkjema');
   const les = () => { const d = Object.fromEntries(new FormData(f)); NY.emne = d.emne || ''; NY.tekst = d.tekst || ''; return d; };

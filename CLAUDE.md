@@ -78,7 +78,8 @@ inspection notes and photo comments – the device's own red underlines. Transla
 every received message in a conversation (`OVERS`, toggle «Vis original»), and «Oversett teksten til …» under the text in New message
 (subject + text, «Angre oversettelsen» restores `NY.foer`).
 Watermark (Dec 2026, Magnus): an opened conversation is covered by `vannmerke()` – the reader's name, phone and date repeated diagonally
-(SVG in `--vm`, `.vannmerke::after`, no clicks blocked). Screenshots can't be blocked in a web app; this makes them traceable. Translation is hidden
+(SVG in `--vm`, `.vannmerke::after`, no clicks blocked). Screenshots can't be blocked in a web app; this makes them traceable. The same `.vannmerke` blocks select/copy/long-press/drag
+(capture listeners) and is hidden when printed; also on the earlier messages under the reply form. Translation is hidden
 until the mail server has a DeepL key (`meldinger` sends `oversett`).
 The Christmas decorations (julepynt) were removed in Dec 2026 at Magnus's request.
 
