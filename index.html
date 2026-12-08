@@ -1678,7 +1678,7 @@ function brukData(d) {
   if (r !== 'admin' && r !== 'officer') S.avd = S.d.bruker.avdeling;
   else if (S.avd !== 'Alle' && !S.d.avdelinger.includes(S.avd)) S.avd = 'Alle';
   if (!S.fane || S.fane === 'mine') S.fane = 'kalender';   // the calendar is what most members use – start there
-  if (begrenset() && S.fane !== 'konto') S.fane = 'kalender';
+  if (begrenset() && !faner().some(([id]) => id === S.fane) && S.fane !== 'konto') S.fane = 'kalender';
 }
 /** Members abroad get only what the backend lists in «tilgang» (Dec 2026: the calendar and mail); more is opened gradually. */
 const begrenset = () => !!(S.d && S.d.tilgang);
@@ -2048,7 +2048,7 @@ function visTvungen() {
 // ─── Shell ──────────────────────────────────────────────────
 function faner() {
   const f = [['kalender', IKON.kal]];   // first: most members use the calendar
-  if (begrenset()) return f;
+  if (begrenset()) return rolle() === 'admin' ? f.concat([['medlemmer', IKON.folk]]) : f;   // admin abroad: their country's members
   if (erLeder()) f.push(['oversikt', IKON.liste]);
   if (kanEndreNoe()) f.push(['kontroll', IKON.skjema]);
   // "Mine" lives under Konto (the name button at the top)
@@ -3840,6 +3840,7 @@ function brukerStatus(u) {
   return u.rolle !== 'medlem' ? `<span class="merke bla">${esc(t('r_' + u.rolle).toUpperCase())}</span>` : '';
 }
 function visMedlemmer() {
+  if (begrenset()) return `<h2>${t('medlemmer')}</h2><button class="primar bred" data-a="utland">🌍 ${t('ut_knapp')}</button>`;
   const liste = S.d.brukere.filter(iAvd).sort((a, b) => a.avdeling.localeCompare(b.avdeling, 'nb') || (a.aktiv === b.aktiv ? 0 : a.aktiv ? -1 : 1) || rolleRekke[a.rolle] - rolleRekke[b.rolle] || a.navn.localeCompare(b.navn, 'nb'));
   const antIAvd = a => liste.filter(u => u.avdeling === a).length;
   const antSykler = tlf => { const n = S.d.sykler.filter(s => s.telefon === tlf).length; return n === 1 ? t('sykkel1') : t('syklerN', n); };
