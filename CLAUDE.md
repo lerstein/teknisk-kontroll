@@ -41,11 +41,18 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 1. Make the change in `index.html`, check the script parses (e.g. `node -e "new Function(...)"` on the `<script>` block).
 2. If it needs backend changes, do those first in all affected backends (see `rcportal-backend/CLAUDE.md`) – the frontend must not call an action that isn't deployed.
 3. Commit and push to `main`; GitHub Pages updates within a minute or two.
+   Then run `sh tools/deploy-portal.sh`: it publishes the same files to **portal.bmcatlantic.eu** (repo `lerstein/bmcportal`)
+   and **mail.bmcatlantic.eu** (repo `lerstein/bmcmail`) – never edit those repos by hand. bmcatlantic.eu itself is the
+   repo `lerstein/bmcatlantic` (a black page with the BMC ATLANTIC wordmark, no links to portal or mail – on purpose).
+   DNS for bmcatlantic.eu is at Domene.no (DNS Manager). No web hotel yet (Dec 2026).
 4. Verify on rcportal.mooo.com in Magnus's Chrome (Claude in Chrome), e.g. `await api('kalender')` in the console.
 
-## Julepynt
+## Mail-only mode
 
-`julepynt()` (end of the script) adds `body.jul` from 20 Nov to 6 Jan: string of lights under the header (CSS `body.jul header::before/::after`) and snow in a canvas `#julsno` (paused when hidden, off with reduced motion). Turns itself off by date; no need to remove it.
+`MAILMODUS` (hostname `mail.*`, or `?mailmodus` for testing): login (with language buttons), then only Meldinger –
+the inbox is the start page with no back button, «Logg ut» in its header and language buttons at the bottom.
+On the portal, `?post` opens Meldinger once after login.
+The Christmas decorations (julepynt) were removed in Dec 2026 at Magnus's request.
 
 ## Meldinger (internal mail)
 
