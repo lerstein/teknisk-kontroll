@@ -4099,7 +4099,7 @@ const A = {
   mldFjernFil(el) { NY.filer.splice(Number(el.dataset.nr), 1); visNyMelding(); },
   async mldVedlegg(el) {
     await medKnapp(el, async () => {
-      const r = await api('hentVedlegg', { id: el.dataset.id, nr: Number(el.dataset.nr) });
+      const r = await (el.dataset.gs ? api : mailApi)('hentVedlegg', { id: el.dataset.id, nr: Number(el.dataset.nr) });
       const bin = atob(r.data), bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       const url = URL.createObjectURL(new Blob([bytes], { type: r.mime || 'application/octet-stream' }));
@@ -4126,7 +4126,7 @@ const A = {
   async skjulMelding(el) {
     if (!confirm(t('m_slettSp'))) return;
     const id = el.dataset.id;
-    await medKnapp(el, async () => { await api('skjulMelding', { id }); await lastMeldinger(); toast(t('m_fjernet')); tilbake(); });
+    await medKnapp(el, async () => { await mailApi('skjulMelding', { id }); await lastMeldinger(); toast(t('m_fjernet')); tilbake(); });
   },
   tlfPdf(el) { medKnapp(el, tlfPdf); },
   vcfPerson(el) { const a = TLF.avdelinger[+el.dataset.avd], p = a && a.personer[+el.dataset.p]; if (p) lastNedVcf(p.navn, vKort(p, a.navn)); },
@@ -4870,6 +4870,11 @@ let MLD = null;          // { innboks, sendt, ulest, rett: { alle, avdelinger },
 let MLD_DEL = 'inn';
 let NY = null;           // message being written
 const harMeldinger = () => !!S.d && S.d.meldingerUlest !== undefined;
+/** Messages live on the club's mail server when the backend names one (BMC: the Hetzner web hotel) – same origin on *.bmcatlantic.eu. */
+const mailApi = (action, data) => {
+  const srv = S.d && S.d.mailServer;
+  return api(action, data, !srv ? undefined : /\.bmcatlantic\.eu$/.test(location.hostname) ? location.origin + '/api/' : srv);
+};
 const VEDLEGG = { antall: 5, maksMb: 10, totalMb: 15 };   // must match VEDLEGG_* in Code.gs
 // New mail while the app is open: check every minute and when the app comes back to the screen.
 // Shows a message, the count on the envelope and (where the phone supports it) on the app icon.
@@ -4878,7 +4883,7 @@ async function sjekkPost() {
   if (MLD_SJEKKER || !harMeldinger() || document.visibilityState !== 'visible') return;
   MLD_SJEKKER = true;
   try {
-    const { ulest } = await api('ulesteMeldinger');
+    const { ulest } = await mailApi('ulesteMeldinger');
     const nye = ulest - (S.d.meldingerUlest || 0);
     if (ulest !== S.d.meldingerUlest) { S.d.meldingerUlest = ulest; oppdaterPostKnapp(); if (MLD && nye > 0) MLD = null; }
     if (nye > 0) toast('📬 ' + (nye === 1 ? t('m_nyPost') : t('m_nyPostN', nye)));
@@ -4894,7 +4899,7 @@ const postKnapp = () => !harMeldinger() ? '' : `<button type="button" class="tlf
   S.d.meldingerUlest ? `<span class="ulesttall">${S.d.meldingerUlest > 99 ? '99+' : S.d.meldingerUlest}</span>` : ''}</button>`;
 function oppdaterPostKnapp() { const k = $('#app .postknapp'); if (k) k.outerHTML = postKnapp(); appMerke(); }
 async function lastMeldinger() {
-  MLD = await api('meldinger');
+  MLD = await mailApi('meldinger');
   if (S.d) S.d.meldingerUlest = MLD.ulest;
   oppdaterPostKnapp();
 }
@@ -4938,14 +4943,14 @@ function visMelding(id) {
   const egen = MLD.sendt.includes(m);
   if (!m.lest) {
     m.lest = true; MLD.ulest = Math.max(0, MLD.ulest - 1); S.d.meldingerUlest = MLD.ulest; oppdaterPostKnapp();
-    api('lesMelding', { id }).catch(() => {});
+    mailApi('lesMelding', { id }).catch(() => {});
   }
   tegnLag(m.emne || t('m_utenEmne'), `<div class="kort">
     <p class="dempet" style="margin:0 0 4px">${t('m_fra')}: <b style="color:var(--tekst)">${esc(mldFra(m))}</b></p>
     <p class="dempet" style="margin:0 0 4px">${m.tilType === 'person' ? `${t('m_til')}: ${esc(egen ? m.tilNavn : meg().navn)}` : m.tilType === 'flere' ? `${t('m_til')}: ${esc(mldTil(m, true))}` : esc(mldTil(m))}</p>
     <p class="dempet" style="margin:0 0 12px">${esc(fmtAktiv(m.tid))}</p>
     <div class="mldtekst">${esc(m.tekst)}</div></div>
-    ${(m.vedlegg || []).length ? `<p class="felt-tittel">${t('m_vedlegg')}</p>${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}">📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}` : ''}
+    ${(m.vedlegg || []).length ? `<p class="felt-tittel">${t('m_vedlegg')}</p>${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}"${v.gs ? ' data-gs="1"' : ''}>📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}` : ''}
     ${!egen && m.fraTlf ? `<button type="button" class="primar bred" data-a="svarMelding" data-id="${esc(m.id)}">${t('m_svar')}</button>` : ''}
     ${svarAlleMot(m).length > 1 ? `<button type="button" class="bred" data-a="svarMelding" data-alle="1" data-id="${esc(m.id)}">${t('m_svarAlle')}</button>` : ''}
     <button type="button" class="bred" data-a="videresendMelding" data-id="${esc(m.id)}">${t('m_videresend')}</button>
@@ -5041,7 +5046,7 @@ function visNyMelding() {
     if (NY.mot.some(x => x.type === 'alle') && !confirm(t('m_alleSp'))) return;
     await medKnapp($('button.primar', f), async () => {
       const vedlegg = await Promise.all(NY.filer.map(async fil => ({ data: await lesSomDataUrl(fil), filnavn: fil.name, mime: fil.type || '' })));
-      await api('sendMelding', { mottakere: NY.mot.map(x => ({ type: x.type, til: x.til })), emne: d.emne || '', tekst: d.tekst, svarPa: NY.svarPa || '', videresendFra: NY.vs ? NY.vs.id : '', vedlegg });
+      await mailApi('sendMelding', { mottakere: NY.mot.map(x => ({ type: x.type, til: x.til })), emne: d.emne || '', tekst: d.tekst, svarPa: NY.svarPa || '', videresendFra: NY.vs ? NY.vs.id : '', vedlegg });
       NY = null; MLD_DEL = 'sendt'; await lastMeldinger(); toast(t('m_sendtOk')); tilbake();
     });
   };

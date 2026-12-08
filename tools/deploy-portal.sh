@@ -44,7 +44,7 @@ Options -Indexes
 </IfModule>
 HT
   for NAVN in portal mail; do
-    rsync -rlptz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete "$TMP/" "bmcatlantic:public_html/$NAVN/"
+    rsync -rlptz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --exclude /api "$TMP/" "bmcatlantic:public_html/$NAVN/"
     echo "Hetzner $NAVN.bmcatlantic.eu <- $(git rev-parse --short origin/main)"
   done
   rm -rf "$TMP"
