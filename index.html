@@ -589,6 +589,10 @@ const TXT = {
     nySykkel: 'Ny sykkel', eierLabel: 'Eier:', regnr: 'Registreringsnummer', modell: 'Modell / type', lagre: 'Lagre',
     fjernSykkel: 'Fjern sykkel (solgt / ikke i bruk)', fjernHint: 'Tidligere kontroller blir liggende i arket.', fjernSporsmal: 'Fjerne sykkelen fra lista?',
     sykkelLagret: 'Sykkel lagret', sykkelFjernet: 'Sykkel fjernet',
+    ut_knapp: 'Medlemmer i utlandet', ut_tittel: 'Utlandet', ut_intro: 'Medlemmer utenfor Norge har foreløpig bare mail og Spond-kalenderen. Koden sendes på Signal fra Eastside-telefonen; de logger inn på mail.bmcatlantic.eu med telefonnummeret og koden som passord, og velger så eget passord.',
+    ut_aktivert: 'Aktivert', ut_ikkeSendt: 'Ikke sendt', ut_ko: 'I kø …', ut_sendt: 'Sendt {0}', ut_send: 'Send kode', ut_sendIgjen: 'Send på nytt',
+    ut_sendAvd: 'Send kode til {0} som mangler', ut_sporAvd: 'Sende aktiveringskode på Signal til {0} i {1}?', ut_sporEn: 'Sende aktiveringskode på Signal til {0}?',
+    ut_sendtN: 'Sendes til {0} nå', ut_ingenSignal: 'Signal er ikke satt opp på serveren.', ut_tom: 'Ingen medlemmer i utlandet ennå.',
     medlemmer: 'Medlemmer', leggTilMedlem: '+ Legg til medlem', ingenMedlemmer: 'Ingen medlemmer.', b_deaktivert: 'DEAKTIVERT', b_venter: 'VENTER', b_midl: 'IKKE LOGGET INN',
     sykkel1: '1 sykkel', syklerN: '{0} sykler', kode: 'kode {0}', nyttMedlem: 'Nytt medlem', aktivering: 'Aktivering',
     ikkeLagetPassord: '{0} har ikke laget passord ennå. Gi denne koden:', gjelderTil: 'gjelder til {0}', sendSms: 'Send kode på SMS',
@@ -742,6 +746,10 @@ const TXT = {
     nySykkel: 'New bike', eierLabel: 'Owner:', regnr: 'Registration number', modell: 'Model / type', lagre: 'Save',
     fjernSykkel: 'Remove bike (sold / not in use)', fjernHint: 'Earlier inspections stay in the sheet.', fjernSporsmal: 'Remove the bike from the list?',
     sykkelLagret: 'Bike saved', sykkelFjernet: 'Bike removed',
+    ut_knapp: 'Members abroad', ut_tittel: 'Abroad', ut_intro: 'Members outside Norway only have mail and the Spond calendar for now. The code is sent on Signal from the Eastside phone; they log in at mail.bmcatlantic.eu with their phone number and the code as password, then choose their own password.',
+    ut_aktivert: 'Activated', ut_ikkeSendt: 'Not sent', ut_ko: 'Queued …', ut_sendt: 'Sent {0}', ut_send: 'Send code', ut_sendIgjen: 'Send again',
+    ut_sendAvd: 'Send code to {0} missing', ut_sporAvd: 'Send the activation code on Signal to {0} in {1}?', ut_sporEn: 'Send the activation code on Signal to {0}?',
+    ut_sendtN: 'Sending to {0} now', ut_ingenSignal: 'Signal is not set up on the server.', ut_tom: 'No members abroad yet.',
     medlemmer: 'Members', leggTilMedlem: '+ Add member', ingenMedlemmer: 'No members.', b_deaktivert: 'DEACTIVATED', b_venter: 'PENDING', b_midl: 'NOT LOGGED IN',
     sykkel1: '1 bike', syklerN: '{0} bikes', kode: 'code {0}', nyttMedlem: 'New member', aktivering: 'Activation',
     ikkeLagetPassord: "{0} hasn't created a password yet. Give them this code:", gjelderTil: 'valid until {0}', sendSms: 'Send code by SMS',
@@ -1344,6 +1352,21 @@ const TXT = {
     fjernSporsmal: "Poistetaanko pyörä listalta?",
     sykkelLagret: "Pyörä tallennettu",
     sykkelFjernet: "Pyörä poistettu",
+    ut_knapp: "Jäsenet ulkomailla",
+    ut_tittel: "Ulkomaat",
+    ut_intro: "Norjan ulkopuolisilla jäsenillä on toistaiseksi vain sähköposti ja Spond-kalenteri. Koodi lähetetään Signalilla Eastside-puhelimesta; he kirjautuvat osoitteessa mail.bmcatlantic.eu puhelinnumerollaan ja koodilla salasanana ja valitsevat sitten oman salasanan.",
+    ut_aktivert: "Aktivoitu",
+    ut_ikkeSendt: "Ei lähetetty",
+    ut_ko: "Jonossa …",
+    ut_sendt: "Lähetetty {0}",
+    ut_send: "Lähetä koodi",
+    ut_sendIgjen: "Lähetä uudelleen",
+    ut_sendAvd: "Lähetä koodi {0} puuttuvalle",
+    ut_sporAvd: "Lähetetäänkö aktivointikoodi Signalilla {0} henkilölle osastossa {1}?",
+    ut_sporEn: "Lähetetäänkö aktivointikoodi Signalilla henkilölle {0}?",
+    ut_sendtN: "Lähetetään nyt {0} henkilölle",
+    ut_ingenSignal: "Signalia ei ole otettu käyttöön palvelimella.",
+    ut_tom: "Ulkomailla ei ole vielä jäseniä.",
     medlemmer: "Jäsenet",
     leggTilMedlem: "+ Lisää jäsen",
     ingenMedlemmer: "Ei jäseniä.",
@@ -1647,13 +1670,18 @@ function hentDataLokalt() {
 }
 function brukData(d) {
   S.d = d;
+  // Members abroad (BMC, Dec 2026) are managed on the «Utlandet» page, not among the Norwegian members (their profile has no phone-list row).
+  S.d.brukere = (S.d.brukere || []).filter(u => !u.land || u.telefon === S.d.bruker.telefon);
   appMerke();
   Object.keys(WP).forEach(k => delete WP[k]);
   const r = rolle();
   if (r !== 'admin' && r !== 'officer') S.avd = S.d.bruker.avdeling;
   else if (S.avd !== 'Alle' && !S.d.avdelinger.includes(S.avd)) S.avd = 'Alle';
   if (!S.fane || S.fane === 'mine') S.fane = 'kalender';   // the calendar is what most members use – start there
+  if (begrenset() && S.fane !== 'konto') S.fane = 'kalender';
 }
+/** Members abroad get only what the backend lists in «tilgang» (Dec 2026: the calendar and mail); more is opened gradually. */
+const begrenset = () => !!(S.d && S.d.tilgang);
 // Redraw after a background refresh, but never under someone's fingers:
 // not while a panel is open, the inspection form is showing, or a field has focus.
 function trygtAaTegne() {
@@ -2020,6 +2048,7 @@ function visTvungen() {
 // ─── Shell ──────────────────────────────────────────────────
 function faner() {
   const f = [['kalender', IKON.kal]];   // first: most members use the calendar
+  if (begrenset()) return f;
   if (erLeder()) f.push(['oversikt', IKON.liste]);
   if (kanEndreNoe()) f.push(['kontroll', IKON.skjema]);
   // "Mine" lives under Konto (the name button at the top)
@@ -2038,7 +2067,7 @@ function render() {
   $('#app').innerHTML = `
     <header class="topp"><h1>${ordmerke(true)}</h1>
       <button type="button" class="hvem${S.fane === 'konto' ? ' aktiv' : ''}" data-fane="konto" aria-label="${esc(t('f_konto'))}"><span>${esc(b.navn)}<br>${esc(t('r_' + b.rolle))} · ${esc(b.avdeling)}</span>${avatar(b.telefon, 'avatar-liten') || svg(IKON.person)}</button>
-      ${postKnapp()}<button type="button" class="tlfknapp" data-a="telefonliste" aria-label="${esc(t('telefonliste'))}">${svg(IKON.telefon)}</button></header>
+      ${postKnapp()}${begrenset() ? '' : `<button type="button" class="tlfknapp" data-a="telefonliste" aria-label="${esc(t('telefonliste'))}">${svg(IKON.telefon)}</button>`}</header>
     <main><div id="installPlass">${installBanner()}</div>${koBanner()}${innhold()}${tilbakeLenke()}</main>
     <nav class="bunn${faner().length > 5 ? ' mange' : ''}">${faner().map(([id, ik]) => `<button data-fane="${id}" class="${S.fane === id ? 'aktiv' : ''}">${svg(ik)}${t('f_' + id)}</button>`).join('')}</nav>`;
   if (S.fane === 'kontroll') oppdaterStatus();
@@ -3161,6 +3190,34 @@ function lastNedVcf(filnavn, tekst) {
 }
 const avdNokkel = a => String(a || '').toLowerCase().replace(/[^a-zæøå]/g, '').slice(0, 6);
 const normTlfApp = v => { const d = String(v || '').replace(/[^\d+]/g, ''); return d.replace(/^(\+47|0047)(?=\d{8}$)/, ''); };
+// ─── Members abroad (admin, BMC, Dec 2026): profiles come from the sheet «Utland»; activation codes go out on Signal ───
+let UTL = null;
+const UT_LAND = { ie: ['Ireland', 'Irland', 'Irlanti'], en: ['England', 'England', 'Englanti'], fi: ['Finland', 'Finland', 'Suomi'], bk: ['Balkans', 'Balkan', 'Balkan'] };
+async function visUtland(hent) {
+  const tittel = t('ut_tittel');
+  if (!UTL || hent === true) {
+    if (!UTL) tegnLag(tittel, `<p class="dempet">${t('laster')}</p>`);
+    try { UTL = await api('utlandOversikt'); } catch (e) { return tegnLag(tittel, `<div class="banner v1">${esc(e.message)}</div>`); }
+  }
+  const tid = ms => { const d = new Date(ms), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const status = x => x.aktivert ? `<span class="chip v0">${t('ut_aktivert')}</span>`
+    : x.signal && x.signal.feil ? `<span class="merke gul">${esc(x.signal.feil)}</span>`
+    : x.signal ? `<span class="dempet">${esc(x.signal.sendt ? t('ut_sendt', fmtAktiv(tid(x.signal.tid))) : t('ut_ko'))}</span>`
+    : `<span class="dempet">${t('ut_ikkeSendt')}</span>`;
+  const grupper = {};
+  UTL.personer.forEach(x => { (grupper[x.land + '|' + x.avdeling] = grupper[x.land + '|' + x.avdeling] || []).push(x); });
+  const html = Object.keys(grupper).sort().map(k => {
+    const liste = grupper[k].sort((a, b) => a.navn.localeCompare(b.navn)), [land, avd] = k.split('|');
+    const mangler = liste.filter(x => !x.aktivert).length;
+    return `<h3>${esc(velgSprak(...(UT_LAND[land] || [land, land, land])))} – ${esc(avd)} · ${liste.length - mangler}/${liste.length}</h3>
+      ${mangler && UTL.signal ? `<button type="button" class="bred" data-a="utSend" data-avd="${esc(avd)}" data-n="${mangler}">📨 ${t('ut_sendAvd', mangler)}</button>` : ''}
+      ${liste.map(x => `<div class="kort"><div class="linje1"><b>${esc(x.navn)}${x.kallenavn ? ` «${esc(x.kallenavn)}»` : ''}</b>${status(x)}</div>
+        <div class="dempet">${esc(x.telefon)}${x.stilling ? ' · ' + esc(x.stilling) : ''}${x.sistAktiv ? ' · ' + esc(t('sistAktiv', fmtAktiv(x.sistAktiv))) : ''}</div>
+        ${!x.aktivert && UTL.signal ? `<button type="button" style="margin:8px 0 0;padding:6px 12px;font-size:14px" data-a="utSend" data-tlf="${esc(x.telefon)}" data-navn="${esc(x.navn)}">${x.signal ? t('ut_sendIgjen') : t('ut_send')}</button>` : ''}</div>`).join('')}`;
+  }).join('');
+  tegnLag(tittel, `<p class="dempet">${t('ut_intro')}</p>${UTL.signal ? '' : `<div class="banner v1">${t('ut_ingenSignal')}</div>`}${html || `<p class="tom">${t('ut_tom')}</p>`}`);
+}
+
 async function visTelefonliste() {
   if (!TLF) {
     tegnLag(t('telefonliste'), `<p class="dempet">${t('laster')}</p>`);
@@ -3789,6 +3846,7 @@ function visMedlemmer() {
   return `<h2>${t('medlemmer')}${S.avd !== 'Alle' ? ' – ' + esc(S.avd) : ''}</h2>
     ${avdVelger()}
     ${kanEndreNoe() ? `<button class="primar bred" data-bruker="">${t('leggTilMedlem')}</button>` : ''}
+    ${rolle() === 'admin' && KLUBB === 'bmc' ? `<button class="bred" data-a="utland">🌍 ${t('ut_knapp')}</button>` : ''}
     ${liste.map((u, i) => `${S.avd === 'Alle' && (i === 0 || liste[i - 1].avdeling !== u.avdeling) ? `<h3>${esc(u.avdeling)} · ${t('antMedlemmer', antIAvd(u.avdeling))}</h3>` : ''}<button class="kort" data-bruker="${esc(u.telefon)}">
       <div class="linje1"><b>${esc(u.navn)}</b>${brukerStatus(u)}</div>
       <div class="dempet">${esc(u.telefon)} · ${antSykler(u.telefon)}${!u.harPassord && u.kode ? ' · ' + t('kode', esc(u.kode)) : ''}</div>
@@ -3888,7 +3946,7 @@ function visBruker(tlf) {
 // ─── Account ────────────────────────────────────────────────
 function visKonto() {
   const b = meg();
-  return `${visMine()}
+  return `${begrenset() ? '' : visMine()}
     <h2 style="margin-top:28px">${t('konto')}</h2>
     <div class="kort"><dl class="info"><dt>${t('navn')}</dt><dd>${esc(b.navn)}</dd><dt>${t('telefonKort')}</dt><dd>${esc(b.telefon)}</dd>
       <dt>${t('avdeling')}</dt><dd>${esc(b.avdeling)}</dd><dt>${t('rolle')}</dt><dd>${t('r_' + b.rolle)}</dd></dl></div>
@@ -4126,6 +4184,17 @@ const A = {
     toast(t('koForkastet'));
   },
   telefonliste() { apne(visTelefonliste); },
+  utland() { UTL = null; apne(visUtland); },
+  async utSend(el) {
+    const tlf = el.dataset.tlf || '', avd = el.dataset.avd || '';
+    if (!confirm(tlf ? t('ut_sporEn', el.dataset.navn) : t('ut_sporAvd', el.dataset.n, avd))) return;
+    await medKnapp(el, async () => {
+      const r = await api('sendKoder', tlf ? { telefon: tlf } : { avdeling: avd });
+      toast(t('ut_sendtN', r.sendt));
+      await visUtland(true);
+      setTimeout(() => { if (LAG[LAG.length - 1] === visUtland) visUtland(true); }, 4000 * r.sendt + 8000);   // the queue is sent ~3 s apart
+    });
+  },
   meldinger() { MLD = null; MLD_DEL = 'inn'; apne(visMeldinger); },
   mldDel(el) { MLD_DEL = el.dataset.v; visMeldinger(); },
   mldFjernFil(el) { NY.filer.splice(Number(el.dataset.nr), 1); visNyMelding(); },
