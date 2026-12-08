@@ -9,7 +9,9 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 
 ## Layout
 
-- `index.html` – the whole app (HTML, CSS, JS in one file). Texts in `TXT.no` / `TXT.en`; the user picks the language.
+- `index.html` – the whole app (HTML, CSS, JS in one file). Texts in `TXT.no` / `TXT.en` / `TXT.fi` (Finnish, Dec 2026); the user picks the language.
+  A new text needs all three. `velgSprak(en, no, fi)` for the few texts outside `TXT`; `lokal()` gives the number/date locale.
+  The backends only know `no`/`en`, so Finnish users get backend messages in English (`api()` sends `lang: 'en'` for `fi`).
 - `KLUBBER` (top of the script) – one entry per club, each with its own backend `/exec` URL:
   `bmc` Bandidos MC Norway, `cmc` Camaradas MC, `imc` Inmortales MC. There is no club picker:
   login tries the clubs in turn (last used first). `tekst` rewrites wording per club (Wolfpack → Camino, RC book → Blog, Road Captain → Road King for CMC).
