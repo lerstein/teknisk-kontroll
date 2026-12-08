@@ -4100,6 +4100,9 @@ const A = {
   mldDel(el) { MLD_DEL = el.dataset.v; visMeldinger(); },
   mldFjernFil(el) { NY.filer.splice(Number(el.dataset.nr), 1); visNyMelding(); },
   async mldVedlegg(el) {
+    // A direct link (mail server) opens the file in the browser – no big download in the page (iPhone Safari crashed on that).
+    const lenke = (VLENKER[el.dataset.id] || [])[Number(el.dataset.nr)];
+    if (lenke) { const a = document.createElement('a'); a.href = lenke; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); return; }
     await medKnapp(el, async () => {
       const r = await (el.dataset.gs ? api : mailApi)('hentVedlegg', { id: el.dataset.id, nr: Number(el.dataset.nr) });
       const bin = atob(r.data), bytes = new Uint8Array(bin.length);
@@ -4982,9 +4985,11 @@ async function visMeldinger() {
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>${MAILMODUS ? sprakKnapper() : ''}`);
   if (PUSH === null && pushMulig() && !visMeldinger._sjekket) { visMeldinger._sjekket = true; pushStatus().then(p => { if (p && MLD) visMeldinger(); }); }
 }
+const VLENKER = {};   // message id → direct attachment links from the mail server (valid an hour)
 function visMelding(id) {
   const m = finnMelding(id);
   if (!m) return tilbake();
+  if ((m.vedlegg || []).length && !VLENKER[id] && S.d && S.d.mailServer) mailApi('vedleggLenker', { id }).then(r => { VLENKER[id] = r.lenker; setTimeout(() => { delete VLENKER[id]; }, 50 * 60000); }).catch(() => {});
   const egen = MLD.sendt.includes(m);
   if (!m.lest) {
     m.lest = true; MLD.ulest = Math.max(0, MLD.ulest - 1); S.d.meldingerUlest = MLD.ulest; oppdaterPostKnapp();
