@@ -52,7 +52,7 @@ HT
       s#href="manifest.webmanifest"#href="manifest-bmc.webmanifest"#; s#rel="apple-touch-icon" href="icon-180.png"#rel="apple-touch-icon" href="icon-bmc-180.png"#;
       s#href="icon-192.png"#href="icon-bmc-192.png"#; s#= .BMC Portal.;#= "$ENV{APP}";#g' "$UT/index.html"
     APP="$APP" perl -pi -e 's#"(short_)?name": "BMC Portal"#"$1name": "$ENV{APP}"#' "$UT/manifest-bmc.webmanifest"
-    rsync -rlptz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --exclude /api "$UT/" "bmcatlantic:public_html/$NAVN/"
+    rsync -rlptz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --delete --exclude /api --exclude /bmc "$UT/" "bmcatlantic:public_html/$NAVN/"
     rm -rf "$UT"
     echo "Hetzner $NAVN.bmcatlantic.eu <- $(git rev-parse --short origin/main)"
   done
