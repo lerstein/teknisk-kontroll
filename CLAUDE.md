@@ -71,6 +71,8 @@ sender + other recipients, groups only where allowed) and Videresend (quoted tex
 Conversations (Dec 2026, Magnus): a reply stores `svarPa` = the first message (`traadRot`); Inbox and Sent show one row per conversation
 (`traader()`: names, count, latest text), opening it shows every message oldest first (all marked read), the reply form lists the earlier
 messages under it, and delete hides the whole conversation. Frontend only – the mail server already had `svar_pa`.
+Read/unread (Dec 2026): unread rows have a lighter card, orange edge, dot, «NY» badge and orange time; read rows are muted. In a conversation the
+messages that were unread when it was opened are marked «NY» (`TRAAD_NYE`). «Merk som ulest» = mail server action `ulestMelding` (newest inbox message).
 The Christmas decorations (julepynt) were removed in Dec 2026 at Magnus's request.
 
 ## Meldinger (internal mail)
