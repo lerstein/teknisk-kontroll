@@ -435,7 +435,9 @@ details.kort p{font-size:14.5px;color:#cfd3d9}
 <script>
 'use strict';
 // ─── Settings ───────────────────────────────────────────────
-const API_URL = 'https://script.google.com/macros/s/AKfycbzQ6G2EWbndE-2-MohZIaGeNGO9WOss2pFeHcVEWSDVo2wjYhzyHXOIucbHBjZ6qXbhUQ/exec';   // Apps Script web app URL (…/exec)
+// BMC's backend runs on the club's Hetzner web hotel since 2026-12-08 (the same Code.gs under node, see rcportal-backend/hetzner).
+// The old Apps Script web app (…AKfycbzQ6G2…/exec) refuses requests now.
+const API_URL = 'https://portal.bmcatlantic.eu/bmc/';
 // Clubs sharing this app. Each club has its own backend (own Google Sheet + Apps Script), so data never mixes.
 // There is no club picker: at login the app tries the clubs in order (last used first) and keeps the one that accepts.
 const KLUBBER = {
@@ -455,15 +457,7 @@ const KLUBBER = {
         [/Wolfpack Europe/g, 'Road Captain'], [/Wolfpack/g, 'Camino'],
          [/RC-boka/g, 'Bloggen'], [/RC-bok/g, 'Blogg'], [/RC book/g, 'Blog'], [/RC-kirja/g, 'Blogi'], [/BMC Norway/g, 'Inmortales MC']] }
 };
-// Test of the BMC backend on the Hetzner web hotel (Dec 2026): ?hetzner=1 turns it on in this browser, ?hetzner=0 turns it off.
-const HETZNER_TEST = (() => {
-  try {
-    const q = new URLSearchParams(location.search).get('hetzner');
-    if (q === '1') localStorage.setItem('tk_hetzner', '1'); else if (q === '0') localStorage.removeItem('tk_hetzner');
-    return localStorage.getItem('tk_hetzner') === '1';
-  } catch (e) { return false; }
-})();
-if (HETZNER_TEST) KLUBBER.bmc.api = 'https://portal.bmcatlantic.eu/bmc/';
+try { localStorage.removeItem('tk_hetzner'); } catch (e) { /* the test switch is gone */ }
 
 
 // ─── Texts (Norwegian / English / Finnish) ────────────────────────────
@@ -5150,7 +5144,6 @@ function aapnePostLenke() {
 (async function start() {
   document.documentElement.lang = LANG;
   document.title = t('app');
-  if (HETZNER_TEST) document.body.insertAdjacentHTML('beforeend', '<a href="?hetzner=0" style="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top) + 2px);z-index:9999;background:#b8860b;color:#000;font:600 12px system-ui;padding:4px 8px;border-radius:6px;text-decoration:none">TEST · Hetzner ✕</a>');
   if (API_URL.indexOf('http') !== 0) { $('#app').innerHTML = `<main><div class="banner v1">${t('apiMangler')}</div></main>`; return; }
   if (!S.token) return visLogin('login');
   const lokalt = hentDataLokalt();
