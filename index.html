@@ -41,6 +41,8 @@ button.tlfknapp{background:none;border:1.5px solid var(--kant,#2b3038);border-ra
 button.tlfknapp svg{width:19px;height:19px}
 .kallenavn{color:var(--aksent);font-weight:500}
 .mldsok{position:relative;margin-bottom:8px}
+.mldpush{margin:0 0 12px}
+button.lenkeknapp{background:none;border:0;min-height:0;padding:0 4px;color:var(--gull,#ffa326);text-decoration:underline;font:inherit}
 .mldmot{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .mldmot span{display:inline-flex;align-items:center;gap:4px;background:var(--kort2);border:1px solid var(--linje);border-radius:999px;padding:3px 4px 3px 11px;font-size:14px}
 .mldmot span.gruppe{border-color:var(--gull,#ffa326)}
@@ -608,7 +610,7 @@ const TXT = {
     bildeKommentar: 'Kommentar til bildet', bildeKommentarLagret: 'Kommentar lagret', lagreBildeKommentar: 'Lagre kommentar', sykkelBilder: 'Bilder av sykkelen', slettBilde: 'Slett bilde', slettBildeSp: 'Slette bildet?', bildeSlettet: 'Bilde slettet',
     utkastBilder: 'Bildene er med, men tåler ikke omstart av appen før du lagrer',
     slettKontrollSp: 'Slette denne kontrollen for godt?', kontrollSlettet: 'Kontroll slettet',
-    m_tittel: "Meldinger", m_innboks: "Innboks", m_sendt: "Sendt", m_ny: "Ny melding", m_ingen: "Ingen meldinger.", m_til: "Til", m_fra: "Fra", m_type_person: "Én person", m_type_avd: "Avdeling", m_type_alle: "Alle avdelinger", m_velgPerson: "Velg person…", m_emne: "Emne", m_tekst: "Melding", m_send: "Send", m_sendtOk: "Meldingen er sendt", m_svar: "Svar", m_sv: "Sv:", m_slett: "Fjern fra listen min", m_slettSp: "Fjerne meldingen fra listen din? De andre har den fortsatt.", m_fjernet: "Meldingen er fjernet", m_utenEmne: "(uten emne)", m_tilAvd: "Til avdeling {0}", m_tilAlle: "Til alle avdelinger", m_intern: "Meldingene går bare mellom medlemmer i RC Portal. Ingenting sendes ut som e-post, og ingenting kommer inn utenfra.", m_velgMottaker: "Velg mottaker", m_tomTekst: "Skriv en melding", m_leggVed: "Legg ved fil", m_vedlegg: "Vedlegg", m_forStor: "{0} er for stor (maks {1} MB per fil)", m_forMange: "Maks {0} vedlegg per melding", m_forMyeTotalt: "Vedleggene kan til sammen være maks {0} MB", m_fjernVedlegg: "Fjern", m_nyPost: "Du har fått en ny melding", m_nyPostN: "Du har {0} nye meldinger", m_alleSp: "Sende meldingen til alle avdelingene i klubben?", m_sok: "Søk på navn, kallenavn, stilling eller avdeling", m_ingenTreff: "Ingen treff", m_svarAlle: "Svar alle", m_videresend: "Videresend", m_vs: "Vs:", m_vsHode: "---------- Videresendt melding ----------", m_dato: "Dato", m_leggTil: "Legg til fra listen…", m_grupper: "Grupper", m_hele: "Hele {0}", m_alleKort: "Alle avdelinger", m_fjernMottaker: "Fjern {0}", m_mottakere: "Mottakere", kallenavn: "Kallenavn", kallenavnHint: "Vises i telefonlisten og når noen søker etter deg i Meldinger.", kallenavnLagret: "Kallenavnet er lagret"
+    m_tittel: "Meldinger", m_innboks: "Innboks", m_sendt: "Sendt", m_ny: "Ny melding", m_ingen: "Ingen meldinger.", m_til: "Til", m_fra: "Fra", m_type_person: "Én person", m_type_avd: "Avdeling", m_type_alle: "Alle avdelinger", m_velgPerson: "Velg person…", m_emne: "Emne", m_tekst: "Melding", m_send: "Send", m_sendtOk: "Meldingen er sendt", m_svar: "Svar", m_sv: "Sv:", m_slett: "Fjern fra listen min", m_slettSp: "Fjerne meldingen fra listen din? De andre har den fortsatt.", m_fjernet: "Meldingen er fjernet", m_utenEmne: "(uten emne)", m_tilAvd: "Til avdeling {0}", m_tilAlle: "Til alle avdelinger", m_intern: "Meldingene går bare mellom medlemmer i RC Portal. Ingenting sendes ut som e-post, og ingenting kommer inn utenfra.", m_velgMottaker: "Velg mottaker", m_tomTekst: "Skriv en melding", m_leggVed: "Legg ved fil", m_vedlegg: "Vedlegg", m_forStor: "{0} er for stor (maks {1} MB per fil)", m_forMange: "Maks {0} vedlegg per melding", m_forMyeTotalt: "Vedleggene kan til sammen være maks {0} MB", m_fjernVedlegg: "Fjern", m_nyPost: "Du har fått en ny melding", m_nyPostN: "Du har {0} nye meldinger", m_alleSp: "Sende meldingen til alle avdelingene i klubben?", m_sok: "Søk på navn, kallenavn, stilling eller avdeling", m_ingenTreff: "Ingen treff", m_svarAlle: "Svar alle", m_videresend: "Videresend", m_vs: "Vs:", m_vsHode: "---------- Videresendt melding ----------", m_dato: "Dato", m_leggTil: "Legg til fra listen…", m_grupper: "Grupper", m_hele: "Hele {0}", m_alleKort: "Alle avdelinger", m_fjernMottaker: "Fjern {0}", m_mottakere: "Mottakere", m_pushPa: "🔔 Varsle meg om nye meldinger", m_pushErPa: "🔔 Varsler er på for denne enheten.", m_pushAv: "Slå av", m_pushBlokkert: "Varsler er blokkert for appen. Slå dem på i innstillingene på telefonen.", m_pushIos: "Vil du ha varsel om nye meldinger på iPhone? Legg appen på Hjem-skjermen (Del → Legg til på Hjem-skjerm) og åpne den derfra.", m_pushOk: "Varsler er slått på", m_pushFeil: "Fikk ikke slått på varsler", kallenavn: "Kallenavn", kallenavnHint: "Vises i telefonlisten og når noen søker etter deg i Meldinger.", kallenavnLagret: "Kallenavnet er lagret"
   },
   en: {
     app: 'RC Portal', undertittel: 'Technical inspection · Wolfpack · Handbook', laster: 'Loading…', vent: 'Please wait…', tilbake: '‹ Back',
@@ -761,7 +763,7 @@ const TXT = {
     bildeKommentar: 'Photo comment', bildeKommentarLagret: 'Comment saved', lagreBildeKommentar: 'Save comment', sykkelBilder: 'Bike photos', slettBilde: 'Delete photo', slettBildeSp: 'Delete the photo?', bildeSlettet: 'Photo deleted',
     utkastBilder: "Photos are kept, but won't survive an app restart until you save",
     slettKontrollSp: 'Delete this inspection permanently?', kontrollSlettet: 'Inspection deleted',
-    m_tittel: "Messages", m_innboks: "Inbox", m_sendt: "Sent", m_ny: "New message", m_ingen: "No messages.", m_til: "To", m_fra: "From", m_type_person: "One person", m_type_avd: "Chapter", m_type_alle: "All chapters", m_velgPerson: "Choose a person…", m_emne: "Subject", m_tekst: "Message", m_send: "Send", m_sendtOk: "Message sent", m_svar: "Reply", m_sv: "Re:", m_slett: "Remove from my list", m_slettSp: "Remove the message from your list? Everyone else still has it.", m_fjernet: "Message removed", m_utenEmne: "(no subject)", m_tilAvd: "To chapter {0}", m_tilAlle: "To all chapters", m_intern: "Messages only go between members in RC Portal. Nothing is sent out as e-mail, and nothing comes in from outside.", m_velgMottaker: "Choose a recipient", m_tomTekst: "Write a message", m_leggVed: "Attach file", m_vedlegg: "Attachments", m_forStor: "{0} is too large (max {1} MB per file)", m_forMange: "At most {0} attachments per message", m_forMyeTotalt: "The attachments can be at most {0} MB in total", m_fjernVedlegg: "Remove", m_nyPost: "You have a new message", m_nyPostN: "You have {0} new messages", m_alleSp: "Send the message to every chapter in the club?", m_sok: "Search by name, nickname, position or chapter", m_ingenTreff: "No matches", m_svarAlle: "Reply all", m_videresend: "Forward", m_vs: "Fwd:", m_vsHode: "---------- Forwarded message ----------", m_dato: "Date", m_leggTil: "Add from the list…", m_grupper: "Groups", m_hele: "All of {0}", m_alleKort: "All chapters", m_fjernMottaker: "Remove {0}", m_mottakere: "Recipients", kallenavn: "Nickname", kallenavnHint: "Shown in the phone list and when someone searches for you in Messages.", kallenavnLagret: "Nickname saved"
+    m_tittel: "Messages", m_innboks: "Inbox", m_sendt: "Sent", m_ny: "New message", m_ingen: "No messages.", m_til: "To", m_fra: "From", m_type_person: "One person", m_type_avd: "Chapter", m_type_alle: "All chapters", m_velgPerson: "Choose a person…", m_emne: "Subject", m_tekst: "Message", m_send: "Send", m_sendtOk: "Message sent", m_svar: "Reply", m_sv: "Re:", m_slett: "Remove from my list", m_slettSp: "Remove the message from your list? Everyone else still has it.", m_fjernet: "Message removed", m_utenEmne: "(no subject)", m_tilAvd: "To chapter {0}", m_tilAlle: "To all chapters", m_intern: "Messages only go between members in RC Portal. Nothing is sent out as e-mail, and nothing comes in from outside.", m_velgMottaker: "Choose a recipient", m_tomTekst: "Write a message", m_leggVed: "Attach file", m_vedlegg: "Attachments", m_forStor: "{0} is too large (max {1} MB per file)", m_forMange: "At most {0} attachments per message", m_forMyeTotalt: "The attachments can be at most {0} MB in total", m_fjernVedlegg: "Remove", m_nyPost: "You have a new message", m_nyPostN: "You have {0} new messages", m_alleSp: "Send the message to every chapter in the club?", m_sok: "Search by name, nickname, position or chapter", m_ingenTreff: "No matches", m_svarAlle: "Reply all", m_videresend: "Forward", m_vs: "Fwd:", m_vsHode: "---------- Forwarded message ----------", m_dato: "Date", m_leggTil: "Add from the list…", m_grupper: "Groups", m_hele: "All of {0}", m_alleKort: "All chapters", m_fjernMottaker: "Remove {0}", m_mottakere: "Recipients", m_pushPa: "🔔 Notify me about new messages", m_pushErPa: "🔔 Notifications are on for this device.", m_pushAv: "Turn off", m_pushBlokkert: "Notifications are blocked for the app. Turn them on in the phone settings.", m_pushIos: "Want notifications about new messages on iPhone? Add the app to the Home Screen (Share → Add to Home Screen) and open it from there.", m_pushOk: "Notifications are on", m_pushFeil: "Could not turn on notifications", kallenavn: "Nickname", kallenavnHint: "Shown in the phone list and when someone searches for you in Messages.", kallenavnLagret: "Nickname saved"
   },
   fi: {
     app: "RC Portal",
@@ -1457,7 +1459,7 @@ const TXT = {
     utkastBilder: "Kuvat säilyvät, mutta eivät selviä sovelluksen uudelleenkäynnistyksestä ennen kuin tallennat",
     slettKontrollSp: "Poistetaanko tämä tarkastus pysyvästi?",
     kontrollSlettet: "Tarkastus poistettu",
-    m_tittel: "Viestit", m_innboks: "Saapuneet", m_sendt: "Lähetetyt", m_ny: "Uusi viesti", m_ingen: "Ei viestejä.", m_til: "Vastaanottaja", m_fra: "Lähettäjä", m_type_person: "Yksi henkilö", m_type_avd: "Osasto", m_type_alle: "Kaikki osastot", m_velgPerson: "Valitse henkilö…", m_emne: "Aihe", m_tekst: "Viesti", m_send: "Lähetä", m_sendtOk: "Viesti lähetetty", m_svar: "Vastaa", m_sv: "Vs:", m_slett: "Poista listaltani", m_slettSp: "Poistetaanko viesti listaltasi? Muilla se säilyy.", m_fjernet: "Viesti poistettu", m_utenEmne: "(ei aihetta)", m_tilAvd: "Osastolle {0}", m_tilAlle: "Kaikille osastoille", m_intern: "Viestit kulkevat vain RC Portalin jäsenten välillä. Mitään ei lähetetä sähköpostina, eikä mitään tule ulkopuolelta.", m_velgMottaker: "Valitse vastaanottaja", m_tomTekst: "Kirjoita viesti", m_leggVed: "Liitä tiedosto", m_vedlegg: "Liitteet", m_forStor: "{0} on liian suuri (enintään {1} Mt tiedostoa kohden)", m_forMange: "Enintään {0} liitettä viestiä kohden", m_forMyeTotalt: "Liitteiden yhteiskoko voi olla enintään {0} Mt", m_fjernVedlegg: "Poista", m_nyPost: "Sinulle on tullut uusi viesti", m_nyPostN: "Sinulle on tullut {0} uutta viestiä", m_alleSp: "Lähetetäänkö viesti kaikille kerhon osastoille?", m_sok: "Hae nimellä, lempinimellä, asemalla tai osastolla", m_ingenTreff: "Ei osumia", m_svarAlle: "Vastaa kaikille", m_videresend: "Välitä", m_vs: "VL:", m_vsHode: "---------- Välitetty viesti ----------", m_dato: "Päivä", m_leggTil: "Lisää listalta…", m_grupper: "Ryhmät", m_hele: "Koko {0}", m_alleKort: "Kaikki osastot", m_fjernMottaker: "Poista {0}", m_mottakere: "Vastaanottajat", kallenavn: "Lempinimi", kallenavnHint: "Näkyy puhelinluettelossa ja kun joku hakee sinua Viesteissä.", kallenavnLagret: "Lempinimi tallennettu"
+    m_tittel: "Viestit", m_innboks: "Saapuneet", m_sendt: "Lähetetyt", m_ny: "Uusi viesti", m_ingen: "Ei viestejä.", m_til: "Vastaanottaja", m_fra: "Lähettäjä", m_type_person: "Yksi henkilö", m_type_avd: "Osasto", m_type_alle: "Kaikki osastot", m_velgPerson: "Valitse henkilö…", m_emne: "Aihe", m_tekst: "Viesti", m_send: "Lähetä", m_sendtOk: "Viesti lähetetty", m_svar: "Vastaa", m_sv: "Vs:", m_slett: "Poista listaltani", m_slettSp: "Poistetaanko viesti listaltasi? Muilla se säilyy.", m_fjernet: "Viesti poistettu", m_utenEmne: "(ei aihetta)", m_tilAvd: "Osastolle {0}", m_tilAlle: "Kaikille osastoille", m_intern: "Viestit kulkevat vain RC Portalin jäsenten välillä. Mitään ei lähetetä sähköpostina, eikä mitään tule ulkopuolelta.", m_velgMottaker: "Valitse vastaanottaja", m_tomTekst: "Kirjoita viesti", m_leggVed: "Liitä tiedosto", m_vedlegg: "Liitteet", m_forStor: "{0} on liian suuri (enintään {1} Mt tiedostoa kohden)", m_forMange: "Enintään {0} liitettä viestiä kohden", m_forMyeTotalt: "Liitteiden yhteiskoko voi olla enintään {0} Mt", m_fjernVedlegg: "Poista", m_nyPost: "Sinulle on tullut uusi viesti", m_nyPostN: "Sinulle on tullut {0} uutta viestiä", m_alleSp: "Lähetetäänkö viesti kaikille kerhon osastoille?", m_sok: "Hae nimellä, lempinimellä, asemalla tai osastolla", m_ingenTreff: "Ei osumia", m_svarAlle: "Vastaa kaikille", m_videresend: "Välitä", m_vs: "VL:", m_vsHode: "---------- Välitetty viesti ----------", m_dato: "Päivä", m_leggTil: "Lisää listalta…", m_grupper: "Ryhmät", m_hele: "Koko {0}", m_alleKort: "Kaikki osastot", m_fjernMottaker: "Poista {0}", m_mottakere: "Vastaanottajat", m_pushPa: "🔔 Ilmoita uusista viesteistä", m_pushErPa: "🔔 Ilmoitukset ovat päällä tässä laitteessa.", m_pushAv: "Poista käytöstä", m_pushBlokkert: "Ilmoitukset on estetty sovellukselta. Salli ne puhelimen asetuksista.", m_pushIos: "Haluatko ilmoitukset uusista viesteistä iPhonessa? Lisää sovellus Koti-valikkoon (Jaa → Lisää Koti-valikkoon) ja avaa se sieltä.", m_pushOk: "Ilmoitukset ovat päällä", m_pushFeil: "Ilmoituksia ei saatu päälle", kallenavn: "Lempinimi", kallenavnHint: "Näkyy puhelinluettelossa ja kun joku hakee sinua Viesteissä.", kallenavnLagret: "Lempinimi tallennettu"
   }
 };
 const MND_NAVN = {
@@ -4109,6 +4111,24 @@ const A = {
   },
   apneMelding(el) { const id = el.dataset.id; apne(() => visMelding(id)); },
   nyMelding() { NY = nyUtkast(); apne(visNyMelding); },
+  async pushPa(el) {
+    await medKnapp(el, async () => {
+      if (await Notification.requestPermission() !== 'granted') { visMeldinger(); return; }
+      try {
+        const reg = await navigator.serviceWorker.ready, { nokkel } = await mailApi('pushNokkel');
+        PUSH = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64TilBytes(nokkel) });
+        await mailApi('pushAbonner', { abonnement: PUSH.toJSON() }); PUSH_SENDT = true;
+        toast(t('m_pushOk'));
+      } catch (e) { toast(t('m_pushFeil') + (e.message ? ': ' + e.message : ''), true); }
+      visMeldinger();
+    });
+  },
+  async pushAv(el) {
+    await medKnapp(el, async () => {
+      if (PUSH) { const endpoint = PUSH.endpoint; try { await PUSH.unsubscribe(); } catch (e) { /* gone already */ } mailApi('pushAvslutt', { endpoint }).catch(() => {}); }
+      PUSH = null; visMeldinger();
+    });
+  },
   mldFjernMot(el) { NY.mot.splice(Number(el.dataset.nr), 1); visNyMelding(); },
   svarMelding(el) {
     const m = finnMelding(el.dataset.id); if (!m) return;
@@ -4875,6 +4895,28 @@ const mailApi = (action, data) => {
   const srv = S.d && S.d.mailServer;
   return api(action, data, !srv ? undefined : /\.bmcatlantic\.eu$/.test(location.hostname) ? location.origin + '/api/' : srv);
 };
+// ─── Push: «new message» on the phone (only with a mail server; iPhone only when the app is on the Home Screen) ──
+const pushMulig = () => !!(S.d && S.d.mailServer) && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol === 'https:';
+const erIosNettleser = () => /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone;
+let PUSH = null, PUSH_SENDT = false;   // PUSH: current subscription (null = off); PUSH_SENDT: re-sent to the server this session
+async function pushStatus() {
+  if (!pushMulig()) return null;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    PUSH = await reg.pushManager.getSubscription();
+    if (PUSH && !PUSH_SENDT) { PUSH_SENDT = true; mailApi('pushAbonner', { abonnement: PUSH.toJSON() }).catch(() => {}); }
+  } catch (e) { PUSH = null; }
+  return PUSH;
+}
+const b64TilBytes = b => { const s = atob((b + '='.repeat((4 - b.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+function pushKort() {
+  if (!(S.d && S.d.mailServer)) return '';
+  if (!pushMulig()) return erIosNettleser() ? `<p class="dempet mldpush">${t('m_pushIos')}</p>` : '';
+  if (Notification.permission === 'denied') return `<p class="dempet mldpush">${t('m_pushBlokkert')}</p>`;
+  return PUSH ? `<p class="dempet mldpush">${t('m_pushErPa')} <button type="button" class="lenkeknapp" data-a="pushAv">${t('m_pushAv')}</button></p>`
+    : `<button type="button" class="bred mldpush" data-a="pushPa">${t('m_pushPa')}</button>`;
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'post' && harMeldinger()) A.meldinger(); });
 const VEDLEGG = { antall: 5, maksMb: 10, totalMb: 15 };   // must match VEDLEGG_* in Code.gs
 // New mail while the app is open: check every minute and when the app comes back to the screen.
 // Shows a message, the count on the envelope and (where the phone supports it) on the app icon.
@@ -4931,11 +4973,13 @@ async function visMeldinger() {
   const sendt = MLD_DEL === 'sendt', liste = sendt ? MLD.sendt : MLD.innboks;
   tegnLag(t('m_tittel'), `<button type="button" class="primar bred nymelding" data-a="nyMelding">${svg(IKON.post)} ${t('m_ny')}</button>
     <div class="valg2" style="margin-bottom:12px"><button type="button" data-a="mldDel" data-v="inn" class="${sendt ? '' : 'valgt'}">${t('m_innboks')}${MLD.ulest ? ` (${MLD.ulest})` : ''}</button><button type="button" data-a="mldDel" data-v="sendt" class="${sendt ? 'valgt' : ''}">${t('m_sendt')}</button></div>
+    ${pushKort()}
     ${liste.length ? liste.map(m => `<button type="button" class="kort mldrad${m.lest ? '' : ' ulest'}" data-a="apneMelding" data-id="${esc(m.id)}">
       <div class="mldtopp"><b>${esc(sendt ? mldTil(m) : mldFra(m))}</b><small>${esc(fmtAktiv(m.tid))}</small></div>
       <div class="mldemne">${m.vedlegg && m.vedlegg.length ? '📎 ' : ''}${esc(m.emne || t('m_utenEmne'))}</div><div class="mldutdrag">${esc(m.tekst.slice(0, 160))}</div>
       ${!sendt && m.tilType !== 'person' ? `<span class="merke mldmerke">${esc(mldTil(m, true))}</span>` : ''}</button>`).join('') : `<p class="tom">${t('m_ingen')}</p>`}
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>${MAILMODUS ? sprakKnapper() : ''}`);
+  if (PUSH === null && pushMulig() && !visMeldinger._sjekket) { visMeldinger._sjekket = true; pushStatus().then(p => { if (p && MLD) visMeldinger(); }); }
 }
 function visMelding(id) {
   const m = finnMelding(id);
