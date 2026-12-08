@@ -1697,7 +1697,8 @@ function hentDataLokalt() {
 function brukData(d) {
   S.d = d;
   // Members abroad (BMC, Dec 2026) are managed on the «Utlandet» page, not among the Norwegian members (their profile has no phone-list row).
-  S.d.brukere = (S.d.brukere || []).filter(u => !u.land || u.telefon === S.d.bruker.telefon);
+  // A member abroad gets only their own country from the backend – they see those members as usual.
+  if (!S.d.bruker.land) S.d.brukere = (S.d.brukere || []).filter(u => !u.land || u.telefon === S.d.bruker.telefon);
   appMerke();
   Object.keys(WP).forEach(k => delete WP[k]);
   const r = rolle();
@@ -1708,6 +1709,8 @@ function brukData(d) {
 }
 /** Members abroad get only what the backend lists in «tilgang» (Dec 2026: the calendar and mail); more is opened gradually. */
 const begrenset = () => !!(S.d && S.d.tilgang);
+/** Member abroad with the full BMC Portal (Dec 2026): own country only; profiles are edited on «Utlandet», not in the Norwegian phone list. */
+const erUtland = () => !!(S.d && S.d.bruker && S.d.bruker.land);
 // Redraw after a background refresh, but never under someone's fingers:
 // not while a panel is open, the inspection form is showing, or a field has focus.
 function trygtAaTegne() {
@@ -3524,8 +3527,8 @@ function visSykkelSkjema(id, eierTlf) {
   tegnLag(s ? t('redigerSykkel') : t('nySykkel'), `<div data-skjema="B"><div class="kort">
       <p class="dempet">${t('eierLabel')} <b>${esc(eier ? eier.navn : B.telefon)}</b></p>
       <label class="felt"><span>${t('regnr')}</span><input data-f="regnr" autocapitalize="characters" value="${esc(B.regnr)}" placeholder="EW9807"></label>
-      <button type="button" class="bred" data-a="slaOpp" style="margin-top:-4px">🔎 ${t('slaOpp')}</button>
-      <p class="dempet" style="margin:-4px 0 12px;font-size:13px">${B._funnet ? esc(B._funnet) : t('slaOppHint')}</p>
+      ${erUtland() ? '' : `<button type="button" class="bred" data-a="slaOpp" style="margin-top:-4px">🔎 ${t('slaOpp')}</button>
+      <p class="dempet" style="margin:-4px 0 12px;font-size:13px">${B._funnet ? esc(B._funnet) : t('slaOppHint')}</p>`}
       <label class="felt"><span>${t('modell')}</span><input data-f="modell" value="${esc(B.modell)}" placeholder="Street Glide Special"></label>
       <label class="felt"><span>${t('aarsmodell')}</span><input data-f="aarsmodell" inputmode="numeric" value="${esc(B.aarsmodell)}"></label>
       <label class="felt"><span>${t('vinLabel')}</span><input data-f="vin" autocapitalize="characters" maxlength="17" value="${esc(B.vin)}" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em"></label>
@@ -3545,8 +3548,8 @@ function visHaandbok() {
       <div class="hbbilde" ${f ? `style="background-image:url('${hbBilde(f)}')"` : ''}>${f ? '' : svg(IKON.hand)}</div>
       <div class="hbtekst">${esc(s.h)}${s.club ? `<br><span class="merke">${t('hb_klubb').toUpperCase()}</span>` : s.proposed ? `<br><span class="merke gra">${t('hb_forslag').toUpperCase()}</span>` : ''}</div></button>`;
   };
-  const seg = FILER && FILER.sperret ? '' : `<div class="valg2 typevalg"><button type="button" data-a="hbDel" data-v="hb" class="${S.hbDel === 'dok' ? '' : 'valgt'}">${t('hb_del_hb')}</button><button type="button" data-a="hbDel" data-v="dok" class="${S.hbDel === 'dok' ? 'valgt' : ''}">📄 ${t('hb_del_dok')}</button></div>`;
-  if (S.hbDel === 'dok') return seg + visDokumenter();
+  const seg = erUtland() || (FILER && FILER.sperret) ? '' : `<div class="valg2 typevalg"><button type="button" data-a="hbDel" data-v="hb" class="${S.hbDel === 'dok' ? '' : 'valgt'}">${t('hb_del_hb')}</button><button type="button" data-a="hbDel" data-v="dok" class="${S.hbDel === 'dok' ? 'valgt' : ''}">📄 ${t('hb_del_dok')}</button></div>`;
+  if (S.hbDel === 'dok' && !erUtland()) return seg + visDokumenter();
   return `${seg}<h2>${esc(HB.title)}</h2>
     ${t('hb_engelsk') ? `<p class="dempet" style="margin-top:-8px">${t('hb_engelsk')}</p>` : ''}
     <h3>${t('hb_kapitler')}</h3>
@@ -3931,8 +3934,8 @@ function visMedlemmer() {
   const antSykler = tlf => { const n = S.d.sykler.filter(s => s.telefon === tlf).length; return n === 1 ? t('sykkel1') : t('syklerN', n); };
   return `<h2>${t('medlemmer')}${S.avd !== 'Alle' ? ' – ' + esc(S.avd) : ''}</h2>
     ${avdVelger()}
-    ${kanEndreNoe() ? `<button class="primar bred" data-bruker="">${t('leggTilMedlem')}</button>` : ''}
-    ${rolle() === 'admin' && KLUBB === 'bmc' ? `<button class="bred" data-a="utland">🌍 ${t('ut_knapp')}</button>` : ''}
+    ${kanEndreNoe() && !erUtland() ? `<button class="primar bred" data-bruker="">${t('leggTilMedlem')}</button>` : ''}
+    ${rolle() === 'admin' && KLUBB === 'bmc' ? `<button class="${erUtland() ? 'primar ' : ''}bred" data-a="utland">🌍 ${t('ut_knapp')}</button>` : ''}
     ${liste.map((u, i) => `${S.avd === 'Alle' && (i === 0 || liste[i - 1].avdeling !== u.avdeling) ? `<h3>${esc(u.avdeling)} · ${t('antMedlemmer', antIAvd(u.avdeling))}</h3>` : ''}<button class="kort" data-bruker="${esc(u.telefon)}">
       <div class="linje1"><b>${esc(u.navn)}</b>${brukerStatus(u)}</div>
       <div class="dempet">${esc(u.telefon)} · ${antSykler(u.telefon)}${!u.harPassord && u.kode ? ' · ' + t('kode', esc(u.kode)) : ''}</div>
@@ -3978,6 +3981,7 @@ function visBruker(tlf) {
   const admin = rolle() === 'admin';
   const erMeg = u && u.telefon === meg().telefon;
   const kanEndre = admin || (erRcLik() && (u ? u.rolle === 'medlem' && u.avdeling === meg().avdeling : true));
+  const prof = kanEndre && !erUtland();   // abroad: bikes as usual, but the profile itself is edited on «Utlandet» (admin)
   const sykler = u ? S.d.sykler.filter(s => s.telefon === u.telefon) : [];
   const medTlf = kanEndre && !!(S.d.innstillinger || {}).telefonliste;
   if (medTlf && !TLF && !TLF_HENTER) {
@@ -4007,24 +4011,24 @@ function visBruker(tlf) {
       <dt>${t('sistAktivTittel')}</dt><dd>${u.sistAktiv ? esc(fmtAktiv(u.sistAktiv)) : `<span class="oransje">${t('sistAktivAldri')}</span>`}</dd>
       <dt>${t('sistInnlogget')}</dt><dd>${u.sistInnlogget ? esc(fmtAktiv(u.sistInnlogget)) : '–'}</dd></dl></div>` : ''}
     <div class="kort">
-      <label class="felt"><span>${t('navn')}</span><input data-f="navn" value="${esc(B.navn)}" ${kanEndre ? '' : 'readonly'} autocomplete="off"></label>
-      ${u && 'kallenavn' in u ? `<label class="felt"><span>${t('kallenavn')}</span><input data-f="kallenavn" value="${esc(B.kallenavn)}" maxlength="40" autocomplete="off" ${kanEndre || erMeg ? '' : 'readonly'}></label>
-      ${kanEndre || erMeg ? `<p class="dempet" style="margin-top:-4px;font-size:13px">${t('kallenavnHint')}</p>` : ''}
-      ${erMeg && !kanEndre ? `<button type="button" class="bred" data-a="lagreKallenavnB">${t('lagre')}</button>` : ''}` : ''}
-      <label class="felt"><span>${t('telefon')}${u ? t('brukernavn') : ''}</span><input data-f="telefon" type="tel" inputmode="tel" value="${esc(B.telefon)}" ${u && (!kanEndre || erMeg || !(S.d.innstillinger || {}).telefonliste) ? 'readonly' : ''} autocomplete="off"></label>
-      ${admin ? `<label class="felt"><span>${t('avdeling')}</span><select data-f="avdeling">${S.d.avdelinger.map(a => `<option value="${esc(a)}"${a === B.avdeling ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
+      <label class="felt"><span>${t('navn')}</span><input data-f="navn" value="${esc(B.navn)}" ${prof ? '' : 'readonly'} autocomplete="off"></label>
+      ${u && 'kallenavn' in u ? `<label class="felt"><span>${t('kallenavn')}</span><input data-f="kallenavn" value="${esc(B.kallenavn)}" maxlength="40" autocomplete="off" ${prof || (erMeg && !erUtland()) ? '' : 'readonly'}></label>
+      ${prof || (erMeg && !erUtland()) ? `<p class="dempet" style="margin-top:-4px;font-size:13px">${t('kallenavnHint')}</p>` : ''}
+      ${erMeg && !kanEndre && !erUtland() ? `<button type="button" class="bred" data-a="lagreKallenavnB">${t('lagre')}</button>` : ''}` : ''}
+      <label class="felt"><span>${t('telefon')}${u ? t('brukernavn') : ''}</span><input data-f="telefon" type="tel" inputmode="tel" value="${esc(B.telefon)}" ${u && (!prof || erMeg || !(S.d.innstillinger || {}).telefonliste) ? 'readonly' : ''} autocomplete="off"></label>
+      ${admin && !erUtland() ? `<label class="felt"><span>${t('avdeling')}</span><select data-f="avdeling">${S.d.avdelinger.map(a => `<option value="${esc(a)}"${a === B.avdeling ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select></label>
         <label class="felt"><span>${t('rolle')}</span><select data-f="rolle" ${erMeg ? 'disabled' : ''}>${['medlem', 'president', 'rc', 'officer', 'admin'].map(r => `<option value="${r}"${r === B.rolle ? ' selected' : ''}>${t('r_' + r)}${r === 'admin' ? t('rolleAdminHint') : r === 'officer' ? t('rolleOfficerHint') : r === 'president' ? t('rolePresidentHint') : r === 'rc' ? t('rolleRcHint') : ''}</option>`).join('')}</select></label>`
       : `<p class="dempet">${t('avdeling')}: ${esc(B.avdeling)} · ${t('rolle')}: ${t('r_' + B.rolle)}</p>`}
-      ${kanEndre ? `<label class="felt"><span>${t('medlemSiden')}</span><input type="date" data-f="medlem_siden" value="${esc(B.medlem_siden || '')}"></label>` : ''}
-      ${u && !erMeg && kanEndre ? `<label class="sjekk"><input type="checkbox" data-f="aktiv" ${B.aktiv ? 'checked' : ''}> ${t('aktivCb')}</label>` : ''}
+      ${prof ? `<label class="felt"><span>${t('medlemSiden')}</span><input type="date" data-f="medlem_siden" value="${esc(B.medlem_siden || '')}"></label>` : ''}
+      ${u && !erMeg && prof ? `<label class="sjekk"><input type="checkbox" data-f="aktiv" ${B.aktiv ? 'checked' : ''}> ${t('aktivCb')}</label>` : ''}
     </div>
     ${tlfKort}
     ${kanEndre && (S.d.innstillinger || {}).telefonliste ? `<p class="dempet" style="margin:0 0 8px">${t('tlfListeHint')}</p>` : ''}
-    ${kanEndre ? `<button type="button" class="primar bred" data-a="lagreBruker">${u ? t('lagreEndringer') : t('leggTilKode')}</button>` : kanEndreNoe() ? `<p class="dempet">${t('barAdminEndre')}</p>` : ''}
+    ${erUtland() ? (admin ? `<button type="button" class="bred" data-a="utland">🌍 ${t('ut_knapp')}</button>` : '') : kanEndre ? `<button type="button" class="primar bred" data-a="lagreBruker">${u ? t('lagreEndringer') : t('leggTilKode')}</button>` : kanEndreNoe() ? `<p class="dempet">${t('barAdminEndre')}</p>` : ''}
     ${u ? `<h3>${t('sykler')}</h3>
       ${sykler.map(s => `<button class="kort" data-sykkel="${esc(s.id)}"><b>${esc(s.regnr)}</b> <span class="dempet">${esc(s.modell)}</span></button>`).join('') || `<p class="tom">${t('ingenSyklerKort')}</p>`}
       ${kanEndre || erMeg ? `<button class="bred" data-sykkel-skjema="" data-eier="${esc(u.telefon)}">${t('leggTilSykkel')}</button>` : ''}
-      ${!erMeg && kanEndre && u.aktiv ? `<h3>${t('passordTittel')}</h3><button type="button" class="bred" data-a="nyKode">${u.harPassord ? t('glemtKode') : t('lagNyKode')}</button>
+      ${!erMeg && prof && u.aktiv ? `<h3>${t('passordTittel')}</h3><button type="button" class="bred" data-a="nyKode">${u.harPassord ? t('glemtKode') : t('lagNyKode')}</button>
         ${u.harPassord ? `<p class="dempet">${t('glemtHint')}</p>` : ''}` : ''}` : ''}
   </div>`);
 }
