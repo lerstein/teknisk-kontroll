@@ -15,6 +15,9 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 - `KLUBBER` (top of the script) – one entry per club, each with its own backend `/exec` URL:
   `bmc` Bandidos MC Norway, `cmc` Camaradas MC, `imc` Inmortales MC. There is no club picker:
   login tries the clubs in turn (last used first). `tekst` rewrites wording per club (Wolfpack → Camino, RC book → Blog, Road Captain → Road King for CMC).
+  **Name:** Bandidos (bmc, also the default before login) calls the app **BMC Portal** (Dec 2026): `tekst` rewrites «RC Portal», an inline script in `<head>`
+  sets title, apple title, `manifest-bmc.webmanifest` and `icon-bmc-*.png`; wordmark `bmcportal(-topp).png`. CMC and IMC keep «RC Portal».
+  `klubbTekster()` runs at load – anything it uses (e.g. `SPRAK`) must be declared above it, or clubs with `tekst` crash at start.
 - `api(action, data)` – POST to the active club's backend. Every action must exist in all three backends,
   or the frontend must cope with it missing.
 - `haandbok/` – images for the hand-signal / pack-riding handbook (kept in English).
