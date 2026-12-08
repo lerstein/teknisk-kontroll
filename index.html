@@ -39,6 +39,7 @@ button.hvem svg{width:26px;height:26px;flex:none;color:var(--tekst)}
 button.hvem.aktiv svg{color:var(--aksent)}
 button.tlfknapp{background:none;border:1.5px solid var(--kant,#2b3038);border-radius:50%;width:38px;height:38px;min-height:0;padding:0;display:grid;place-items:center;flex:none;color:var(--aksent)}
 button.tlfknapp svg{width:19px;height:19px}
+button.nymelding{display:flex;align-items:center;justify-content:center;gap:8px}button.nymelding svg{width:20px;height:20px;flex:none}
 button.postknapp{position:relative}
 .ulesttall{position:absolute;top:-6px;right:-6px;background:var(--s2);color:#fff;font:800 11px system-ui;min-width:19px;height:19px;border-radius:10px;display:grid;place-items:center;padding:0 4px}
 .mldrad .mldtopp{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mldrad small{color:var(--dempet);white-space:nowrap;font-size:12.5px}
@@ -4870,7 +4871,7 @@ async function visMeldinger() {
     try { await lastMeldinger(); } catch (e) { return tegnLag(t('m_tittel'), `<div class="banner v1">${esc(e.message)}</div>`); }
   }
   const sendt = MLD_DEL === 'sendt', liste = sendt ? MLD.sendt : MLD.innboks;
-  tegnLag(t('m_tittel'), `<button type="button" class="primar bred" data-a="nyMelding">${svg(IKON.post)} ${t('m_ny')}</button>
+  tegnLag(t('m_tittel'), `<button type="button" class="primar bred nymelding" data-a="nyMelding">${svg(IKON.post)} ${t('m_ny')}</button>
     <div class="valg2" style="margin-bottom:12px"><button type="button" data-a="mldDel" data-v="inn" class="${sendt ? '' : 'valgt'}">${t('m_innboks')}${MLD.ulest ? ` (${MLD.ulest})` : ''}</button><button type="button" data-a="mldDel" data-v="sendt" class="${sendt ? 'valgt' : ''}">${t('m_sendt')}</button></div>
     ${liste.length ? liste.map(m => `<button type="button" class="kort mldrad${m.lest ? '' : ' ulest'}" data-a="apneMelding" data-id="${esc(m.id)}">
       <div class="mldtopp"><b>${esc(sendt ? mldTil(m) : mldFra(m))}</b><small>${esc(fmtAktiv(m.tid))}</small></div>
