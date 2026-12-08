@@ -556,7 +556,7 @@ const TXT = {
     fyllEgenFor: 'Fyll ut egenerklæring for {0}', velgSykkelForst: 'Velg sykkel først.', egenAllerede: '{0} har allerede levert egenerklæring for {1} ({2}).',
     regAv: 'Registrert av {0} på vegne av medlemmet',
     forhandsutfylt: 'Olje, batteri, bremsevæske, service og dekkår er hentet fra tidligere kontroller. Endre bare det som er nytt.',
-    f_wolfpack: 'Wolfpack', wpTittel: 'Wolfpack {0}', wpPeriode: 'Kjørte km fra 1. april til 30. september', wpAlle: 'Hele klubben',
+    f_wolfpack: 'Wolfpack', wpTittel: 'Wolfpack {0}', wpPeriode: 'Kjørte km fra 1. april til 30. september', wpAlle: 'Hele klubben', wpTopp: 'Viser de {0} beste av {1}. Trykk {2} for hele avdelingen din.',
     wpIngen: 'Ingen har nok km-målinger i perioden ennå.', wpLaster: 'Regner ut …', wpSykler: '{0} sykler',
     wpForklaring: 'Wolfpack må gjennomføres innen ett tidsrom på 6 måneder. Km regnes fra første km-måling fra og med 1. april til siste km-måling levert innen 30. september. Alle kontroller og egenerklæringer med km teller, også uten bilde – men til Wolfpack Europe må du ha bilde av km-stand levert innen 30. september.',
     inst_banner: 'Installer appen – da får du eget ikon og fullskjerm, akkurat som en vanlig app.', inst_knapp: 'Installer appen', inst_ikkeNa: 'Ikke nå',
@@ -709,7 +709,7 @@ const TXT = {
     fyllEgenFor: 'Fill in self-declaration for {0}', velgSykkelForst: 'Choose a bike first.', egenAllerede: '{0} has already submitted a self-declaration for {1} ({2}).',
     regAv: 'Registered by {0} on behalf of the member',
     forhandsutfylt: 'Oil, battery, brake fluid, service and tyre dates are carried over from earlier inspections. Only change what is new.',
-    f_wolfpack: 'Wolfpack', wpTittel: 'Wolfpack {0}', wpPeriode: 'Kilometres ridden from 1 April to 30 September', wpAlle: 'Whole club',
+    f_wolfpack: 'Wolfpack', wpTittel: 'Wolfpack {0}', wpPeriode: 'Kilometres ridden from 1 April to 30 September', wpAlle: 'Whole club', wpTopp: 'Showing the top {0} of {1}. Tap {2} for your whole chapter.',
     wpIngen: 'Nobody has enough odometer readings in the period yet.', wpLaster: 'Calculating …', wpSykler: '{0} bikes',
     wpForklaring: 'Wolfpack must be completed within a 6-month period. Kilometres are counted from the first odometer reading on or after 1 April to the last reading delivered by 30 September. All inspections and self-declarations with an odometer reading count, also without a photo – but for Wolfpack Europe you need an odometer photo delivered by 30 September.',
     inst_banner: 'Install the app – you get your own icon and full screen, just like a regular app.', inst_knapp: 'Install the app', inst_ikkeNa: 'Not now',
@@ -1190,6 +1190,7 @@ const TXT = {
     wpTittel: "Wolfpack {0}",
     wpPeriode: "Ajetut kilometrit 1. huhtikuuta – 30. syyskuuta",
     wpAlle: "Koko kerho",
+    wpTopp: "Näytetään {0} parasta / {1}. Napauta {2} nähdäksesi koko osastosi.",
     wpIngen: "Kenelläkään ei ole vielä tarpeeksi mittarilukemia tältä ajalta.",
     wpLaster: "Lasketaan …",
     wpSykler: "{0} pyörää",
@@ -3243,16 +3244,24 @@ const wpMerke = n => n ? `<span class="wpmerke ${n[2]}">${n[1].toUpperCase()}</s
 function tegnWolfpack(d) {
   const el = $('#wolfpack');
   if (!el) return;
-  const liste = d.liste.filter(p => wpAvd === 'Alle' || p.avdeling === wpAvd);
-  if (!liste.length) { el.innerHTML = `<p class="tom">${t('wpIngen')}</p>`; return; }
-  const maks = liste[0].km;
+  const alle = d.liste.filter(p => wpAvd === 'Alle' || p.avdeling === wpAvd);
+  if (!alle.length) { el.innerHTML = `<p class="tom">${t('wpIngen')}</p>`; return; }
+  // Whole club: the 20 best – or everyone who has reached Wolfpack, if more than 20 have. Your own row is added below if it falls outside.
+  // The own chapter's tab shows the whole chapter.
+  const antall = wpAvd === 'Alle' ? Math.max(WP_TOPP, alle.filter(p => wpNivaa(p.beste ?? p.km)).length) : alle.length;
+  const b = meg(), megI = alle.findIndex(p => p.navn === b.navn && p.avdeling === b.avdeling);
+  const liste = alle.slice(0, antall).map((p, i) => [p, i]);
+  if (megI >= antall) liste.push(null, [alle[megI], megI]);
+  const maks = alle[0].km;
   const medalje = ['🥇', '🥈', '🥉'];
-  el.innerHTML = `<div class="wp">${liste.map((p, i) => `<div class="wprad${i === 0 ? ' forst' : ''}">
+  el.innerHTML = `<div class="wp">${liste.map(x => !x ? '<div class="dempet" style="text-align:center">⋯</div>' : (([p, i]) => `<div class="wprad${i === 0 ? ' forst' : ''}">
       <div class="wpnr">${medalje[i] || i + 1}</div>
       <div class="wpinfo"><div class="linje1"><b>${esc(p.navn)}${wpMerke(wpNivaa(p.beste ?? p.km))}</b><span class="wpkm">${kmNr(p.km)} km</span></div>
         <div class="wpbar"><span style="width:${Math.max(2, Math.round(p.km / maks * 100))}%"></span></div>
-        <div class="dempet" style="font-size:12.5px">${esc(p.avdeling)}${p.sykler > 1 ? ' · ' + esc(t('wpSykler', p.sykler)) : ''}${(() => { const b = p.beste ?? p.km, n = wpNeste(b); return n ? ' · ' + esc(t('wp_tilNeste', kmNr(n[0] - b), n[1])) : ''; })()}</div></div></div>`).join('')}</div>`;
+        <div class="dempet" style="font-size:12.5px">${esc(p.avdeling)}${p.sykler > 1 ? ' · ' + esc(t('wpSykler', p.sykler)) : ''}${(() => { const b = p.beste ?? p.km, n = wpNeste(b); return n ? ' · ' + esc(t('wp_tilNeste', kmNr(n[0] - b), n[1])) : ''; })()}</div></div></div>`)(x)).join('')}</div>
+    ${alle.length > antall ? `<p class="dempet" style="font-size:12.5px;text-align:center">${esc(t('wpTopp', antall, alle.length, b.avdeling))}</p>` : ''}`;
 }
+const WP_TOPP = 20;
 
 // ─── Mine ───────────────────────────────────────────────────
 function visMine() {
