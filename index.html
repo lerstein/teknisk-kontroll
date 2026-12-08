@@ -33,7 +33,11 @@ button.postknapp{position:relative}
 .mldrad .mldtopp{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mldrad small{color:var(--dempet);white-space:nowrap;font-size:12.5px}
 .mldrad .mldemne{margin-top:3px}.mldrad .mldutdrag{color:var(--dempet);font-size:13.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mldrad.ulest{border-left:4px solid var(--aksent)}.mldrad.ulest .mldemne{font-weight:700}
-.mldmerke{margin-top:7px;background:#3c4452}.mldtekst{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.mldmerke{margin-top:7px;background:#3c4452}.mldfiler{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.mldfil{display:flex;align-items:center;gap:8px;background:var(--kort);border:1px solid var(--linje);border-radius:10px;padding:8px 10px;font-size:14px}
+.mldfil span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mldfil small{color:var(--dempet);white-space:nowrap}
+.mldfil button{min-height:34px;padding:4px 10px;font-size:13px}.mldvedlegg{justify-content:flex-start;text-align:left;width:100%;margin-bottom:8px}
+.mldtekst{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
 .tlfsok{margin-bottom:12px}
 .sertrad{display:flex;gap:18px;flex-wrap:wrap}
 .tlffilter{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}.tlffilter select{flex:1;min-width:0}
@@ -601,7 +605,7 @@ const TXT = {
     bildeKommentar: 'Kommentar til bildet', bildeKommentarLagret: 'Kommentar lagret', lagreBildeKommentar: 'Lagre kommentar', sykkelBilder: 'Bilder av sykkelen', slettBilde: 'Slett bilde', slettBildeSp: 'Slette bildet?', bildeSlettet: 'Bilde slettet',
     utkastBilder: 'Bildene er med, men tåler ikke omstart av appen før du lagrer',
     slettKontrollSp: 'Slette denne kontrollen for godt?', kontrollSlettet: 'Kontroll slettet',
-    m_tittel: "Meldinger", m_innboks: "Innboks", m_sendt: "Sendt", m_ny: "Ny melding", m_ingen: "Ingen meldinger.", m_til: "Til", m_fra: "Fra", m_type_person: "Én person", m_type_avd: "Avdeling", m_type_alle: "Alle avdelinger", m_velgPerson: "Velg person…", m_emne: "Emne", m_tekst: "Melding", m_send: "Send", m_sendtOk: "Meldingen er sendt", m_svar: "Svar", m_sv: "Sv:", m_slett: "Fjern fra listen min", m_slettSp: "Fjerne meldingen fra listen din? De andre har den fortsatt.", m_fjernet: "Meldingen er fjernet", m_utenEmne: "(uten emne)", m_tilAvd: "Til avdeling {0}", m_tilAlle: "Til alle avdelinger", m_intern: "Meldingene går bare mellom medlemmer i RC Portal. Ingenting sendes ut som e-post, og ingenting kommer inn utenfra.", m_velgMottaker: "Velg mottaker", m_tomTekst: "Skriv en melding", m_alleSp: "Sende meldingen til alle avdelingene i klubben?"
+    m_tittel: "Meldinger", m_innboks: "Innboks", m_sendt: "Sendt", m_ny: "Ny melding", m_ingen: "Ingen meldinger.", m_til: "Til", m_fra: "Fra", m_type_person: "Én person", m_type_avd: "Avdeling", m_type_alle: "Alle avdelinger", m_velgPerson: "Velg person…", m_emne: "Emne", m_tekst: "Melding", m_send: "Send", m_sendtOk: "Meldingen er sendt", m_svar: "Svar", m_sv: "Sv:", m_slett: "Fjern fra listen min", m_slettSp: "Fjerne meldingen fra listen din? De andre har den fortsatt.", m_fjernet: "Meldingen er fjernet", m_utenEmne: "(uten emne)", m_tilAvd: "Til avdeling {0}", m_tilAlle: "Til alle avdelinger", m_intern: "Meldingene går bare mellom medlemmer i RC Portal. Ingenting sendes ut som e-post, og ingenting kommer inn utenfra.", m_velgMottaker: "Velg mottaker", m_tomTekst: "Skriv en melding", m_leggVed: "Legg ved fil", m_vedlegg: "Vedlegg", m_forStor: "{0} er for stor (maks {1} MB per fil)", m_forMange: "Maks {0} vedlegg per melding", m_forMyeTotalt: "Vedleggene kan til sammen være maks {0} MB", m_fjernVedlegg: "Fjern", m_nyPost: "Du har fått en ny melding", m_nyPostN: "Du har {0} nye meldinger", m_alleSp: "Sende meldingen til alle avdelingene i klubben?"
   },
   en: {
     app: 'RC Portal', undertittel: 'Technical inspection · Wolfpack · Handbook', laster: 'Loading…', vent: 'Please wait…', tilbake: '‹ Back',
@@ -754,7 +758,7 @@ const TXT = {
     bildeKommentar: 'Photo comment', bildeKommentarLagret: 'Comment saved', lagreBildeKommentar: 'Save comment', sykkelBilder: 'Bike photos', slettBilde: 'Delete photo', slettBildeSp: 'Delete the photo?', bildeSlettet: 'Photo deleted',
     utkastBilder: "Photos are kept, but won't survive an app restart until you save",
     slettKontrollSp: 'Delete this inspection permanently?', kontrollSlettet: 'Inspection deleted',
-    m_tittel: "Messages", m_innboks: "Inbox", m_sendt: "Sent", m_ny: "New message", m_ingen: "No messages.", m_til: "To", m_fra: "From", m_type_person: "One person", m_type_avd: "Chapter", m_type_alle: "All chapters", m_velgPerson: "Choose a person…", m_emne: "Subject", m_tekst: "Message", m_send: "Send", m_sendtOk: "Message sent", m_svar: "Reply", m_sv: "Re:", m_slett: "Remove from my list", m_slettSp: "Remove the message from your list? Everyone else still has it.", m_fjernet: "Message removed", m_utenEmne: "(no subject)", m_tilAvd: "To chapter {0}", m_tilAlle: "To all chapters", m_intern: "Messages only go between members in RC Portal. Nothing is sent out as e-mail, and nothing comes in from outside.", m_velgMottaker: "Choose a recipient", m_tomTekst: "Write a message", m_alleSp: "Send the message to every chapter in the club?"
+    m_tittel: "Messages", m_innboks: "Inbox", m_sendt: "Sent", m_ny: "New message", m_ingen: "No messages.", m_til: "To", m_fra: "From", m_type_person: "One person", m_type_avd: "Chapter", m_type_alle: "All chapters", m_velgPerson: "Choose a person…", m_emne: "Subject", m_tekst: "Message", m_send: "Send", m_sendtOk: "Message sent", m_svar: "Reply", m_sv: "Re:", m_slett: "Remove from my list", m_slettSp: "Remove the message from your list? Everyone else still has it.", m_fjernet: "Message removed", m_utenEmne: "(no subject)", m_tilAvd: "To chapter {0}", m_tilAlle: "To all chapters", m_intern: "Messages only go between members in RC Portal. Nothing is sent out as e-mail, and nothing comes in from outside.", m_velgMottaker: "Choose a recipient", m_tomTekst: "Write a message", m_leggVed: "Attach file", m_vedlegg: "Attachments", m_forStor: "{0} is too large (max {1} MB per file)", m_forMange: "At most {0} attachments per message", m_forMyeTotalt: "The attachments can be at most {0} MB in total", m_fjernVedlegg: "Remove", m_nyPost: "You have a new message", m_nyPostN: "You have {0} new messages", m_alleSp: "Send the message to every chapter in the club?"
   },
   fi: {
     app: "RC Portal",
@@ -1450,7 +1454,7 @@ const TXT = {
     utkastBilder: "Kuvat säilyvät, mutta eivät selviä sovelluksen uudelleenkäynnistyksestä ennen kuin tallennat",
     slettKontrollSp: "Poistetaanko tämä tarkastus pysyvästi?",
     kontrollSlettet: "Tarkastus poistettu",
-    m_tittel: "Viestit", m_innboks: "Saapuneet", m_sendt: "Lähetetyt", m_ny: "Uusi viesti", m_ingen: "Ei viestejä.", m_til: "Vastaanottaja", m_fra: "Lähettäjä", m_type_person: "Yksi henkilö", m_type_avd: "Osasto", m_type_alle: "Kaikki osastot", m_velgPerson: "Valitse henkilö…", m_emne: "Aihe", m_tekst: "Viesti", m_send: "Lähetä", m_sendtOk: "Viesti lähetetty", m_svar: "Vastaa", m_sv: "Vs:", m_slett: "Poista listaltani", m_slettSp: "Poistetaanko viesti listaltasi? Muilla se säilyy.", m_fjernet: "Viesti poistettu", m_utenEmne: "(ei aihetta)", m_tilAvd: "Osastolle {0}", m_tilAlle: "Kaikille osastoille", m_intern: "Viestit kulkevat vain RC Portalin jäsenten välillä. Mitään ei lähetetä sähköpostina, eikä mitään tule ulkopuolelta.", m_velgMottaker: "Valitse vastaanottaja", m_tomTekst: "Kirjoita viesti", m_alleSp: "Lähetetäänkö viesti kaikille kerhon osastoille?"
+    m_tittel: "Viestit", m_innboks: "Saapuneet", m_sendt: "Lähetetyt", m_ny: "Uusi viesti", m_ingen: "Ei viestejä.", m_til: "Vastaanottaja", m_fra: "Lähettäjä", m_type_person: "Yksi henkilö", m_type_avd: "Osasto", m_type_alle: "Kaikki osastot", m_velgPerson: "Valitse henkilö…", m_emne: "Aihe", m_tekst: "Viesti", m_send: "Lähetä", m_sendtOk: "Viesti lähetetty", m_svar: "Vastaa", m_sv: "Vs:", m_slett: "Poista listaltani", m_slettSp: "Poistetaanko viesti listaltasi? Muilla se säilyy.", m_fjernet: "Viesti poistettu", m_utenEmne: "(ei aihetta)", m_tilAvd: "Osastolle {0}", m_tilAlle: "Kaikille osastoille", m_intern: "Viestit kulkevat vain RC Portalin jäsenten välillä. Mitään ei lähetetä sähköpostina, eikä mitään tule ulkopuolelta.", m_velgMottaker: "Valitse vastaanottaja", m_tomTekst: "Kirjoita viesti", m_leggVed: "Liitä tiedosto", m_vedlegg: "Liitteet", m_forStor: "{0} on liian suuri (enintään {1} Mt tiedostoa kohden)", m_forMange: "Enintään {0} liitettä viestiä kohden", m_forMyeTotalt: "Liitteiden yhteiskoko voi olla enintään {0} Mt", m_fjernVedlegg: "Poista", m_nyPost: "Sinulle on tullut uusi viesti", m_nyPostN: "Sinulle on tullut {0} uutta viestiä", m_alleSp: "Lähetetäänkö viesti kaikille kerhon osastoille?"
   }
 };
 const MND_NAVN = {
@@ -1615,6 +1619,7 @@ function hentDataLokalt() {
 }
 function brukData(d) {
   S.d = d;
+  appMerke();
   Object.keys(WP).forEach(k => delete WP[k]);
   const r = rolle();
   if (r !== 'admin' && r !== 'officer') S.avd = S.d.bruker.avdeling;
@@ -4053,13 +4058,24 @@ const A = {
   telefonliste() { apne(visTelefonliste); },
   meldinger() { MLD = null; MLD_DEL = 'inn'; apne(visMeldinger); },
   mldDel(el) { MLD_DEL = el.dataset.v; visMeldinger(); },
+  mldFjernFil(el) { NY.filer.splice(Number(el.dataset.nr), 1); visNyMelding(); },
+  async mldVedlegg(el) {
+    await medKnapp(el, async () => {
+      const r = await api('hentVedlegg', { id: el.dataset.id, nr: Number(el.dataset.nr) });
+      const bin = atob(r.data), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([bytes], { type: r.mime || 'application/octet-stream' }));
+      const a = document.createElement('a'); a.href = url; a.download = r.filnavn || 'vedlegg';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+    });
+  },
   apneMelding(el) { const id = el.dataset.id; apne(() => visMelding(id)); },
-  nyMelding() { NY = { tilType: 'person', til: '', tilNavn: '', emne: '', tekst: '', svarPa: '' }; apne(visNyMelding); },
+  nyMelding() { NY = { tilType: 'person', til: '', tilNavn: '', emne: '', tekst: '', svarPa: '', filer: [] }; apne(visNyMelding); },
   mldType(el) { if (NY.tilType !== el.dataset.v) { NY.tilType = el.dataset.v; NY.til = ''; } visNyMelding(); },
   svarMelding(el) {
     const m = finnMelding(el.dataset.id); if (!m) return;
     const emne = /^(sv|re|vs):/i.test(m.emne) ? m.emne : (t('m_sv') + ' ' + (m.emne || '')).trim();
-    NY = { tilType: 'person', til: m.fraTlf, tilNavn: m.fra, emne, tekst: '', svarPa: m.svarPa || m.id };
+    NY = { tilType: 'person', til: m.fraTlf, tilNavn: m.fra, emne, tekst: '', svarPa: m.svarPa || m.id, filer: [] };
     apne(visNyMelding);
   },
   async skjulMelding(el) {
@@ -4809,9 +4825,29 @@ let MLD = null;          // { innboks, sendt, ulest, rett: { alle, avdelinger },
 let MLD_DEL = 'inn';
 let NY = null;           // message being written
 const harMeldinger = () => !!S.d && S.d.meldingerUlest !== undefined;
+const VEDLEGG = { antall: 5, maksMb: 10, totalMb: 15 };   // must match VEDLEGG_* in Code.gs
+// New mail while the app is open: check every minute and when the app comes back to the screen.
+// Shows a message, the count on the envelope and (where the phone supports it) on the app icon.
+let MLD_SJEKKER = false;
+async function sjekkPost() {
+  if (MLD_SJEKKER || !harMeldinger() || document.visibilityState !== 'visible') return;
+  MLD_SJEKKER = true;
+  try {
+    const { ulest } = await api('ulesteMeldinger');
+    const nye = ulest - (S.d.meldingerUlest || 0);
+    if (ulest !== S.d.meldingerUlest) { S.d.meldingerUlest = ulest; oppdaterPostKnapp(); if (MLD && nye > 0) MLD = null; }
+    if (nye > 0) toast('📬 ' + (nye === 1 ? t('m_nyPost') : t('m_nyPostN', nye)));
+  } catch (e) { /* try again next time */ }
+  finally { MLD_SJEKKER = false; }
+}
+setInterval(sjekkPost, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sjekkPost(); });
+function appMerke() {
+  try { const n = harMeldinger() ? S.d.meldingerUlest : 0; if (n && navigator.setAppBadge) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) { /* not supported */ }
+}
 const postKnapp = () => !harMeldinger() ? '' : `<button type="button" class="tlfknapp postknapp" data-a="meldinger" aria-label="${esc(t('m_tittel'))}">${svg(IKON.post)}${
   S.d.meldingerUlest ? `<span class="ulesttall">${S.d.meldingerUlest > 99 ? '99+' : S.d.meldingerUlest}</span>` : ''}</button>`;
-function oppdaterPostKnapp() { const k = $('#app .postknapp'); if (k) k.outerHTML = postKnapp(); }
+function oppdaterPostKnapp() { const k = $('#app .postknapp'); if (k) k.outerHTML = postKnapp(); appMerke(); }
 async function lastMeldinger() {
   MLD = await api('meldinger');
   if (S.d) S.d.meldingerUlest = MLD.ulest;
@@ -4830,7 +4866,7 @@ async function visMeldinger() {
     <div class="valg2" style="margin-bottom:12px"><button type="button" data-a="mldDel" data-v="inn" class="${sendt ? '' : 'valgt'}">${t('m_innboks')}${MLD.ulest ? ` (${MLD.ulest})` : ''}</button><button type="button" data-a="mldDel" data-v="sendt" class="${sendt ? 'valgt' : ''}">${t('m_sendt')}</button></div>
     ${liste.length ? liste.map(m => `<button type="button" class="kort mldrad${m.lest ? '' : ' ulest'}" data-a="apneMelding" data-id="${esc(m.id)}">
       <div class="mldtopp"><b>${esc(sendt ? mldTil(m) : mldFra(m))}</b><small>${esc(fmtAktiv(m.tid))}</small></div>
-      <div class="mldemne">${esc(m.emne || t('m_utenEmne'))}</div><div class="mldutdrag">${esc(m.tekst.slice(0, 160))}</div>
+      <div class="mldemne">${m.vedlegg && m.vedlegg.length ? '📎 ' : ''}${esc(m.emne || t('m_utenEmne'))}</div><div class="mldutdrag">${esc(m.tekst.slice(0, 160))}</div>
       ${!sendt && m.tilType !== 'person' ? `<span class="merke mldmerke">${esc(mldTil(m))}</span>` : ''}</button>`).join('') : `<p class="tom">${t('m_ingen')}</p>`}
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>`);
 }
@@ -4847,6 +4883,7 @@ function visMelding(id) {
     <p class="dempet" style="margin:0 0 4px">${m.tilType === 'person' ? `${t('m_til')}: ${esc(egen ? m.tilNavn : meg().navn)}` : esc(mldTil(m))}</p>
     <p class="dempet" style="margin:0 0 12px">${esc(fmtAktiv(m.tid))}</p>
     <div class="mldtekst">${esc(m.tekst)}</div></div>
+    ${(m.vedlegg || []).length ? `<p class="felt-tittel">${t('m_vedlegg')}</p>${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}">📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}` : ''}
     ${!egen && m.fraTlf ? `<button type="button" class="primar bred" data-a="svarMelding" data-id="${esc(m.id)}">${t('m_svar')}</button>` : ''}
     <button type="button" class="bred" data-a="skjulMelding" data-id="${esc(m.id)}">${t('m_slett')}</button>`);
 }
@@ -4870,11 +4907,23 @@ function visNyMelding() {
     ${mottaker}
     <label class="felt"><span>${t('m_emne')}</span><input name="emne" maxlength="120" value="${esc(NY.emne)}"></label>
     <label class="felt"><span>${t('m_tekst')}</span><textarea name="tekst" rows="8" maxlength="5000">${esc(NY.tekst)}</textarea></label>
+    ${NY.filer.length ? `<div class="mldfiler">${NY.filer.map((f, i) => `<div class="mldfil">📎 <span>${esc(f.name)}</span><small>${filStr(f.size)}</small><button type="button" data-a="mldFjernFil" data-nr="${i}">${t('m_fjernVedlegg')}</button></div>`).join('')}</div>` : ''}
+    ${NY.filer.length < VEDLEGG.antall ? `<label class="knapp bred" style="margin-bottom:12px">📎 ${t('m_leggVed')}<input type="file" multiple data-mld-filer hidden></label>` : ''}
     <button class="primar bred">${t('m_send')}</button></form>
     <p class="dempet" style="font-size:12.5px">${t('m_intern')}</p>`);
   const f = $('#mldSkjema');
   const les = () => { const d = Object.fromEntries(new FormData(f)); NY.emne = d.emne || ''; NY.tekst = d.tekst || ''; if ('til' in d) NY.til = d.til; return d; };
   f.oninput = les; f.onchange = les;
+  const filInp = $('[data-mld-filer]', f);
+  if (filInp) filInp.onchange = () => {
+    for (const fil of filInp.files) {
+      if (NY.filer.length >= VEDLEGG.antall) { toast(t('m_forMange', VEDLEGG.antall), true); break; }
+      if (fil.size > VEDLEGG.maksMb * 1048576) { toast(t('m_forStor', fil.name, VEDLEGG.maksMb), true); continue; }
+      if (NY.filer.reduce((s, x) => s + x.size, 0) + fil.size > VEDLEGG.totalMb * 1048576) { toast(t('m_forMyeTotalt', VEDLEGG.totalMb), true); continue; }
+      NY.filer.push(fil);
+    }
+    visNyMelding();
+  };
   f.onsubmit = async ev => {
     ev.preventDefault();
     const d = les();
@@ -4882,7 +4931,8 @@ function visNyMelding() {
     if (!String(d.tekst || '').trim()) return toast(t('m_tomTekst'), true);
     if (NY.tilType === 'alle' && !confirm(t('m_alleSp'))) return;
     await medKnapp($('button.primar', f), async () => {
-      await api('sendMelding', { tilType: NY.tilType, til: d.til || '', emne: d.emne || '', tekst: d.tekst, svarPa: NY.svarPa || '' });
+      const vedlegg = await Promise.all(NY.filer.map(async fil => ({ data: await lesSomDataUrl(fil), filnavn: fil.name, mime: fil.type || '' })));
+      await api('sendMelding', { tilType: NY.tilType, til: d.til || '', emne: d.emne || '', tekst: d.tekst, svarPa: NY.svarPa || '', vedlegg });
       NY = null; MLD_DEL = 'sendt'; await lastMeldinger(); toast(t('m_sendtOk')); tilbake();
     });
   };

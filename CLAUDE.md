@@ -49,4 +49,6 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 Envelope button in the header (next to the phone list), shown only when the backend sends `meldingerUlest` in `hentData` (BMC only so far, Dec 2026).
 Closed system: messages only between logged-in users of the same club backend – nothing is e-mailed or comes in from outside.
 Anyone can write to anyone; RC/officer/president/secretary can send as their chapter; admin and officer to any chapter and to all chapters.
-Backend actions `meldinger`, `sendMelding`, `lesMelding`, `skjulMelding` (see `rcportal-backend/CLAUDE.md`). No attachments yet.
+Backend actions `meldinger`, `sendMelding`, `lesMelding`, `skjulMelding`, `hentVedlegg`, `ulesteMeldinger` (see `rcportal-backend/CLAUDE.md`).
+Attachments: max 5, 10 MB each, 15 MB total (`VEDLEGG`). The open app checks for new mail every minute and when it comes back on screen
+(toast, count on the envelope, `setAppBadge` on the app icon where supported). No push notifications when the app is closed – that needs a push server.
