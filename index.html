@@ -595,6 +595,7 @@ const TXT = {
     ut_ny: '+ Legg til medlem', ut_rediger: 'Endre', ut_nyTittel: 'Nytt medlem', ut_navn: 'Navn', ut_kallenavn: 'Kallenavn', ut_stilling: 'Tittel',
     ut_avdeling: 'Avdeling', ut_telefon: 'Telefon (med landskode, f.eks. +353 …)', ut_lagre: 'Lagre', ut_fjern: 'Fjern medlem', ut_fjernSpor: 'Fjerne {0}? Profilen blir deaktivert og kan ikke logge inn.',
     ut_lagret: 'Lagret', ut_ingenTittel: 'Mangler tittel',
+    ut_hus: 'Klubbhus', ut_husTittel: 'Klubbhus – {0}', ut_adresse: 'Adresse (én linje per rad, maks 4)', ut_husTlf: 'Telefon til klubbhuset', ut_husHint: 'Vises øverst for avdelingen i telefonlisten.',
     ut_sendtN: 'Sendes til {0} nå', ut_ingenSignal: 'Signal er ikke satt opp på serveren.', ut_tom: 'Ingen medlemmer i utlandet ennå.',
     medlemmer: 'Medlemmer', leggTilMedlem: '+ Legg til medlem', ingenMedlemmer: 'Ingen medlemmer.', b_deaktivert: 'DEAKTIVERT', b_venter: 'VENTER', b_midl: 'IKKE LOGGET INN',
     sykkel1: '1 sykkel', syklerN: '{0} sykler', kode: 'kode {0}', nyttMedlem: 'Nytt medlem', aktivering: 'Aktivering',
@@ -755,6 +756,7 @@ const TXT = {
     ut_ny: '+ Add member', ut_rediger: 'Edit', ut_nyTittel: 'New member', ut_navn: 'Name', ut_kallenavn: 'Nickname', ut_stilling: 'Title',
     ut_avdeling: 'Chapter', ut_telefon: 'Phone (with country code, e.g. +353 …)', ut_lagre: 'Save', ut_fjern: 'Remove member', ut_fjernSpor: 'Remove {0}? The profile is deactivated and can no longer log in.',
     ut_lagret: 'Saved', ut_ingenTittel: 'No title',
+    ut_hus: 'Clubhouse', ut_husTittel: 'Clubhouse – {0}', ut_adresse: 'Address (one line per row, max 4)', ut_husTlf: 'Clubhouse phone', ut_husHint: 'Shown at the top of the chapter in the phone list.',
     ut_sendtN: 'Sending to {0} now', ut_ingenSignal: 'Signal is not set up on the server.', ut_tom: 'No members abroad yet.',
     medlemmer: 'Members', leggTilMedlem: '+ Add member', ingenMedlemmer: 'No members.', b_deaktivert: 'DEACTIVATED', b_venter: 'PENDING', b_midl: 'NOT LOGGED IN',
     sykkel1: '1 bike', syklerN: '{0} bikes', kode: 'code {0}', nyttMedlem: 'New member', aktivering: 'Activation',
@@ -1382,6 +1384,11 @@ const TXT = {
     ut_fjern: "Poista jäsen",
     ut_fjernSpor: "Poistetaanko {0}? Profiili poistetaan käytöstä eikä sillä voi enää kirjautua.",
     ut_lagret: "Tallennettu",
+    ut_hus: "Kerhotalo",
+    ut_husTittel: "Kerhotalo – {0}",
+    ut_adresse: "Osoite (yksi rivi kerrallaan, enintään 4)",
+    ut_husTlf: "Kerhotalon puhelin",
+    ut_husHint: "Näytetään puhelinluettelossa osaston yläpuolella.",
     ut_ingenTittel: "Ei titteliä",
     ut_sendtN: "Lähetetään nyt {0} henkilölle",
     ut_ingenSignal: "Signalia ei ole otettu käyttöön palvelimella.",
@@ -3229,6 +3236,8 @@ async function visUtland(hent) {
     const liste = grupper[k].sort((a, b) => a.navn.localeCompare(b.navn)), [land, avd] = k.split('|');
     const mangler = liste.filter(x => !x.aktivert).length;
     return `<h3>${esc(velgSprak(...(UT_LAND[land] || [land, land, land])))} – ${esc(avd)} · ${liste.length - mangler}/${liste.length}</h3>
+      ${(h => `<div class="dempet" style="margin:-4px 0 8px">🏠 ${h.adresse && h.adresse.length || h.telefon ? esc([...(h.adresse || []), h.telefon].filter(Boolean).join(' · ')) : ''}
+        <button type="button" style="margin:0 0 0 6px;padding:4px 10px;font-size:13px" data-a="utHus" data-land="${esc(land)}" data-avd="${esc(avd)}">✏️ ${t('ut_hus')}</button></div>`)((UTL.avdelinger || {})[land + '|' + avd] || {})}
       ${mangler && UTL.signal ? `<button type="button" class="bred" data-a="utSend" data-avd="${esc(avd)}" data-n="${mangler}">📨 ${t('ut_sendAvd', mangler)}</button>` : ''}
       ${liste.map(x => `<div class="kort"><div class="linje1"><b>${esc(x.navn)}${x.kallenavn ? ` «${esc(x.kallenavn)}»` : ''}</b>${status(x)}</div>
         <div class="dempet">${x.stilling ? `<b>${esc(x.stilling)}</b>` : `<span class="oransje">${t('ut_ingenTittel')}</span>`} · ${esc(x.telefon)}${x.epost ? ' · ' + esc(x.epost) : ''}${x.sistAktiv ? ' · ' + esc(t('sistAktiv', fmtAktiv(x.sistAktiv))) : ''}</div>
@@ -3272,6 +3281,24 @@ function visUtRediger() {
     await medKnapp($('button.primar', ev.target), async () => {
       await api('lagreUtland', Object.assign({ telefon: x.telefon || '', land: x.land || (UTL.personer[0] || {}).land || 'ie' }, f));
       toast(t('ut_lagret')); tilbake(); await visUtland(true);
+    });
+  };
+}
+
+let UT_HUS = null;
+function visUtHus() {
+  const { land, avd } = UT_HUS, h = (UTL.avdelinger || {})[land + '|' + avd] || {};
+  tegnLag(t('ut_husTittel', avd), `<form id="utHusSkjema" class="kort">
+      <label class="felt"><span>${t('ut_adresse')}</span><textarea name="adresse" rows="4" maxlength="330">${esc((h.adresse || []).join('\n'))}</textarea></label>
+      <label class="felt"><span>${t('ut_husTlf')}</span><input name="telefon" type="tel" inputmode="tel" maxlength="30" autocomplete="off" value="${esc(h.telefon || '')}"></label>
+      <p class="dempet" style="margin-top:-4px;font-size:13px">${t('ut_husHint')}</p>
+      <button class="primar bred" style="margin:4px 0 0">${t('ut_lagre')}</button></form>`);
+  $('#utHusSkjema').onsubmit = async ev => {
+    ev.preventDefault();
+    const f = Object.fromEntries(new FormData(ev.target));
+    await medKnapp($('button.primar', ev.target), async () => {
+      await api('lagreUtlandAvd', { land, avdeling: avd, adresse: f.adresse, telefon: f.telefon });
+      TLF = null; toast(t('ut_lagret')); tilbake(); await visUtland(true);
     });
   };
 }
@@ -4246,6 +4273,7 @@ const A = {
   utland() { UTL = null; apne(visUtland); },
   mailMedlemmer() { if (begrenset()) return A.utland(); apne(() => tegnLag(t('medlemmer'), visMedlemmer())); },
   utRediger(el) { UT_RED = Object.assign({}, UTL.personer.find(p => p.telefon === el.dataset.tlf) || { telefon: '' }); apne(visUtRediger); },
+  utHus(el) { UT_HUS = { land: el.dataset.land, avd: el.dataset.avd }; apne(visUtHus); },
   async utFjern(el) {
     if (!confirm(t('ut_fjernSpor', UT_RED.navn))) return;
     await medKnapp(el, async () => { await api('lagreUtland', { telefon: UT_RED.telefon, aktiv: false }); tilbake(); await visUtland(true); });
