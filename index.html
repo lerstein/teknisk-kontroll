@@ -1522,6 +1522,23 @@ function fmtAktiv(s) {
 const fmtDato = s => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 10).split('-'); return d ? `${+d}.${+m}.${y}` : String(s); };
 const hent = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
 const lagre = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+// BMC lives on portal.bmcatlantic.eu (Dec 2026): rcportal.mooo.com sends a logged-in Bandidos member there with the login
+// (in the #fragment, which is never sent to a server, and removed at once). Camaradas and Inmortales stay here.
+const FLYTT_NOKLER = ['tk_token', 'tk_tlf', 'tk_klubb', 'tk_avd', 'tk_lang', 'tk_utkast'];
+function flyttBmc() {
+  if (location.hostname !== 'rcportal.mooo.com' || (hent('tk_klubb') || 'bmc') !== 'bmc' || !hent('tk_token')) return false;
+  const d = {}; FLYTT_NOKLER.forEach(k => { if (hent(k)) d[k] = hent(k); });
+  location.replace('https://portal.bmcatlantic.eu/' + location.search + '#flytt=' + encodeURIComponent(JSON.stringify(d)));
+  return true;
+}
+(function () {
+  const h = location.hash.match(/^#flytt=(.+)$/);
+  if (h && /\.bmcatlantic\.eu$/.test(location.hostname)) {
+    try { const d = JSON.parse(decodeURIComponent(h[1])); if (!hent('tk_token')) FLYTT_NOKLER.forEach(k => { if (typeof d[k] === 'string') lagre(k, d[k]); }); } catch (e) { /* ignore */ }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+  }
+  flyttBmc();
+})();
 
 const SPRAK = ['no', 'en', 'fi'];
 // Mail-only mode: mail.bmcatlantic.eu (or ?mailmodus for testing) shows just login and Meldinger – no other pages, no back to the portal.
@@ -1959,6 +1976,7 @@ function visLogin() {
         return location.reload();
       }
       if (r.maaBytte) { S.midlPw = f.passord; return visTvungen(); }
+      if (flyttBmc()) return;
       await lastData(); render();
     });
   };
