@@ -45,6 +45,9 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
    and **mail.bmcatlantic.eu** (repo `lerstein/bmcmail`) – never edit those repos by hand. bmcatlantic.eu itself is the
    repo `lerstein/bmcatlantic` (a black page with the BMC ATLANTIC wordmark, no links to portal or mail – on purpose).
    DNS for bmcatlantic.eu is at Domene.no (DNS Manager). No web hotel yet (Dec 2026).
+   HTTPS is on (GitHub certificates, «Enforce HTTPS»). If a certificate is ever stuck at «none»: remove and re-add the custom domain with
+   `gh api -X PUT repos/lerstein/<repo>/pages --input -` and a JSON body `{"cname": null | "<domain>", "source": {"branch": "main", "path": "/"}}`
+   (the `-f cname=…` form answers 404).
 4. Verify on rcportal.mooo.com in Magnus's Chrome (Claude in Chrome), e.g. `await api('kalender')` in the console.
 
 ## Mail-only mode
