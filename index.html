@@ -71,7 +71,7 @@ button.postknapp{position:relative}
 .mldfil button{min-height:34px;padding:4px 10px;font-size:13px}.mldvedlegg{justify-content:flex-start;text-align:left;width:100%;margin-bottom:8px}
 .mldtekst{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
 .mldtraad .mldtopp{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mldtraad small{white-space:nowrap;font-size:12.5px}
-.mldtraad.egen{border-left:4px solid var(--dempet)}.oversettrad{display:flex;gap:10px;align-items:center;margin:-4px 0 12px}.oversettrad select{flex:1;margin:0}.mldtraad.ny{border-left:5px solid var(--aksent);background:var(--kort2)}
+.mldtraad.egen{border-left:4px solid var(--dempet)}.vannmerke{position:relative}.vannmerke::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--vm);background-repeat:repeat;z-index:2}.oversettrad{display:flex;gap:10px;align-items:center;margin:-4px 0 12px}.oversettrad select{flex:1;margin:0}.mldtraad.ny{border-left:5px solid var(--aksent);background:var(--kort2)}
 .mldantall{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--kant,#333);color:var(--dempet);font-size:12px;font-weight:700;text-align:center;margin-left:4px}
 .tlfsok{margin-bottom:12px}
 .sertrad{display:flex;gap:18px;flex-wrap:wrap}
@@ -5264,6 +5264,16 @@ async function visMeldinger() {
 }
 const VLENKER = {};   // message id → direct attachment links from the mail server (valid an hour)
 const TRAAD_NYE = {}, OVERS = {};   // OVERS: message id → { tekst, kildeNavn, vis } (DeepL, via the mail server)
+/** Watermark over opened messages (Magnus, Dec 2026): the reader's name, phone and the date, repeated diagonally, so a screenshot shows who took it.
+ * A web app cannot block screenshots; this only makes them traceable. */
+function vannmerke() {
+  const b = (S.d && S.d.bruker) || {};
+  const linje = [b.navn, b.telefon, new Date().toLocaleDateString(lokal())].filter(Boolean).join(' · ');
+  const x = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="460" height="210"><text x="230" y="110" text-anchor="middle" transform="rotate(-20 230 105)" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#8a8a8a" fill-opacity=".2">${x(linje)}</text></svg>`;
+  return `url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}')`;
+}
+
 function visMelding(id) {
   const l = traadFor(id);
   if (!l) return tilbake();
@@ -5285,7 +5295,7 @@ function visMelding(id) {
       <p class="dempet" style="font-size:12.5px;margin:8px 0 0">🌐 ${esc(OVERS[m.id].kildeNavn ? t('m_oversattFra', OVERS[m.id].kildeNavn) : t('m_oversattDeepl'))} · <button type="button" class="lenkeknapp" data-a="mldOversett" data-id="${esc(m.id)}">${t('m_visOriginal')}</button></p>`
       : `<div class="mldtekst">${esc(m.tekst)}</div>${egen || !MLD.oversett ? '' : `<p style="margin:8px 0 0"><button type="button" class="lenkeknapp" data-a="mldOversett" data-id="${esc(m.id)}">🌐 ${t('m_oversett')}</button></p>`}`}
     ${(m.vedlegg || []).length ? `<div style="margin-top:10px">${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}"${v.gs ? ' data-gs="1"' : ''}>📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}</div>` : ''}</div>`; };
-  tegnLag(l[0].emne || t('m_utenEmne'), `${l.map(kort).join('')}
+  tegnLag(l[0].emne || t('m_utenEmne'), `<div class="vannmerke" style="--vm:${vannmerke()}">${l.map(kort).join('')}</div>
     ${svarTil ? `<button type="button" class="primar bred" data-a="svarMelding" data-id="${esc(svarTil.id)}">${t('m_svar')}</button>` : ''}
     ${svarAlleMot(siste).length > (svarTil ? 1 : 0) ? `<button type="button" class="${svarTil ? '' : 'primar '}bred" data-a="svarMelding" data-alle="1" data-id="${esc(siste.id)}">${t('m_svarAlle')}</button>` : ''}
     <button type="button" class="bred" data-a="videresendMelding" data-id="${esc(siste.id)}">${t('m_videresend')}</button>
