@@ -87,3 +87,9 @@ Attachments: max 5, 10 MB each, 15 MB total (`VEDLEGG`). The open app checks for
 (toast, count on the envelope, `setAppBadge` on the app icon where supported). Push notifications (Dec 2026): a «🔔 Varsle meg om nye meldinger» card on top of Meldinger (`pushKort`, actions `pushPa`/`pushAv`) subscribes via the
 Hetzner mail server (`pushNokkel`, `pushAbonner`, `pushAvslutt`); `sw.js` shows the notification and opens `?post` on click. iPhone: only when the app
 is added to the Home Screen (iOS 16.4+).
+
+## RC-bok speed (Dec 2026)
+
+Every book opened is kept in `BOKER` (avd|år); the own chapter's current year also in localStorage `tk_bok` (cleared at logout).
+`visRcBok` draws from memory at once; the month's calendar suggestions (`FORSLAG`, avd|måned) and fresh data (older than 60 s) are fetched
+in the background and the page is redrawn if the same book and month are still showing. Server time for `rcBok` is ~80 ms.

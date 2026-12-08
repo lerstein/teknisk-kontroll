@@ -1755,7 +1755,7 @@ async function oppdaterAlt() {
 function loggUt(melding) {
   S.token = ''; S.d = null; S.fane = ''; S.filter = 'alle'; S.midlPw = ''; S.avd = hent('tk_avd') || 'Alle';
   S.kvitt = null; BOKSTATUS = null; FILER = null; S.hbDel = '';
-  F = G = B = null; MLD = null; NY = null; TLF = null; TLF_SOK = ""; TLF_FA = []; TLF_FS = []; KAL = null; KAL_HENTER = null; BOK = null; BOKV = null; BOK_P = null; BOK_IMPORT = null; lagre('tk_token', null); lagre('tk_utkast', null); lagre(DATA_NOKKEL, null); NESTE_DATA = null;
+  F = G = B = null; MLD = null; NY = null; TLF = null; TLF_SOK = ""; TLF_FA = []; TLF_FS = []; KAL = null; KAL_HENTER = null; BOK = null; BOKV = null; BOK_P = null; BOK_IMPORT = null; lagre('tk_token', null); lagre('tk_utkast', null); lagre(DATA_NOKKEL, null); lagre(BOK_LAGRET, null); Object.keys(BOKER).forEach(k => delete BOKER[k]); NESTE_DATA = null;
   lukkAlle(); visLogin('login');
   if (melding) toast(typeof melding === 'string' ? melding : t('loggInnPaNytt'), true);
 }
@@ -4594,11 +4594,23 @@ function bokStart() {
   const d = new Date();
   BOKV = BOKV || { avd: meg().avdeling, aar: String(d.getFullYear()), mnd: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') };
 }
+// Speed (Magnus, Dec 2026): every book that has been opened is kept (BOKER, own chapter this year also on the phone), so switching month,
+// year or chapter shows it at once; fresh data and the month's calendar suggestions (FORSLAG) come in the background.
+const BOKER = {}, FORSLAG = {}, BOK_LAGRET = 'tk_bok';
+const bokNokkel = () => BOKV.avd + '|' + BOKV.aar;
+function bokFraMinne() {
+  if (BOKER[bokNokkel()]) return BOKER[bokNokkel()];
+  try { const x = JSON.parse(hent(BOK_LAGRET) || 'null'); if (x && x.token === S.token && x.d && x.d.avdeling === BOKV.avd && x.d.aar === BOKV.aar) return (BOKER[bokNokkel()] = Object.assign(x.d, { _t: 0 })); } catch (e) { /* none */ }
+  return null;
+}
 async function lastBok(tving) {
   bokStart();
   if (!tving && BOK && BOK.avdeling === BOKV.avd && BOK.aar === BOKV.aar && BOK._forslag === BOKV.mnd) return BOK;
-  const d = await api('rcBok', { avdeling: BOKV.avd, aar: BOKV.aar, forslag: BOKV.mnd });
-  d._forslag = BOKV.mnd;
+  const mnd = BOKV.mnd, d = await api('rcBok', { avdeling: BOKV.avd, aar: BOKV.aar, forslag: mnd });
+  d._forslag = mnd; d._t = Date.now();
+  FORSLAG[d.avdeling + '|' + mnd] = d.forslag || [];
+  BOKER[d.avdeling + '|' + d.aar] = d;
+  if (d.avdeling === meg().avdeling && d.aar === String(new Date().getFullYear())) lagre(BOK_LAGRET, JSON.stringify({ token: S.token, d }));
   BOKSTATUS = bokStatusFra(d) || BOKSTATUS;
   BOK = d; return d;
 }
@@ -4665,12 +4677,22 @@ function tegnBok(tittel, html) {
 async function visRcBok() {
   bokStart();
   const tittel = t('bokTittel');
-  if (!BOK || BOK.avdeling !== BOKV.avd || BOK.aar !== BOKV.aar || BOK._forslag !== BOKV.mnd) {
+  const her = () => bokILag() ? LAG[LAG.length - 1] === visRcBok : S.fane === 'rcbok';
+  const fk = BOKV.avd + '|' + BOKV.mnd, minne = bokFraMinne();
+  if (minne) {
+    BOK = minne;
+    // stale or missing this month's suggestions: refresh quietly and draw again if the same book and month are still showing
+    if (!(fk in FORSLAG) || Date.now() - (minne._t || 0) > 60e3) {
+      const vent = BOKV.avd + '|' + BOKV.aar + '|' + BOKV.mnd;
+      lastBok(true).then(() => { if (her() && vent === BOKV.avd + '|' + BOKV.aar + '|' + BOKV.mnd && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) visRcBok(); }).catch(() => {});
+    }
+  } else {
     tegnBok(tittel, `<p class="dempet">${t('laster')}</p>`);
     try { await lastBok(true); }
     catch (e) { return tegnBok(tittel, `<div class="banner v1">${esc(e.message)}</div>`); }
-    if (bokILag() ? LAG[LAG.length - 1] !== visRcBok : S.fane !== 'rcbok') return;   // the user went elsewhere while loading
+    if (!her()) return;   // the user went elsewhere while loading
   }
+  BOK.forslag = FORSLAG[fk] || []; BOK._forslag = BOKV.mnd;
   const mnd = BOKV.mnd, info = bokMndInfo(mnd), poster = bokPosterMnd(mnd);
   const iAar = n => BOKV.aar + '-' + String(n).padStart(2, '0');
   const tall = n => BOK.poster.filter(p => p.maaned === iAar(n)).length;
