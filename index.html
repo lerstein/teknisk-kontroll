@@ -5283,7 +5283,7 @@ function visMelding(id) {
     <p class="dempet" style="margin:2px 0 10px;font-size:13px">${t('m_til')}: ${esc(m.tilType === 'person' ? (egen ? m.tilNavn : meg().navn) : mldTil(m, true))}</p>
     ${OVERS[m.id] && OVERS[m.id].vis ? `<div class="mldtekst">${esc(OVERS[m.id].tekst)}</div>
       <p class="dempet" style="font-size:12.5px;margin:8px 0 0">🌐 ${esc(OVERS[m.id].kildeNavn ? t('m_oversattFra', OVERS[m.id].kildeNavn) : t('m_oversattDeepl'))} · <button type="button" class="lenkeknapp" data-a="mldOversett" data-id="${esc(m.id)}">${t('m_visOriginal')}</button></p>`
-      : `<div class="mldtekst">${esc(m.tekst)}</div>${egen ? '' : `<p style="margin:8px 0 0"><button type="button" class="lenkeknapp" data-a="mldOversett" data-id="${esc(m.id)}">🌐 ${t('m_oversett')}</button></p>`}`}
+      : `<div class="mldtekst">${esc(m.tekst)}</div>${egen || !MLD.oversett ? '' : `<p style="margin:8px 0 0"><button type="button" class="lenkeknapp" data-a="mldOversett" data-id="${esc(m.id)}">🌐 ${t('m_oversett')}</button></p>`}`}
     ${(m.vedlegg || []).length ? `<div style="margin-top:10px">${m.vedlegg.map(v => `<button type="button" class="mldvedlegg" data-a="mldVedlegg" data-id="${esc(m.id)}" data-nr="${v.nr}"${v.gs ? ' data-gs="1"' : ''}>📎 ${esc(v.navn)} <small class="dempet">${filStr(v.str)}</small></button>`).join('')}</div>` : ''}</div>`; };
   tegnLag(l[0].emne || t('m_utenEmne'), `${l.map(kort).join('')}
     ${svarTil ? `<button type="button" class="primar bred" data-a="svarMelding" data-id="${esc(svarTil.id)}">${t('m_svar')}</button>` : ''}
@@ -5351,8 +5351,8 @@ function visNyMelding() {
     ${Object.keys(perAvd).map(a => { const o = perAvd[a].map(opt).join(''); return o ? (a ? `<optgroup label="${esc(a)}">${o}</optgroup>` : o) : ''; }).join('')}</select></label>
     <label class="felt"><span>${t('m_emne')}</span><input name="emne" maxlength="120" value="${esc(NY.emne)}" ${skriv()}></label>
     <label class="felt"><span>${t('m_tekst')}</span><textarea name="tekst" rows="8" maxlength="5000" ${skriv()}>${esc(NY.tekst)}</textarea></label>
-    <div class="oversettrad"><select data-mld-oversett aria-label="${esc(t('m_oversettTil'))}"><option value="">🌐 ${t('m_oversettTil')}</option>${[['en', 'English'], ['no', 'Norsk'], ['fi', 'Suomi']].map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
-      ${NY.foer ? `<button type="button" class="lenkeknapp" data-a="mldAngreOversett">↩︎ ${t('m_angreOversett')}</button>` : ''}</div>
+    ${MLD.oversett ? `<div class="oversettrad"><select data-mld-oversett aria-label="${esc(t('m_oversettTil'))}"><option value="">🌐 ${t('m_oversettTil')}</option>${[['en', 'English'], ['no', 'Norsk'], ['fi', 'Suomi']].map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
+      ${NY.foer ? `<button type="button" class="lenkeknapp" data-a="mldAngreOversett">↩︎ ${t('m_angreOversett')}</button>` : ''}</div>` : ''}
     ${vsFiler.length || NY.filer.length ? `<div class="mldfiler">${vsFiler.map(v => `<div class="mldfil">📎 <span>${esc(v.navn)}</span><small>${filStr(v.str)}</small></div>`).join('')}${NY.filer.map((f, i) => `<div class="mldfil">📎 <span>${esc(f.name)}</span><small>${filStr(f.size)}</small><button type="button" data-a="mldFjernFil" data-nr="${i}">${t('m_fjernVedlegg')}</button></div>`).join('')}</div>` : ''}
     ${NY.filer.length < VEDLEGG.antall ? `<label class="knapp bred" style="margin-bottom:12px">📎 ${t('m_leggVed')}<input type="file" multiple data-mld-filer hidden></label>` : ''}
     <button class="primar bred">${t('m_send')}</button></form>
@@ -5363,7 +5363,7 @@ function visNyMelding() {
   const les = () => { const d = Object.fromEntries(new FormData(f)); NY.emne = d.emne || ''; NY.tekst = d.tekst || ''; return d; };
   f.oninput = les; f.onchange = les;
   const ov = $('[data-mld-oversett]', f);
-  ov.onchange = async e => {
+  if (ov) ov.onchange = async e => {
     e.stopPropagation(); les();
     const til = ov.value; ov.value = ''; if (!til) return;
     if (!String(NY.tekst || '').trim() && !String(NY.emne || '').trim()) return toast(t('m_tomTekst'), true);
