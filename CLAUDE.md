@@ -55,6 +55,9 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 `MAILMODUS` (hostname `mail.*`, or `?mailmodus` for testing): login (with language buttons), then only Meldinger –
 the inbox is the start page with no back button, «Logg ut» in its header and language buttons at the bottom.
 On the portal, `?post` opens Meldinger once after login.
+Recipient search in New message (`mldSokOppsett`): suggestions while typing, every word must match name, nickname, position (phone-list
+Status), app role or chapter. Members set their nickname on Konto (`lagreKallenavn`, BMC only – the field shows only when `bruker.kallenavn` is sent);
+it shows in the phone list as «nickname».
 The Christmas decorations (julepynt) were removed in Dec 2026 at Magnus's request.
 
 ## Meldinger (internal mail)
