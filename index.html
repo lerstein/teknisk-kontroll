@@ -4948,9 +4948,9 @@ async function lastMeldinger() {
 const mldFra = m => m.fra + (m.fraAvd ? ' · ' + m.fraAvd : '');
 /** Recipients of a message as [{ type, til, navn }] (older backends send only tilType/tilNavn). */
 const mldMot = m => m.mottakere && m.mottakere.length ? m.mottakere : [{ type: m.tilType, til: m.tilType === 'person' ? '' : m.tilNavn, navn: m.tilNavn }];
-const motNavn = (x, kort) => x.type === 'alle' ? t(kort ? 'm_alleKort' : 'm_tilAlle') : x.type === 'avdeling' ? (kort ? t('m_hele', x.navn || x.til) : t('m_tilAvd', x.navn || x.til)) : x.navn;
+const motNavn = (x, kort) => x.type === 'rolle' ? x.navn || x.til : x.type === 'alle' ? t(kort ? 'm_alleKort' : 'm_tilAlle') : x.type === 'avdeling' ? (kort ? t('m_hele', x.navn || x.til) : t('m_tilAvd', x.navn || x.til)) : x.navn;
 const mldTil = (m, kort) => { const l = mldMot(m); return l.length === 1 && !kort ? motNavn(l[0]) : l.map(x => motNavn(x, true)).join(', '); };
-const motNokkel = x => x.type + ':' + (x.type === 'avdeling' ? avdNokkel(x.til) : x.type === 'person' ? x.til : '');
+const motNokkel = x => x.type + ':' + (x.type === 'avdeling' ? avdNokkel(x.til) : x.type === 'person' || x.type === 'rolle' ? x.til : '');
 const nyUtkast = (o = {}) => Object.assign({ mot: [], emne: '', tekst: '', svarPa: '', filer: [], sok: '', vs: null }, o);
 /** Reply all: the sender plus the other recipients, without me; groups only where I may send to them. */
 function svarAlleMot(m) {
@@ -4960,6 +4960,7 @@ function svarAlleMot(m) {
   mldMot(m).forEach(x => {
     if (x.type === 'person' && x.til && normTlfApp(x.til) !== megTlf) legg(x);
     else if (x.type === 'avdeling' && r.avdelinger.some(a => avdNokkel(a) === avdNokkel(x.til))) legg({ type: 'avdeling', til: r.avdelinger.find(a => avdNokkel(a) === avdNokkel(x.til)), navn: x.navn || x.til });
+    else if (x.type === 'rolle' && (r.roller || []).some(g => g.til === x.til)) legg(x);
     else if (x.type === 'alle' && r.alle) legg(x);
   });
   return ut;
@@ -5041,7 +5042,7 @@ function leggTilMot(x, sok) {
 function visNyMelding() {
   if (!MLD || !NY) return tilbake();
   const r = MLD.rett, personer = MLD.personer.slice();
-  const grupper = r.avdelinger.map(a => ({ type: 'avdeling', til: a, navn: a })).concat(r.alle ? [{ type: 'alle', til: '', navn: '' }] : []);
+  const grupper = r.avdelinger.map(a => ({ type: 'avdeling', til: a, navn: a })).concat((r.roller || []).map(g => ({ type: 'rolle', til: g.til, navn: g.navn })), r.alle ? [{ type: 'alle', til: '', navn: '' }] : []);
   const perAvd = {}; personer.forEach(x => { (perAvd[x.avdeling] = perAvd[x.avdeling] || []).push(x); });
   const har = {}; NY.mot.forEach(x => { har[motNokkel(x)] = 1; });
   const opt = x => har['person:' + x.telefon] ? '' : `<option value="p:${esc(x.telefon)}">${esc(x.navn)}${x.kallenavn ? ' «' + esc(x.kallenavn) + '»' : ''}</option>`;
