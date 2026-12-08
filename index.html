@@ -12,6 +12,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<script>
+// Bandidos (the default club) uses the name BMC Portal; Camaradas and Inmortales keep RC Portal. Set before the page is installed.
+(function () { var k = ''; try { k = localStorage.getItem('tk_klubb') || ''; } catch (e) {}
+  if (k && k !== 'bmc') return;
+  document.title = 'BMC Portal';
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = 'BMC Portal';
+  document.querySelector('link[rel="manifest"]').href = 'manifest-bmc.webmanifest';
+  document.querySelector('link[rel="apple-touch-icon"]').href = 'icon-bmc-180.png';
+  document.querySelector('link[rel="icon"]').href = 'icon-bmc-192.png';
+})();
+</script>
 <style>
 :root{color-scheme:dark;--bg:#111316;--kort:#1b1e23;--kort2:#252930;--linje:#323741;--tekst:#eceef1;--dempet:#98a1ac;
   --aksent:#ffa326;--klubb:#a6192e;--aksent-t:#1a1300;--s0:#2e9e4f;--s1:#d6a915;--s2:#d43a3a;--r:12px}
@@ -435,7 +446,8 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzQ6G2EWbndE-2-MohZIaGe
 // Clubs sharing this app. Each club has its own backend (own Google Sheet + Apps Script), so data never mixes.
 // There is no club picker: at login the app tries the clubs in order (last used first) and keeps the one that accepts.
 const KLUBBER = {
-  bmc: { api: API_URL, navn: 'Bandidos MC Norway', prefiks: 'BMC', logo: 'bandidos-norway.png?v=1', farge: '' },
+  bmc: { api: API_URL, navn: 'Bandidos MC Norway', prefiks: 'BMC', logo: 'bandidos-norway.png?v=1', farge: '', ordmerke: 'bmcportal', ikon: 'icon-bmc-192.png',
+         tekst: [[/RC Portal/g, 'BMC Portal']] },   // Dec 2026: Bandidos renamed the app BMC Portal (wordmark in the club font)
   cmc: { api: 'https://script.google.com/macros/s/AKfycbxRp62JGS9OklbeEOrgGBFdgMe1lHwjP5F3D2AzcAszYdCVVzpptcZb0P-LJ1wdiTMxZA/exec', navn: 'Camaradas MC', prefiks: 'CMC', logo: 'camaradas-logo.png?v=1', farge: '#e5722f', ordmerke: 'rcportal-cmc',   // wordmark drawn in the club font (Swiss 921 BT)
          // Same rules and pages as BMC, other names
          tekst: [[/ – men til Wolfpack Europe må du ha bilde av km-stand levert innen 30\. september\./, '. For å få Camino-merket må du levere bilde av km-standen til Road King innen 30. september.'],
@@ -1518,6 +1530,7 @@ const fmtDato = s => { if (!s) return ''; const [y, m, d] = String(s).slice(0, 1
 const hent = k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
 const lagre = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
 
+const SPRAK = ['no', 'en', 'fi'];
 let KLUBB = KLUBBER[hent('tk_klubb')] ? hent('tk_klubb') : 'bmc';
 const K = () => KLUBBER[KLUBB];
 (function klubbTekster() {
@@ -1525,13 +1538,12 @@ const K = () => KLUBBER[KLUBB];
   SPRAK.forEach(l => Object.keys(TXT[l]).forEach(k => { if (typeof TXT[l][k] === 'string') r.forEach(([a, b]) => { TXT[l][k] = TXT[l][k].replace(a, b); }); }));
 })();
 if (K().farge) document.documentElement.style.setProperty('--klubb', K().farge);
-// Wordmark: drawn images. BMC uses rcportal-logo/-topp; other clubs have their own, rendered in their club font
+// Wordmark: drawn images in each club font. BMC: bmcportal/-topp (BMC Portal); CMC/IMC their own; rcportal-logo/-topp is the plain RC Portal fallback
 // (the font itself is not public – it is only on the Documents page behind login).
 const ordmerke = (topp) => {
   const navn = K().ordmerke ? K().ordmerke + (topp ? '-topp' : '') : (topp ? 'rcportal-topp' : 'rcportal-logo');
-  return `<img src="${navn}.png?v=2" alt="RC Portal" class="${topp ? 'ordmerke-topp' : 'ordmerke'}">`;
+  return `<img src="${navn}.png?v=2" alt="${t('app')}" class="${topp ? 'ordmerke-topp' : 'ordmerke'}">`;
 };
-const SPRAK = ['no', 'en', 'fi'];
 let LANG = SPRAK.includes(hent('tk_lang')) ? hent('tk_lang') : 'no';
 // Locale for numbers and dates
 const lokal = () => ({ no: 'nb-NO', en: 'en-GB', fi: 'fi-FI' })[LANG];
@@ -1918,7 +1930,7 @@ function visLogin() {
   const modus = 'login';
   document.body.classList.add('uten-nav');
   $('#app').innerHTML = `<main class="login">
-    <img class="logo" src="icon-192.png" alt="RC Portal">
+    <img class="logo" src="${K().ikon || 'icon-192.png'}" alt="${t('app')}">
     <h1>${ordmerke(false)}</h1>
     <div class="under">${t('undertittel')}</div>
     <form id="loginSkjema" class="kort" autocomplete="on">
@@ -3087,7 +3099,7 @@ function kalIcs(h) {
   const d = s => s.replace(/[-: ]/g, '').slice(0, 8), dt = s => s.replace(/-/g, '').replace(' ', 'T').replace(':', '') + '00';
   const pluss1 = s => { const x = kalD(s.slice(0, 10) + ' 12:00'); x.setDate(x.getDate() + 1); return x.getFullYear() + String(x.getMonth() + 1).padStart(2, '0') + String(x.getDate()).padStart(2, '0'); };
   const esk = v => String(v || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RC Portal//NO', 'BEGIN:VEVENT', 'UID:' + d(h.start) + '-' + encodeURIComponent(h.tittel).slice(0, 40) + '@rcportal',
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + t('app') + '//NO', 'BEGIN:VEVENT', 'UID:' + d(h.start) + '-' + encodeURIComponent(h.tittel).slice(0, 40) + '@rcportal',
     'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
     ...(h.heldag ? ['DTSTART;VALUE=DATE:' + d(h.start), 'DTEND;VALUE=DATE:' + pluss1(h.slutt)] : ['DTSTART;TZID=Europe/Oslo:' + dt(h.start), 'DTEND;TZID=Europe/Oslo:' + dt(h.slutt)]),
     'SUMMARY:' + esk(h.tittel), ...(h.sted ? ['LOCATION:' + esk(h.sted)] : []), ...(h.beskrivelse ? ['DESCRIPTION:' + esk(h.beskrivelse)] : []),
