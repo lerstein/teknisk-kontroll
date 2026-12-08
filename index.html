@@ -4951,6 +4951,14 @@ function visNyMelding() {
 }
 
 // ─── Start ──────────────────────────────────────────────────
+// Direct link to the mail: ?post (mail.bmcatlantic.eu sends people here). Kept through login (the page reloads with the same address).
+let POST_LENKE = new URLSearchParams(location.search).has('post');
+function aapnePostLenke() {
+  if (!POST_LENKE || !harMeldinger()) return;
+  POST_LENKE = false;
+  try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+  A.meldinger();
+}
 (async function start() {
   document.documentElement.lang = LANG;
   document.title = t('app');
@@ -4959,17 +4967,18 @@ function visNyMelding() {
   const lokalt = hentDataLokalt();
   if (lokalt) {
     // Show what we had last time straight away, then fetch fresh data quietly.
-    brukData(lokalt); render();
+    brukData(lokalt); render(); aapnePostLenke();
     try {
       await lastData();
       if (trygtAaTegne()) { const y = scrollY; render(); scrollTo(0, y); }
+      aapnePostLenke();
     } catch (e) {
       if (e.kode === 'BYTT' || e.kode === 'AUTH') return;
       toast(e.message, true);   // keep showing the saved data; "Oppdater" tries again
     }
     return;
   }
-  try { await lastData(); render(); }
+  try { await lastData(); render(); aapnePostLenke(); }
   catch (e) {
     if (e.kode === 'BYTT') return;
     if (S.token) {
