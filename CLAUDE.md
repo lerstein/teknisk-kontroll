@@ -57,6 +57,15 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
    (the `-f cname=…` form answers 404).
 4. Verify on rcportal.mooo.com in Magnus's Chrome (Claude in Chrome), e.g. `await api('kalender')` in the console.
 
+## Login lasts until the app is closed (Bandidos, Dec 2026)
+
+Magnus: «always log out when the app is closed». For KLUBB bmc (`OKT`) the token lives in **sessionStorage** (`hentToken`/`lagreToken`), which
+the browser empties when the tab / home-screen app is closed for good (not when it only goes to the background). A start without a session
+also removes `tk_token`, `tk_data` and `tk_bok` from localStorage. CMC/IMC keep the 90-day login in localStorage. Arriving from rcportal.mooo.com
+with `#flytt` keeps that login for the session (`FLYTTET_NA`).
+Own name: a member without edit rights can change their own name on their profile (`endreMittNavn`, BMC only) – Norway: Brukere + phone list,
+abroad: «Utland».
+
 ## Mail-only mode
 
 `MAILMODUS` (hostname `mail.*`, or `?mailmodus` for testing): login (with language buttons), then only Meldinger –
