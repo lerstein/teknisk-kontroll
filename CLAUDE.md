@@ -73,7 +73,7 @@ Conversations (Dec 2026, Magnus): a reply stores `svarPa` = the first message (`
 messages under it, and delete hides the whole conversation. Frontend only – the mail server already had `svar_pa`.
 Read/unread (Dec 2026): unread rows have a lighter card, orange edge, dot, «NY» badge and orange time; read rows are muted. In a conversation the
 messages that were unread when it was opened are marked «NY» (`TRAAD_NYE`). «Merk som ulest» = mail server action `ulestMelding` (newest inbox message).
-Spell check + translation (Dec 2026, Magnus): `skriv()` adds spellcheck/autocorrect/lang (nb/en/fi) to the mail subject/text, RC book fields,
+Spell check + translation (Dec 2026, Magnus): `staving()` (not `skriv` – that name is a local in visBokPost) adds spellcheck/autocorrect/lang (nb/en/fi) to the mail subject/text, RC book fields,
 inspection notes and photo comments – the device's own red underlines. Translation via DeepL on the mail server (`oversett`): «🌐 Oversett» under
 every received message in a conversation (`OVERS`, toggle «Vis original»), and «Oversett teksten til …» under the text in New message
 (subject + text, «Angre oversettelsen» restores `NY.foer`).
