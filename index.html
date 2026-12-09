@@ -5319,7 +5319,15 @@ async function lastMeldinger() {
   if (S.d) S.d.meldingerUlest = MLD.ulest;
   oppdaterPostKnapp();
 }
-const mldFra = m => m.fra + (m.fraAvd ? ' · ' + m.fraAvd : '');
+/** Sender with title (Magnus, Dec 2026): «Name (Sec/Treas) · Chapter» – the title is the position in the phone list / «Utland» today (MLD.personer). */
+const TITLER = new WeakMap();
+function tittelFor(tlf) {
+  if (!MLD || !tlf) return '';
+  let k = TITLER.get(MLD);
+  if (!k) { k = {}; (MLD.personer || []).forEach(p => { const st = String(p.status || '').trim(); if (st && !/^(member|medlem|jäsen|full\s*patch)$/i.test(st)) k[normTlfApp(p.telefon)] = st; }); TITLER.set(MLD, k); }
+  return k[normTlfApp(tlf)] || '';
+}
+const mldFra = m => { const t = tittelFor(m.fraTlf); return m.fra + (t ? ' (' + t + ')' : '') + (m.fraAvd ? ' · ' + m.fraAvd : ''); };
 /** Spell check on text people write (mail, RC book, notes – Magnus, Dec 2026): the phone's/browser's own red underlines, in the app's language. */
 const staving = () => `spellcheck="true" autocorrect="on" autocapitalize="sentences" lang="${LANG === 'no' ? 'nb' : LANG}"`;
 /** Recipients of a message as [{ type, til, navn }] (older backends send only tilType/tilNavn). */

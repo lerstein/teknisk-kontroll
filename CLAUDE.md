@@ -130,3 +130,4 @@ in the background and the page is redrawn if the same book and month are still s
   **urgent** (`NY.haster` checkbox → red edge/badge, unread urgent conversations on top of the inbox, push «🔴 HASTER – name»);
   **select several** (`MLD_VELG` Set of conversation ids: mark read / archive / delete); **signature** (`MLD.signatur`, «✍️ Signatur» in the folder
   menu, `medSignatur` puts it under new messages, replies and forwards). The textarea starts with a line break on purpose (the browser drops the first one).
+- Sender with title (Dec 2026): `mldFra` = «Name (position) · Chapter» from `MLD.personer[].status` (`tittelFor`; plain Member/Medlem left out) – lists, conversations, forward header.
