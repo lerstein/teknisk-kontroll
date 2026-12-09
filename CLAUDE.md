@@ -131,3 +131,7 @@ in the background and the page is redrawn if the same book and month are still s
   **select several** (`MLD_VELG` Set of conversation ids: mark read / archive / delete); **signature** (`MLD.signatur`, «✍️ Signatur» in the folder
   menu, `medSignatur` puts it under new messages, replies and forwards). The textarea starts with a line break on purpose (the browser drops the first one).
 - Sender with title (Dec 2026): `mldFra` = «Name (position) · Chapter» from `MLD.personer[].status` (`tittelFor`; plain Member/Medlem left out) – lists, conversations, forward header.
+- Print (Dec 2026, Magnus – many print before meetings): «🖨 Skriv ut» in a conversation (`skrivUtSamtale`) fills `#utskrift` (body.skriver):
+  «CONFIDENTIAL – DESTROY AFTER USE» on top and at the foot of every page, «Printed by name · phone · time», and an inline-SVG watermark
+  (CONFIDENTIAL + reader + time) fixed over every page – inline SVG so it prints without background graphics. Attachments are listed by name only.
+  Printing the screen any other way (⌘P) still leaves the messages out (`.vannmerke` is hidden in print).
