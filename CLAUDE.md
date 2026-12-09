@@ -120,3 +120,6 @@ in the background and the page is redrawn if the same book and month are still s
 - Folders/⭐/archive are per user and conversation (the thread's first message): `MLD.mapper`, `MLD.samtaler[rot]`; actions `mappe`, `samtale`.
   `MLD_DEL` = inn | sendt | viktig | arkiv | m:<id>; the «Mapper og arkiv» select in the inbox, «Endre mapper» = `visMapper`.
   An archived conversation returns to the inbox when a newer message arrives (arkiv time < last message).
+- Search (Dec 2026): field «Søk i meldinger, filer og mapper» in the inbox (`MLD_SOK`). Every word must match subject, text, sender,
+  recipients or an attachment name (`sokNorm`, accents ignored), across inbox, sent, folders, archive and starred; hits show where they lie
+  (`mldSted`) and the passage with `<mark>` (`mldUtdrag`). Local hits at once, then mail-server `sokMeldinger` adds older messages (beyond the 200).
