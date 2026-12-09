@@ -602,7 +602,7 @@ const TXT = {
     ut_aktivert: 'Aktivert', ut_ikkeSendt: 'Ikke sendt', ut_ko: 'I kø …', ut_sendt: 'Sendt {0}', ut_send: 'Send kode', ut_sendIgjen: 'Send på nytt',
     ut_sendAvd: 'Send kode til {0} som mangler', ut_sporAvd: 'Sende aktiveringskode på Signal til {0} i {1}?', ut_sporEn: 'Sende aktiveringskode på Signal til {0}?',
     ut_ny: '+ Legg til medlem', ut_rediger: 'Endre', ut_nyTittel: 'Nytt medlem', ut_navn: 'Navn', ut_kallenavn: 'Kallenavn', ut_stilling: 'Tittel',
-    ut_avdeling: 'Avdeling', ut_telefon: 'Telefon (med landskode, f.eks. +353 …)', ut_lagre: 'Lagre', ut_fjern: 'Fjern medlem', ut_fjernSpor: 'Fjerne {0}? Profilen blir deaktivert og kan ikke logge inn.',
+    ut_land: 'Land', ut_avdeling: 'Avdeling', ut_telefon: 'Telefon (med landskode, f.eks. +353 …)', ut_lagre: 'Lagre', ut_fjern: 'Fjern medlem', ut_fjernSpor: 'Fjerne {0}? Profilen blir deaktivert og kan ikke logge inn.',
     ut_lagret: 'Lagret', ut_ingenTittel: 'Mangler tittel',
     ut_hus: 'Klubbhus', ut_husTittel: 'Klubbhus – {0}', ut_adresse: 'Adresse (én linje per rad, maks 4)', ut_husTlf: 'Telefon til klubbhuset', ut_husHint: 'Vises øverst for avdelingen i telefonlisten.',
     ut_sendtN: 'Sendes til {0} nå', ut_ingenSignal: 'Signal er ikke satt opp på serveren.', ut_tom: 'Ingen medlemmer i utlandet ennå.',
@@ -765,7 +765,7 @@ const TXT = {
     ut_aktivert: 'Activated', ut_ikkeSendt: 'Not sent', ut_ko: 'Queued …', ut_sendt: 'Sent {0}', ut_send: 'Send code', ut_sendIgjen: 'Send again',
     ut_sendAvd: 'Send code to {0} missing', ut_sporAvd: 'Send the activation code on Signal to {0} in {1}?', ut_sporEn: 'Send the activation code on Signal to {0}?',
     ut_ny: '+ Add member', ut_rediger: 'Edit', ut_nyTittel: 'New member', ut_navn: 'Name', ut_kallenavn: 'Nickname', ut_stilling: 'Title',
-    ut_avdeling: 'Chapter', ut_telefon: 'Phone (with country code, e.g. +353 …)', ut_lagre: 'Save', ut_fjern: 'Remove member', ut_fjernSpor: 'Remove {0}? The profile is deactivated and can no longer log in.',
+    ut_land: 'Country', ut_avdeling: 'Chapter', ut_telefon: 'Phone (with country code, e.g. +353 …)', ut_lagre: 'Save', ut_fjern: 'Remove member', ut_fjernSpor: 'Remove {0}? The profile is deactivated and can no longer log in.',
     ut_lagret: 'Saved', ut_ingenTittel: 'No title',
     ut_hus: 'Clubhouse', ut_husTittel: 'Clubhouse – {0}', ut_adresse: 'Address (one line per row, max 4)', ut_husTlf: 'Clubhouse phone', ut_husHint: 'Shown at the top of the chapter in the phone list.',
     ut_sendtN: 'Sending to {0} now', ut_ingenSignal: 'Signal is not set up on the server.', ut_tom: 'No members abroad yet.',
@@ -1391,7 +1391,7 @@ const TXT = {
     ut_navn: "Nimi",
     ut_kallenavn: "Lempinimi",
     ut_stilling: "Titteli",
-    ut_avdeling: "Osasto",
+    ut_land: "Maa", ut_avdeling: "Osasto",
     ut_telefon: "Puhelin (maatunnuksella, esim. +353 …)",
     ut_lagre: "Tallenna",
     ut_fjern: "Poista jäsen",
@@ -3276,6 +3276,7 @@ function visUtRediger() {
       ${felt('navn', t('ut_navn'), x.navn, 'required maxlength="60" autocomplete="off"')}
       ${felt('kallenavn', t('ut_kallenavn'), x.kallenavn, 'maxlength="40" autocomplete="off"')}
       ${felt('stilling', t('ut_stilling'), x.stilling, 'maxlength="40" list="utTitler" autocomplete="off"')}
+      ${ny && (UTL.land || []).length > 1 ? `<label class="felt"><span>${t('ut_land')}</span><select name="land">${UTL.land.map(l => `<option value="${esc(l)}"${l === (UTL.personer[0] || {}).land ? ' selected' : ''}>${esc(velgSprak(...(UT_LAND[l] || [l, l, l])))}</option>`).join('')}</select></label>` : ''}
       ${felt('avdeling', t('ut_avdeling'), x.avdeling, 'required maxlength="40" list="utAvd" autocomplete="off"')}
       ${felt('nyTelefon', t('ut_telefon'), x.telefon, 'required type="tel" inputmode="tel" autocomplete="off"')}
       ${felt('epost', t('epost'), x.epost, 'type="email" inputmode="email" autocapitalize="off" maxlength="80" autocomplete="off"')}
