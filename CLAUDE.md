@@ -123,3 +123,10 @@ in the background and the page is redrawn if the same book and month are still s
 - Search (Dec 2026): field «Søk i meldinger, filer og mapper» in the inbox (`MLD_SOK`). Every word must match subject, text, sender,
   recipients or an attachment name (`sokNorm`, accents ignored), across inbox, sent, folders, archive and starred; hits show where they lie
   (`mldSted`) and the passage with `<mark>` (`mldUtdrag`). Local hits at once, then mail-server `sokMeldinger` adds older messages (beyond the 200).
+- More mail features (Dec 2026, Magnus): **read by** (`lestAvHtml` under own messages, from `sendt[].lestAv` [{ n, l }]) and **recall**
+  (`trekkTilbake`, sender only – gone for everyone); **drafts** saved while writing (`utkastLagre`: 1.5 s after a change, at once when the app
+  goes to the background; only after the user changed something – `NY.endret`; files are not kept; `MLD_DEL` 'utkast'; sending deletes it via `utkastId`);
+  **trash** (delete = `skjulMelding` → `MLD.papirkurv` for 30 days, «Gjenopprett» = `gjenopprettMelding`; no confirm any more);
+  **urgent** (`NY.haster` checkbox → red edge/badge, unread urgent conversations on top of the inbox, push «🔴 HASTER – name»);
+  **select several** (`MLD_VELG` Set of conversation ids: mark read / archive / delete); **signature** (`MLD.signatur`, «✍️ Signatur» in the folder
+  menu, `medSignatur` puts it under new messages, replies and forwards). The textarea starts with a line break on purpose (the browser drops the first one).
