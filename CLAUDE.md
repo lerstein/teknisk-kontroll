@@ -110,3 +110,13 @@ is added to the Home Screen (iOS 16.4+).
 Every book opened is kept in `BOKER` (avd|år); the own chapter's current year also in localStorage `tk_bok` (cleared at logout).
 `visRcBok` draws from memory at once; the month's calendar suggestions (`FORSLAG`, avd|måned) and fresh data (older than 60 s) are fetched
 in the background and the page is redrawn if the same book and month are still showing. Server time for `rcBok` is ~80 ms.
+
+## Group mail via the Secretary, folders, star, archive (Dec 2026, Magnus)
+- A message to a group (chapter, Alle, Alle – <land>, position groups) reaches only each covered chapter's contact – Secretary
+  (Sec, Sec/Treas, El Secretario…), else President, else Vice President – plus admins (Norwegian admins: all; admins abroad: their countries).
+  Exception: writing to your **own** chapter reaches everyone in it. Persons get it themselves. Decided at send time on the mail server (`fordel`, table `mottak`).
+- The contact sees «↪︎ Send videre til <avdeling>» on such a message (`videreAvd` from the server) → forward prefilled to the own chapter.
+- Compose shows `m_gruppeInfo` when a group other than the own chapter is chosen.
+- Folders/⭐/archive are per user and conversation (the thread's first message): `MLD.mapper`, `MLD.samtaler[rot]`; actions `mappe`, `samtale`.
+  `MLD_DEL` = inn | sendt | viktig | arkiv | m:<id>; the «Mapper og arkiv» select in the inbox, «Endre mapper» = `visMapper`.
+  An archived conversation returns to the inbox when a newer message arrives (arkiv time < last message).
