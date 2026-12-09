@@ -602,7 +602,7 @@ const TXT = {
     ut_aktivert: 'Aktivert', ut_ikkeSendt: 'Ikke sendt', ut_ko: 'I kø …', ut_sendt: 'Sendt {0}', ut_send: 'Send kode', ut_sendIgjen: 'Send på nytt',
     ut_sendAvd: 'Send kode til {0} som mangler', ut_sporAvd: 'Sende aktiveringskode på Signal til {0} i {1}?', ut_sporEn: 'Sende aktiveringskode på Signal til {0}?',
     ut_ny: '+ Legg til medlem', ut_rediger: 'Endre', ut_nyTittel: 'Nytt medlem', ut_navn: 'Navn', ut_kallenavn: 'Kallenavn', ut_stilling: 'Tittel',
-    ut_land: 'Land', ut_avdeling: 'Avdeling', ut_telefon: 'Telefon (med landskode, f.eks. +353 …)', ut_lagre: 'Lagre', ut_fjern: 'Fjern medlem', ut_fjernSpor: 'Fjerne {0}? Profilen blir deaktivert og kan ikke logge inn.',
+    ut_merknad: 'Merknad (bare for admin)', ut_land: 'Land', ut_avdeling: 'Avdeling', ut_telefon: 'Telefon (med landskode, f.eks. +353 …)', ut_lagre: 'Lagre', ut_fjern: 'Fjern medlem', ut_fjernSpor: 'Fjerne {0}? Profilen blir deaktivert og kan ikke logge inn.',
     ut_lagret: 'Lagret', ut_ingenTittel: 'Mangler tittel',
     ut_hus: 'Klubbhus', ut_husTittel: 'Klubbhus – {0}', ut_adresse: 'Adresse (én linje per rad, maks 4)', ut_husTlf: 'Telefon til klubbhuset', ut_husHint: 'Vises øverst for avdelingen i telefonlisten.',
     ut_sendtN: 'Sendes til {0} nå', ut_ingenSignal: 'Signal er ikke satt opp på serveren.', ut_tom: 'Ingen medlemmer i utlandet ennå.',
@@ -765,7 +765,7 @@ const TXT = {
     ut_aktivert: 'Activated', ut_ikkeSendt: 'Not sent', ut_ko: 'Queued …', ut_sendt: 'Sent {0}', ut_send: 'Send code', ut_sendIgjen: 'Send again',
     ut_sendAvd: 'Send code to {0} missing', ut_sporAvd: 'Send the activation code on Signal to {0} in {1}?', ut_sporEn: 'Send the activation code on Signal to {0}?',
     ut_ny: '+ Add member', ut_rediger: 'Edit', ut_nyTittel: 'New member', ut_navn: 'Name', ut_kallenavn: 'Nickname', ut_stilling: 'Title',
-    ut_land: 'Country', ut_avdeling: 'Chapter', ut_telefon: 'Phone (with country code, e.g. +353 …)', ut_lagre: 'Save', ut_fjern: 'Remove member', ut_fjernSpor: 'Remove {0}? The profile is deactivated and can no longer log in.',
+    ut_merknad: 'Note (admins only)', ut_land: 'Country', ut_avdeling: 'Chapter', ut_telefon: 'Phone (with country code, e.g. +353 …)', ut_lagre: 'Save', ut_fjern: 'Remove member', ut_fjernSpor: 'Remove {0}? The profile is deactivated and can no longer log in.',
     ut_lagret: 'Saved', ut_ingenTittel: 'No title',
     ut_hus: 'Clubhouse', ut_husTittel: 'Clubhouse – {0}', ut_adresse: 'Address (one line per row, max 4)', ut_husTlf: 'Clubhouse phone', ut_husHint: 'Shown at the top of the chapter in the phone list.',
     ut_sendtN: 'Sending to {0} now', ut_ingenSignal: 'Signal is not set up on the server.', ut_tom: 'No members abroad yet.',
@@ -1391,7 +1391,7 @@ const TXT = {
     ut_navn: "Nimi",
     ut_kallenavn: "Lempinimi",
     ut_stilling: "Titteli",
-    ut_land: "Maa", ut_avdeling: "Osasto",
+    ut_merknad: "Huomautus (vain ylläpitäjille)", ut_land: "Maa", ut_avdeling: "Osasto",
     ut_telefon: "Puhelin (maatunnuksella, esim. +353 …)",
     ut_lagre: "Tallenna",
     ut_fjern: "Poista jäsen",
@@ -3259,6 +3259,7 @@ async function visUtland(hent) {
       ${mangler && UTL.signal ? `<button type="button" class="bred" data-a="utSend" data-avd="${esc(avd)}" data-n="${mangler}">📨 ${t('ut_sendAvd', mangler)}</button>` : ''}
       ${liste.map(x => `<div class="kort"><div class="linje1"><b>${esc(x.navn)}${x.kallenavn ? ` «${esc(x.kallenavn)}»` : ''}</b>${status(x)}</div>
         <div class="dempet">${x.stilling ? `<b>${esc(x.stilling)}</b>` : `<span class="oransje">${t('ut_ingenTittel')}</span>`} · ${esc(x.telefon)}${x.epost ? ' · ' + esc(x.epost) : ''}${x.sistAktiv ? ' · ' + esc(t('sistAktiv', fmtAktiv(x.sistAktiv))) : ''}</div>
+        ${x.merknad ? `<div class="oransje" style="margin-top:6px;white-space:pre-wrap">⚠️ ${esc(x.merknad)}</div>` : ''}
         <div style="display:flex;gap:8px;margin-top:8px"><button type="button" style="margin:0;padding:6px 12px;font-size:14px" data-a="utRediger" data-tlf="${esc(x.telefon)}">✏️ ${t('ut_rediger')}</button>
         ${!x.aktivert && UTL.signal ? `<button type="button" style="margin:0;padding:6px 12px;font-size:14px" data-a="utSend" data-tlf="${esc(x.telefon)}" data-navn="${esc(x.navn)}">${x.signal ? t('ut_sendIgjen') : t('ut_send')}</button>` : ''}</div></div>`).join('')}`;
   }).join('');
@@ -3266,7 +3267,7 @@ async function visUtland(hent) {
     <button type="button" class="primar bred" data-a="utRediger" data-tlf="">${t('ut_ny')}</button>${html || `<p class="tom">${t('ut_tom')}</p>`}`);
 }
 /** Titles offered in the form (free text is allowed). The mail groups match on them: President, Vice President, Secretary, SGT, Road Captain, Nomad. */
-const UT_TITLER = ['President', 'Vice President', 'El Secretario', 'Secretary', 'Treasurer', 'Sergeant at Arms (SGT)', 'Road Captain', 'TCB', 'Nomad', 'Member', 'Prospect', 'Hangaround'];
+const UT_TITLER = ['President', 'Vice President', 'National President', 'National Vice President', 'El Secretario', 'Secretary', 'Treasurer', 'Sergeant at Arms (SGT)', 'Sargento de Armas (SDA)', 'Road Captain', 'TCB', 'Nomad', 'Member', 'Prospect', 'Hangaround'];
 let UT_RED = null;
 function visUtRediger() {
   const x = UT_RED, ny = !x.telefon;
@@ -3288,6 +3289,7 @@ function visUtRediger() {
       <div class="sertrad"><label class="sjekk"><input type="checkbox" name="bil" ${x.bil ? 'checked' : ''}> ${t('sertBil')}</label>
         <label class="sjekk"><input type="checkbox" name="mc" ${x.mc ? 'checked' : ''}> MC</label>
         <label class="sjekk"><input type="checkbox" name="buss" ${x.buss ? 'checked' : ''}> ${t('sertBuss')}</label></div>
+      <label class="felt"><span>${t('ut_merknad')}</span><textarea name="merknad" rows="2" maxlength="300" ${skriv()}>${esc(x.merknad || '')}</textarea></label>
       <datalist id="utTitler">${UT_TITLER.map(v => `<option value="${esc(v)}">`).join('')}</datalist>
       <datalist id="utAvd">${avd.map(v => `<option value="${esc(v)}">`).join('')}</datalist>
       <button class="primar bred" style="margin:4px 0 0">${t('ut_lagre')}</button></form>
