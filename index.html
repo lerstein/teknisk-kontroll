@@ -3310,7 +3310,7 @@ const avdNokkel = a => String(a || '').toLowerCase().replace(/[^a-zæøå]/g, ''
 const normTlfApp = v => { const d = String(v || '').replace(/[^\d+]/g, ''); return d.replace(/^(\+47|0047)(?=\d{8}$)/, ''); };
 // ─── Members abroad (admin, BMC, Dec 2026): profiles come from the sheet «Utland»; activation codes go out on Signal ───
 let UTL = null;
-const UT_LAND = { ie: ['Ireland', 'Irland', 'Irlanti'], en: ['England', 'England', 'Englanti'], fi: ['Finland', 'Finland', 'Suomi'], bk: ['Balkans', 'Balkan', 'Balkan'] };
+const UT_LAND = { ie: ['Ireland', 'Irland', 'Irlanti'], en: ['England', 'England', 'Englanti'], fi: ['Finland', 'Finland', 'Suomi'], bk: ['Balkans', 'Balkan', 'Balkan'], ru: ['Russia', 'Russland', 'Venäjä'] };
 async function visUtland(hent) {
   const tittel = t('ut_tittel');
   if (!UTL || hent === true) {
