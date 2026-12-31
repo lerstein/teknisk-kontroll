@@ -30,6 +30,7 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 - Scale: 0 OK, 1 Bør utbedres, 2 Kjøreforbud. Season April–October (April self-declaration, May full inspection, June–October quick inspection).
 - «Medlemmer» has a country picker for admins (`medlLander`, `medlLand`): Norway = `S.d.brukere` + `visBruker`, abroad = `UTL` (`utlandOversikt`) + `visUtRediger`. Members abroad are in `S.d.utBrukere` for admins in Norway; look people up with `finnMedlem`.
 - Mail attachments on phones: images open in an overlay (`visVedleggBilde`), PDF/video from the other host (`utenforApp`, portal ↔ mail) so iOS shows its browser sheet with Done, the rest goes to the share sheet (`delVedlegg`). Never open a same-origin file in a «new window»: in a Home Screen app it covers the app with no way back.
+- Chapter calendar: `land: 'avd'` in `rettigheter.arrangement` and on its events; `arrInfo` / `arrKunAvd` tell that only the chapter has access.
 - Country calendars (Finland, Serbia): `rettigheter.arrangement` from `kalender` decides who sees the edit buttons (`visArrListe`, `visArrSkjema`). Start time without end time is saved as 23:59 and shown without an end.
 - Calendar: Jubileer and Bursdager are markers (no sign-up). Every other event has sign-up with Deltar/Kanskje/Avslår,
   and members who answer Deltar can add guests (stepper appears only after Deltar).
