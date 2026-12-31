@@ -5416,8 +5416,9 @@ const A = {
   async mldVedlegg(el) {
     // A direct link (mail server) opens the file in the browser – no big download in the page (iPhone Safari crashed on that).
     const lenke = (VLENKER[el.dataset.id] || [])[Number(el.dataset.nr)];
+    if (visVedleggBilde(el, lenke)) return;
     if (await delVedlegg(el, lenke)) return;
-    if (lenke) { const a = document.createElement('a'); a.href = lenke; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); return; }
+    if (lenke) { const a = document.createElement('a'); a.href = utenforApp(lenke); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); return; }
     await medKnapp(el, async () => {
       const r = await (el.dataset.gs ? api : mailApi)('hentVedlegg', { id: el.dataset.id, nr: Number(el.dataset.nr) });
       const bin = atob(r.data), bytes = new Uint8Array(bin.length);
@@ -6605,6 +6606,34 @@ function visMeldingerBehold() {
 // Phones: Excel, Word and other files the browser cannot show go to the share sheet (Save to Files, Excel …). An iPhone home-screen app
 // does nothing with a download in a new window (Magnus, 30 Dec 2026). Returns false = open the usual way (PDF, images, computers, Android without file sharing).
 const VISES_I_NETTLESER = /\.(pdf|png|jpe?g|gif|webp|heic|heif|txt|mp4|mov|m4v|mp3|m4a|wav)$/i;
+// An app on the Home Screen has one window: a file from our own address opened in a «new window» covers the whole app with no way back
+// (Magnus, 31 Dec 2026). So on phones images are shown in the app, and other files open from our other address (portal ↔ mail serve the
+// same /api/) – the phone then uses its browser sheet, which has a Done button.
+const ER_BILDE = /\.(png|jpe?g|gif|webp|heic|heif)$/i;
+function utenforApp(lenke) {
+  if (!erInstallert()) return lenke;
+  const u = new URL(lenke);
+  if (u.origin === location.origin) u.hostname = u.hostname.replace(/^(portal|mail)(?=\.bmcatlantic\.eu$)/, x => x === 'portal' ? 'mail' : 'portal');
+  return u.href;
+}
+function visVedleggBilde(el, lenke) {
+  const navn = el.dataset.navn || '', id = el.dataset.id, nr = Number(el.dataset.nr), gs = el.dataset.gs;
+  if (!ER_BILDE.test(navn) || !(erInstallert() || matchMedia('(pointer:coarse)').matches)) return false;
+  let src = lenke || '', feil = false;
+  const tegn = () => {
+    tegnLag(navn, feil ? `<div class="banner v1">${t('kunneIkkeVedlegg')}</div>` : src ? `<img class="stor" id="vedleggBilde" src="${esc(src)}" alt="${esc(navn)}">` : `<p class="dempet">${t('laster')}</p>`);
+    const img = $('#vedleggBilde'); if (img) img.onerror = () => { if (src === lenke) hent(); else { feil = true; vis(); } };   // an expired link: fetch it the other way
+  };
+  const vis = () => { if (LAG[LAG.length - 1] === tegn) tegn(); };
+  const hent = async () => {
+    src = ''; vis();
+    try { const r = await (gs ? api : mailApi)('hentVedlegg', { id, nr }); src = `data:${/^image\/[\w.+-]+$/.test(r.mime || '') ? r.mime : 'image/jpeg'};base64,${r.data}`; }
+    catch (e) { feil = true; }
+    vis();
+  };
+  apne(tegn); if (!lenke) hent();
+  return true;
+}
 const VFILER = {};   // «id:nr» → File, fetched and ready to share
 async function delVedlegg(el, lenke) {
   const navn = el.dataset.navn || '', nokkel = el.dataset.id + ':' + el.dataset.nr;
