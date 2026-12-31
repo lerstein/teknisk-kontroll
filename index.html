@@ -197,6 +197,9 @@ button:disabled{opacity:.55;cursor:default}
 .knapperad>*{flex:1}
 input,select,textarea{width:100%;font:16px system-ui;color:var(--tekst);background:#0c0e11;border:1px solid var(--linje);border-radius:10px;padding:11px 12px;min-height:46px}
 textarea{min-height:90px;resize:vertical}
+/* iPhone draws date/time fields wider than the card unless the native look is off */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;box-sizing:border-box;min-width:0;max-width:100%}
+input::-webkit-date-and-time-value{text-align:left}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--aksent);outline-offset:-1px}
 input[readonly]{opacity:.7}
 label.felt,div.felt{display:block;margin-bottom:12px}
@@ -4277,7 +4280,17 @@ function visUtRediger() {
   const x = UT_RED, ny = !x.telefon;
   const avd = [...new Set(UTL.personer.map(p => p.avdeling))].sort();
   const felt = (navn, tekst, verdi, ekstra) => `<label class="felt"><span>${tekst}</span><input name="${navn}" value="${esc(verdi || '')}" ${ekstra || ''}></label>`;
-  tegnLag(ny ? t('ut_nyTittel') : x.navn, `<form id="utSkjema" class="kort">
+  // Same build as the Norwegian member page (visBruker): code on top, last seen, the fields, password at the bottom
+  const erMeg = !ny && x.telefon === meg().telefon;
+  const topp = ny || !x.profil ? '' : `${!x.aktivert && x.kode ? `<div class="kort"><h3>${t('aktivering')}</h3><p>${esc(t('ikkeLagetPassord', x.navn.split(' ')[0]))}</p>
+      <div class="kodeboks"><b>${esc(x.kode)}</b><span class="dempet">${t('gjelderTil', fmtDato(x.kode_utloper))}</span></div>
+      ${x.kodeTekst ? `${kodeSignalKnapp(x)}<p class="dempet" style="font-size:12.5px;margin:8px 0 0">${t('sk_hint')}</p>` : ''}</div>` : ''}
+    <div class="kort"><dl class="info">
+      <dt>${t('sistAktivTittel')}</dt><dd>${x.sistAktiv ? esc(fmtAktiv(x.sistAktiv)) : `<span class="oransje">${t('sistAktivAldri')}</span>`}</dd>
+      <dt>${t('sistInnlogget')}</dt><dd>${x.sistInnlogget ? esc(fmtAktiv(x.sistInnlogget)) : '–'}</dd></dl></div>`;
+  const passord = ny || erMeg || !x.profil ? '' : `<h3>${t('passordTittel')}</h3><button type="button" class="bred" data-a="utNyKode">${x.aktivert ? t('glemtKode') : t('lagNyKode')}</button>
+      ${x.aktivert ? `<p class="dempet">${t('glemtHint')}</p>` : ''}`;
+  tegnLag(ny ? t('ut_nyTittel') : x.navn, `${topp}<form id="utSkjema" class="kort">
       ${felt('navn', t('ut_navn'), x.navn, 'required maxlength="60" autocomplete="off"')}
       ${felt('kallenavn', t('ut_kallenavn'), x.kallenavn, 'maxlength="40" autocomplete="off"')}
       ${felt('stilling', t('ut_stilling'), x.stilling, 'maxlength="40" list="utTitler" autocomplete="off"')}
@@ -4297,6 +4310,7 @@ function visUtRediger() {
       <datalist id="utTitler">${UT_TITLER.map(v => `<option value="${esc(v)}">`).join('')}</datalist>
       <datalist id="utAvd">${avd.map(v => `<option value="${esc(v)}">`).join('')}</datalist>
       <button class="primar bred" style="margin:4px 0 0">${t('ut_lagre')}</button></form>
+    ${passord}
     ${ny ? '' : `<button type="button" class="fare bred" data-a="utFjern">${t('ut_fjern')}</button>`}`);
   $('#utSkjema').onsubmit = async ev => {
     ev.preventDefault();
@@ -4308,6 +4322,13 @@ function visUtRediger() {
       toast(t('ut_lagret')); tilbake(); await visUtland(true);
     });
   };
+}
+
+/** Fetches «Utlandet» again and redraws the open member page. */
+async function utFrisk() {
+  UTL = await api('utlandOversikt');
+  UT_RED = Object.assign({}, UTL.personer.find(p => p.telefon === UT_RED.telefon) || UT_RED);
+  visUtRediger();
 }
 
 let UT_HUS = null;
@@ -5320,6 +5341,10 @@ const A = {
   mailMedlemmer() { if (begrenset()) return A.utland(); apne(() => tegnLag(t('medlemmer'), visMedlemmer())); },
   utRediger(el) { UT_RED = Object.assign({}, UTL.personer.find(p => p.telefon === el.dataset.tlf) || { telefon: '' }); apne(visUtRediger); },
   utHus(el) { UT_HUS = { land: el.dataset.land, avd: el.dataset.avd }; apne(visUtHus); },
+  async utNyKode(el) {
+    if (!confirm(t('nyKodeSporsmal'))) return;
+    await medKnapp(el, async () => { await api('nyKode', { telefon: UT_RED.telefon }); await utFrisk(); toast(t('nyKodeLaget')); $('#lag').scrollTop = 0; });
+  },
   async utFjern(el) {
     if (!confirm(t('ut_fjernSpor', UT_RED.navn))) return;
     await medKnapp(el, async () => { await api('lagreUtland', { telefon: UT_RED.telefon, aktiv: false }); tilbake(); await visUtland(true); });
@@ -5329,6 +5354,7 @@ const A = {
       await api('fornyKode', { telefon: el.dataset.tlf });
       toast(t('sk_fornyet'));
       if (LAG[LAG.length - 1] === visUtland) await visUtland(true);
+      else if (LAG[LAG.length - 1] === visUtRediger) await utFrisk();
       else { await lastData(); B = null; LAG[LAG.length - 1](); render(); }
     });
   },
