@@ -28,7 +28,8 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 - Keep the app simple – many members are not tech-savvy. Main purpose is inspection and follow-up; the rest are add-ons.
 - No automatic messages to ordinary members; RCs send messages manually.
 - Scale: 0 OK, 1 Bør utbedres, 2 Kjøreforbud. Season April–October (April self-declaration, May full inspection, June–October quick inspection).
-- Country calendars (Finland): `rettigheter.arrangement` from `kalender` decides who sees the edit buttons (`visArrListe`, `visArrSkjema`). Start time without end time is saved as 23:59 and shown without an end.
+- «Medlemmer» has a country picker for admins (`medlLander`, `medlLand`): Norway = `S.d.brukere` + `visBruker`, abroad = `UTL` (`utlandOversikt`) + `visUtRediger`. Members abroad are in `S.d.utBrukere` for admins in Norway; look people up with `finnMedlem`.
+- Country calendars (Finland, Serbia): `rettigheter.arrangement` from `kalender` decides who sees the edit buttons (`visArrListe`, `visArrSkjema`). Start time without end time is saved as 23:59 and shown without an end.
 - Calendar: Jubileer and Bursdager are markers (no sign-up). Every other event has sign-up with Deltar/Kanskje/Avslår,
   and members who answer Deltar can add guests (stepper appears only after Deltar).
 - Chapter calendars are visible only to that chapter (enforced in the backend). Camaradas never sees Eastside (Bandidos Fredrikstad).
