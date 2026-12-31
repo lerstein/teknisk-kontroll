@@ -4247,7 +4247,7 @@ const avdNokkel = a => String(a || '').toLowerCase().replace(/[^a-zæøå]/g, ''
 const normTlfApp = v => { const d = String(v || '').replace(/[^\d+]/g, ''); return d.replace(/^(\+47|0047)(?=\d{8}$)/, ''); };
 // ─── Members abroad (admin, BMC, Dec 2026): profiles come from the sheet «Utland»; shown on «Medlemmer» with the country picker ───
 let UTL = null;
-const UT_LAND = { no: ['Norway', 'Norge', 'Norja', 'Норвегия'], ie: ['Ireland', 'Irland', 'Irlanti', 'Ирландия'], en: ['England', 'England', 'Englanti', 'Англия'], fi: ['Finland', 'Finland', 'Suomi', 'Финляндия'], bk: ['Balkans', 'Balkan', 'Balkan', 'Балканы'], ru: ['Russia', 'Russland', 'Venäjä', 'Россия'] };
+const UT_LAND = { no: ['Norway', 'Norge', 'Norja', 'Норвегия'], ie: ['Ireland', 'Irland', 'Irlanti', 'Ирландия'], en: ['England', 'England', 'Englanti', 'Англия'], fi: ['Finland', 'Finland', 'Suomi', 'Финляндия'], bk: ['Balkans', 'Balkan', 'Balkan', 'Балканы'], ru: ['Russia', 'Russland', 'Venäjä', 'Россия'], rs: ['Serbia', 'Serbia', 'Serbia', 'Сербия'] };
 const landNavn = l => velgSprak(...(UT_LAND[l] || [l, l, l, l]));
 let UTL_T = 0, UTL_FEIL = '', UTL_HENTER = null;
 /** Countries the picker on «Medlemmer» offers: admin in Norway all, admin abroad their own (+ LAND_ADMIN); others have no picker. */
