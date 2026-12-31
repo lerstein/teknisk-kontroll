@@ -6286,12 +6286,17 @@ Object.assign(A, {
   },
   async filLastNed(el) {
     const f = FILER && FILER.filer.find(x => x.id === el.dataset.id); if (!f) return;
-    await medKnapp(el, async () => {
+    const hentFila = async () => {
       const r = await api('hentFil', { id: f.id });
       const bin = atob(r.data), bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const url = URL.createObjectURL(new Blob([bytes], { type: r.mime || f.mime || 'application/octet-stream' }));
-      const a = document.createElement('a'); a.href = url; a.download = r.filnavn || f.filnavn;
+      return new File([bytes], r.filnavn || f.filnavn || 'dokument', { type: r.mime || f.mime || 'application/octet-stream' });
+    };
+    // Phone: the share sheet (save, open, send) – a downloaded file opened over the installed app on iPhone and left no way back.
+    if (kanDeleFil(f.filnavn || 'dokument', f.mime)) return delFil(el, 'dok:' + f.id, hentFila);
+    await medKnapp(el, async () => {
+      const fil = await hentFila(), url = URL.createObjectURL(fil);
+      const a = document.createElement('a'); a.href = url; a.download = fil.name;
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
     });
   },
@@ -6639,11 +6644,22 @@ function visVedleggBilde(el, lenke) {
   return true;
 }
 const VFILER = {};   // «id:nr» → File, fetched and ready to share
+const kanDeleFil = (navn, mime) => { try { return matchMedia('(pointer:coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [new File(['x'], navn, { type: mime || 'application/octet-stream' })] }); } catch (e) { return false; } };
+/** Fetches a file (once) and opens the phone's share sheet. If the fetch took too long for the tap to count, the next tap opens it. */
+async function delFil(el, nokkel, hentFila) {
+  if (!VFILER[nokkel]) await medKnapp(el, async () => { VFILER[nokkel] = await hentFila(); });
+  const fil = VFILER[nokkel]; if (!fil) return;   // the error is already shown
+  try { await navigator.share({ files: [fil] }); delete VFILER[nokkel]; }
+  catch (e) {
+    if (e && e.name === 'NotAllowedError') toast(t('vedleggKlart'));
+    else if (!e || e.name !== 'AbortError') toast(t('kunneIkkeVedlegg'), true);
+  }
+}
 async function delVedlegg(el, lenke) {
   const navn = el.dataset.navn || '', nokkel = el.dataset.id + ':' + el.dataset.nr;
   if (!navn || VISES_I_NETTLESER.test(navn) || !matchMedia('(pointer:coarse)').matches || !navigator.canShare) return false;
-  if (!navigator.canShare({ files: [new File(['x'], navn, { type: 'application/octet-stream' })] })) return false;
-  if (!VFILER[nokkel]) await medKnapp(el, async () => {
+  if (!kanDeleFil(navn)) return false;
+  await delFil(el, nokkel, async () => {
     let blob;
     if (lenke && new URL(lenke).origin === location.origin) {
       const res = await fetch(lenke); if (!res.ok) { delete VLENKER[el.dataset.id]; throw new Error(t('kunneIkkeVedlegg')); }
@@ -6654,14 +6670,8 @@ async function delVedlegg(el, lenke) {
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       blob = new Blob([bytes], { type: r.mime || 'application/octet-stream' });
     }
-    VFILER[nokkel] = new File([blob], navn, { type: blob.type || 'application/octet-stream' });
+    return new File([blob], navn, { type: blob.type || 'application/octet-stream' });
   });
-  const fil = VFILER[nokkel]; if (!fil) return true;   // the error is already shown
-  try { await navigator.share({ files: [fil] }); delete VFILER[nokkel]; }
-  catch (e) {
-    if (e && e.name === 'NotAllowedError') toast(t('vedleggKlart'));   // the fetch took too long for the tap to count – the file is ready now
-    else if (!e || e.name !== 'AbortError') toast(t('kunneIkkeVedlegg'), true);
-  }
   return true;
 }
 const VLENKER = {};   // message id → direct attachment links from the mail server (valid an hour)

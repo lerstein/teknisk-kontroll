@@ -41,6 +41,19 @@ Options -Indexes
   <FilesMatch "\.(html|js|webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+# Compressed: the page is ~600 kB of text. The ETag gets a -gzip suffix; strip it from the browser's question, or it never gets a 304.
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json application/manifest+json image/svg+xml
+  </IfModule>
+  <IfModule mod_headers.c>
+    RequestHeader edit "If-None-Match" "-gzip\"" "\""
+  </IfModule>
 </IfModule>
 HT
   for NAVN in portal mail; do

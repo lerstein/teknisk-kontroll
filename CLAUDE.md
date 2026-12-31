@@ -29,6 +29,8 @@ The Apps Script backends live in the **private** repo `lerstein/rcportal-backend
 - No automatic messages to ordinary members; RCs send messages manually.
 - Scale: 0 OK, 1 Bør utbedres, 2 Kjøreforbud. Season April–October (April self-declaration, May full inspection, June–October quick inspection).
 - «Medlemmer» has a country picker for admins (`medlLander`, `medlLand`): Norway = `S.d.brukere` + `visBruker`, abroad = `UTL` (`utlandOversikt`) + `visUtRediger`. Members abroad are in `S.d.utBrukere` for admins in Norway; look people up with `finnMedlem`.
+- «Dokumenter» on phones: `filLastNed` opens the share sheet (`kanDeleFil`/`delFil`), a plain download only on PC (2026-12-31).
+- Compression and security headers for portal/mail on Hetzner are in the `.htaccess` that `tools/deploy-portal.sh` writes.
 - Mail attachments on phones: images open in an overlay (`visVedleggBilde`), PDF/video from the other host (`utenforApp`, portal ↔ mail) so iOS shows its browser sheet with Done, the rest goes to the share sheet (`delVedlegg`). Never open a same-origin file in a «new window»: in a Home Screen app it covers the app with no way back.
 - Chapter calendar: `land: 'avd'` in `rettigheter.arrangement` and on its events; `arrInfo` / `arrKunAvd` tell that only the chapter has access.
 - Country calendars (Finland, Serbia): `rettigheter.arrangement` from `kalender` decides who sees the edit buttons (`visArrListe`, `visArrSkjema`). Start time without end time is saved as 23:59 and shown without an end.
