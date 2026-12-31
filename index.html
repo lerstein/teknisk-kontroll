@@ -245,6 +245,8 @@ label.felt>span,div.felt>span,.felt-tittel{display:block;font-size:13px;color:va
 .chip.v1{background:rgba(214,169,21,.2);color:#f1d062}
 .chip.v2{background:rgba(212,58,58,.28);color:#ffa3a3}
 .merke{display:inline-block;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--s2);color:#fff;letter-spacing:.05em;white-space:nowrap}
+/* Many recipients: one line, cut with … (the opened message shows them all) */
+.merke.mldmerke,.merke.mldsted{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.mldrad{overflow-wrap:anywhere}
 .merke.gul{background:var(--s1);color:#1a1400}
 .merke.gra{background:#3a414c;color:#d5dae0}
 .merke.bla{background:#2d5b9a;color:#fff}
