@@ -246,6 +246,7 @@ label.felt>span,div.felt>span,.felt-tittel{display:block;font-size:13px;color:va
 .chip.v2{background:rgba(212,58,58,.28);color:#ffa3a3}
 .merke{display:inline-block;font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--s2);color:#fff;letter-spacing:.05em;white-space:nowrap}
 /* Many recipients: one line, cut with … (the opened message shows them all) */
+.mldansikt{float:left;width:40px;height:40px;border-radius:50%;object-fit:cover;margin:2px 10px 0 0}.mldansikt[hidden]{display:none}
 .merke.mldmerke,.merke.mldsted{max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}.mldrad{overflow-wrap:anywhere}
 .merke.gul{background:var(--s1);color:#1a1400}
 .merke.gra{background:#3a414c;color:#d5dae0}
@@ -2701,7 +2702,7 @@ function loggUt(melding) {
   S.token = ''; S.d = null; S.fane = ''; S.filter = 'alle'; S.midlPw = ''; S.avd = hent('tk_avd') || 'Alle';
   UTL = null; UTL_T = 0; UTL_FEIL = ''; UT_RED = null; S.utAvd = 'Alle';
   S.kvitt = null; BOKSTATUS = null; FILER = null; S.hbDel = '';
-  F = G = B = null; MLD = null; NY = null; TLF = null; TLF_SOK = ""; TLF_FA = []; TLF_FS = []; KAL = null; KAL_HENTER = null; BOK = null; BOKV = null; BOK_P = null; BOK_IMPORT = null; lagreToken(null); lagre('tk_utkast', null); lagre(DATA_NOKKEL, null); lagre(BOK_LAGRET, null); Object.keys(BOKER).forEach(k => delete BOKER[k]); NESTE_DATA = null;
+  F = G = B = null; MLD = null; ANSIKT = {}; NY = null; TLF = null; TLF_SOK = ""; TLF_FA = []; TLF_FS = []; KAL = null; KAL_HENTER = null; BOK = null; BOKV = null; BOK_P = null; BOK_IMPORT = null; lagreToken(null); lagre('tk_utkast', null); lagre(DATA_NOKKEL, null); lagre(BOK_LAGRET, null); Object.keys(BOKER).forEach(k => delete BOKER[k]); NESTE_DATA = null;
   lukkAlle(); visLogin('login');
   if (melding) toast(typeof melding === 'string' ? melding : t('loggInnPaNytt'), true);
 }
@@ -6380,6 +6381,22 @@ async function lastMeldinger() {
   MLD = await mailApi('meldinger');
   if (S.d) S.d.meldingerUlest = MLD.ulest;
   oppdaterPostKnapp();
+  lastAnsikter();
+}
+/** The sender's profile photo in mail (Magnus, Jan 2027): a small round one beside name and subject, no extra height. Most people have none – then
+ *  nothing is shown and nothing moves. The mail server makes the thumbnails and only gives those of people who have written to me. */
+let ANSIKT = {};   // phone → { id, d: data URL }
+const ansiktHtml = tlf => { const k = normTlfApp(tlf), a = ANSIKT[k]; return !k ? '' : `<img class="mldansikt" data-ansikt="${esc(k)}" alt=""${a ? ` src="${esc(a.d)}"` : ' hidden'}>`; };
+async function lastAnsikter() {
+  if (!(S.d && S.d.mailServer)) return;
+  const mine = ANSIKT, har = {}; Object.keys(mine).forEach(k => { har[k] = mine[k].id; });
+  try {
+    const r = (await mailApi('ansikter', { har })).ansikter || {};
+    if (ANSIKT !== mine) return;   // logged out meanwhile
+    Object.keys(mine).forEach(k => { if (!r[k]) delete mine[k]; });
+    Object.keys(r).forEach(k => { if (r[k].d) mine[k] = r[k]; });
+    $$('img[data-ansikt]').forEach(i => { const a = mine[i.dataset.ansikt]; i.hidden = !a; if (a) i.src = a.d; else i.removeAttribute('src'); });
+  } catch (e) { /* the mail works without photos */ }
 }
 /** Sender with title (Magnus, Dec 2026): «Name (Sec/Treas) · Chapter» – the title is the position in the phone list / «Utland» today (MLD.personer). */
 const TITLER = new WeakMap();
@@ -6481,7 +6498,7 @@ function mldRadHtml(l, sendt, treff) {
       const sted = treff ? mldSted(l) : '', valgt = MLD_VELG && MLD_VELG.has(forste.id), haster = l.some(m => m.haster);
       return `<button type="button" class="kort mldrad${ulest ? ' ulest' : ''}${samtaleFor(l).stjerne ? ' stjerne' : ''}${haster && hasterUlest(l) ? ' haster' : ''}${MLD_VELG ? ' velger' : ''}${valgt ? ' valgt' : ''}" data-a="${MLD_VELG ? 'mldVelgRad' : 'apneMelding'}" data-id="${esc(forste.id)}"${MLD_VELG ? ` aria-pressed="${valgt}"` : ''}>
       ${MLD_VELG ? `<span class="mldboks">${valgt ? '✓' : ''}</span>` : ''}${haster ? `<span class="merke mldhastmerke">🔴 ${t('m_haster')}</span>` : ''}
-      <div class="mldtopp"><b>${ulest ? '<span class="mlddot"></span>' : ''}${esc(hvem)}${l.length > 1 ? ` <span class="mldantall">${l.length}</span>` : ''}${ulest && l.filter(m => !m.lest && MLD.innboks.some(x => x.id === m.id)).length > 0 ? ` <span class="mldny">${t('m_nyMerke')}</span>` : ''}</b><small>${esc(fmtAktiv(siste.tid))}</small></div>
+      ${(() => { const a = [...l].reverse().find(m => !erEgenMld(m)); return a && !sendt ? ansiktHtml(a.fraTlf) : ''; })()}<div class="mldtopp"><b>${ulest ? '<span class="mlddot"></span>' : ''}${esc(hvem)}${l.length > 1 ? ` <span class="mldantall">${l.length}</span>` : ''}${ulest && l.filter(m => !m.lest && MLD.innboks.some(x => x.id === m.id)).length > 0 ? ` <span class="mldny">${t('m_nyMerke')}</span>` : ''}</b><small>${esc(fmtAktiv(siste.tid))}</small></div>
       <div class="mldemne">${l.some(m => m.vedlegg && m.vedlegg.length) ? '📎 ' : ''}${esc(forste.emne || t('m_utenEmne'))}</div><div class="mldutdrag">${treff ? mldUtdrag(l, treff) : (l.length > 1 ? esc((erEgenMld(siste) ? t('m_meg') : siste.fra) + ': ') : '') + esc(siste.tekst.slice(0, 160))}</div>
       ${sted ? `<span class="merke mldsted">${esc(sted)}</span>` : ''}
       ${!sendt && forste.tilType !== 'person' ? `<span class="merke mldmerke">${esc(mldTil(forste, true))}</span>` : ''}</button>`;
@@ -6538,7 +6555,7 @@ function papirkurvHtml() {
   const l = Object.values(grp).map(g => g.sort((a, b) => String(a.tid).localeCompare(String(b.tid)))).sort((a, b) => String(b[b.length - 1].slettet).localeCompare(String(a[a.length - 1].slettet)));
   const dager = d => Math.min(30, Math.max(0, 30 - Math.floor((Date.now() - new Date(String(d).replace(' ', 'T')).getTime()) / 86400000)));
   return l.length ? l.map(g => { const siste = g[g.length - 1]; return `<div class="kort mldrad" style="display:block">
-      <div class="mldtopp"><b>${esc(siste.egen ? t('m_meg') + ' → ' + mldTil(siste, true) : mldFra(siste))}${g.length > 1 ? ` <span class="mldantall">${g.length}</span>` : ''}</b><small>${esc(fmtAktiv(siste.tid))}</small></div>
+      ${siste.egen ? '' : ansiktHtml(siste.fraTlf)}<div class="mldtopp"><b>${esc(siste.egen ? t('m_meg') + ' → ' + mldTil(siste, true) : mldFra(siste))}${g.length > 1 ? ` <span class="mldantall">${g.length}</span>` : ''}</b><small>${esc(fmtAktiv(siste.tid))}</small></div>
       <div class="mldemne">${esc(g[0].emne || t('m_utenEmne'))}</div><div class="mldutdrag">${esc(siste.tekst.slice(0, 140))}</div>
       <p class="dempet" style="font-size:12.5px;margin:6px 0">${t('m_slettesOm', dager(siste.slettet))}</p>
       <button type="button" style="margin:0" data-a="mldGjenopprett" data-ider="${esc(g.map(m => m.id).join(','))}">↩︎ ${t('m_gjenopprett')}</button></div>`; }).join('')
@@ -6763,7 +6780,7 @@ function visMelding(id) {
     }
   });
   const kort = m => { const egen = erEgenMld(m); return `<div class="kort mldtraad${egen ? ' egen' : ''}${varNy(m.id) ? ' ny' : ''}">
-    <div class="mldtopp"><b>${esc(egen ? t('m_meg') : mldFra(m))}${varNy(m.id) ? ` <span class="mldny">${t('m_nyMerke')}</span>` : ''}</b><small class="dempet">${esc(fmtAktiv(m.tid))}</small></div>
+    ${egen ? '' : ansiktHtml(m.fraTlf)}<div class="mldtopp"><b>${esc(egen ? t('m_meg') : mldFra(m))}${varNy(m.id) ? ` <span class="mldny">${t('m_nyMerke')}</span>` : ''}</b><small class="dempet">${esc(fmtAktiv(m.tid))}</small></div>
     <p class="dempet" style="margin:2px 0 10px;font-size:13px">${m.haster ? `<span class="merke mldhastmerke">🔴 ${t('m_haster')}</span> ` : ''}${t('m_til')}: ${esc(m.tilType === 'person' ? (egen ? m.tilNavn : meg().navn) : mldTil(m, true))}</p>
     ${OVERS[m.id] && OVERS[m.id].vis ? `<div class="mldtekst">${esc(OVERS[m.id].tekst)}</div>
       <p class="dempet" style="font-size:12.5px;margin:8px 0 0">🌐 ${esc(OVERS[m.id].kildeNavn ? t('m_oversattFra', OVERS[m.id].kildeNavn) : t('m_oversattDeepl'))} · <button type="button" class="lenkeknapp" data-a="mldOversett" data-id="${esc(m.id)}">${t('m_visOriginal')}</button></p>`
